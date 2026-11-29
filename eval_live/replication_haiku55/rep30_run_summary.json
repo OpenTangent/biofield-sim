@@ -1,0 +1,8 @@
+{
+  "model_id": "anthropic/claude-haiku-5.5",
+  "completed_utc": "2026-11-28T05:13:57.954038+00:00",
+  "total_trials": 90,
+  "cumulative_spend_usd": 0.240662,
+  "wall_clock_s": 1637.49,
+  "dex_authoritative_state_unchanged": true
+}

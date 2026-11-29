@@ -1,0 +1,59 @@
+{
+  "model_id": "anthropic/claude-haiku-5.5",
+  "tag": "haiku",
+  "dex_unchanged": true,
+  "total_cost_usd": 0.216294,
+  "by_arm": {
+    "arm_b1": {
+      "n": 20,
+      "mean_fc_pct": 71.67,
+      "perfect_6of6": 2,
+      "total_stale_intrusions": 0,
+      "total_distractor_intrusions": 0,
+      "mean_retrieval_calls": 2.65,
+      "mean_rounds": 2.55,
+      "mean_prompt_tokens": 30986.7,
+      "mean_uncached_prompt": 30986.7,
+      "mean_cached_prompt": 0.0,
+      "mean_reasoning_tokens": 640.7,
+      "mean_visible_output": 1088.2,
+      "mean_cost_usd": 0.00396,
+      "mean_wall_s": 9.94,
+      "kv_cache_invariant_all": true
+    },
+    "arm_b2": {
+      "n": 20,
+      "mean_fc_pct": 69.17,
+      "perfect_6of6": 1,
+      "total_stale_intrusions": 0,
+      "total_distractor_intrusions": 0,
+      "mean_retrieval_calls": 2.4,
+      "mean_rounds": 2.2,
+      "mean_prompt_tokens": 28522.2,
+      "mean_uncached_prompt": 28522.2,
+      "mean_cached_prompt": 0.0,
+      "mean_reasoning_tokens": 671.4,
+      "mean_visible_output": 1056.8,
+      "mean_cost_usd": 0.00372,
+      "mean_wall_s": 9.21,
+      "kv_cache_invariant_all": true
+    },
+    "arm_a": {
+      "n": 20,
+      "mean_fc_pct": 67.5,
+      "perfect_6of6": 3,
+      "total_stale_intrusions": 0,
+      "total_distractor_intrusions": 0,
+      "mean_retrieval_calls": 1.75,
+      "mean_rounds": 2.0,
+      "mean_prompt_tokens": 24445.8,
+      "mean_uncached_prompt": 24445.8,
+      "mean_cached_prompt": 0.0,
+      "mean_reasoning_tokens": 485.0,
+      "mean_visible_output": 896.4,
+      "mean_cost_usd": 0.00314,
+      "mean_wall_s": 7.71,
+      "kv_cache_invariant_all": true
+    }
+  }
+}

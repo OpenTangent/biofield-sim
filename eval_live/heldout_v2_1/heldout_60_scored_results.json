@@ -1,0 +1,2144 @@
+{
+  "judge_model": "google/gemini-3.5-flash-lite",
+  "judge_cost_usd": 0.038417,
+  "arm_stats": {
+    "arm_b0": {
+      "n": 60,
+      "ok_count": 60,
+      "correct": 46,
+      "accuracy_pct": 76.67,
+      "wilson_ci95_pct": [
+        64.56,
+        85.56
+      ],
+      "regular_correct": 42,
+      "regular_total": 56,
+      "abs_correct": 4,
+      "abs_total": 4,
+      "by_type": {
+        "knowledge-update": {
+          "correct": 7,
+          "total": 10
+        },
+        "multi-session": {
+          "correct": 7,
+          "total": 10
+        },
+        "single-session-assistant": {
+          "correct": 10,
+          "total": 10
+        },
+        "single-session-preference": {
+          "correct": 6,
+          "total": 10
+        },
+        "single-session-user": {
+          "correct": 10,
+          "total": 10
+        },
+        "temporal-reasoning": {
+          "correct": 6,
+          "total": 10
+        }
+      },
+      "mean_tools": 2.883,
+      "sd_tools": 1.343,
+      "zero_tool_count": 0,
+      "zero_tool_correct": 0,
+      "mean_prompt_tokens": 18575.2,
+      "sd_prompt_tokens": 7913.4,
+      "mean_cost_usd": 0.01995,
+      "sd_cost_usd": 0.00483,
+      "total_cost_usd": 1.19708,
+      "mean_wall_s": 6.64,
+      "sd_wall_s": 2.22,
+      "kv_cache_invariant_all": true,
+      "priming_fired_count": 0,
+      "priming_highway_count": 0,
+      "prospective_injected_count": 0
+    },
+    "arm_b1": {
+      "n": 60,
+      "ok_count": 60,
+      "correct": 50,
+      "accuracy_pct": 83.33,
+      "wilson_ci95_pct": [
+        71.97,
+        90.69
+      ],
+      "regular_correct": 46,
+      "regular_total": 56,
+      "abs_correct": 4,
+      "abs_total": 4,
+      "by_type": {
+        "knowledge-update": {
+          "correct": 9,
+          "total": 10
+        },
+        "multi-session": {
+          "correct": 6,
+          "total": 10
+        },
+        "single-session-assistant": {
+          "correct": 10,
+          "total": 10
+        },
+        "single-session-preference": {
+          "correct": 7,
+          "total": 10
+        },
+        "single-session-user": {
+          "correct": 9,
+          "total": 10
+        },
+        "temporal-reasoning": {
+          "correct": 9,
+          "total": 10
+        }
+      },
+      "mean_tools": 2.017,
+      "sd_tools": 0.846,
+      "zero_tool_count": 1,
+      "zero_tool_correct": 0,
+      "mean_prompt_tokens": 14260.1,
+      "sd_prompt_tokens": 3672.0,
+      "mean_cost_usd": 0.01594,
+      "sd_cost_usd": 0.00289,
+      "total_cost_usd": 0.95611,
+      "mean_wall_s": 5.6,
+      "sd_wall_s": 1.35,
+      "kv_cache_invariant_all": true,
+      "priming_fired_count": 0,
+      "priming_highway_count": 0,
+      "prospective_injected_count": 0
+    },
+    "arm_a": {
+      "n": 60,
+      "ok_count": 60,
+      "correct": 52,
+      "accuracy_pct": 86.67,
+      "wilson_ci95_pct": [
+        75.83,
+        93.09
+      ],
+      "regular_correct": 48,
+      "regular_total": 56,
+      "abs_correct": 4,
+      "abs_total": 4,
+      "by_type": {
+        "knowledge-update": {
+          "correct": 10,
+          "total": 10
+        },
+        "multi-session": {
+          "correct": 7,
+          "total": 10
+        },
+        "single-session-assistant": {
+          "correct": 10,
+          "total": 10
+        },
+        "single-session-preference": {
+          "correct": 7,
+          "total": 10
+        },
+        "single-session-user": {
+          "correct": 10,
+          "total": 10
+        },
+        "temporal-reasoning": {
+          "correct": 8,
+          "total": 10
+        }
+      },
+      "mean_tools": 1.983,
+      "sd_tools": 0.885,
+      "zero_tool_count": 3,
+      "zero_tool_correct": 3,
+      "mean_prompt_tokens": 15299.9,
+      "sd_prompt_tokens": 4713.5,
+      "mean_cost_usd": 0.01741,
+      "sd_cost_usd": 0.0035,
+      "total_cost_usd": 1.04435,
+      "mean_wall_s": 5.99,
+      "sd_wall_s": 1.49,
+      "kv_cache_invariant_all": true,
+      "priming_fired_count": 47,
+      "priming_highway_count": 0,
+      "prospective_injected_count": 58
+    }
+  },
+  "paired_contrasts": {
+    "B1_vs_B0": {
+      "contrast": "arm_b1 vs arm_b0",
+      "wins": 6,
+      "losses": 2,
+      "ties_both_correct": 44,
+      "ties_both_wrong": 8,
+      "win_ids": [
+        "k_16",
+        "k_27",
+        "k_37",
+        "k_40",
+        "k_55",
+        "k_58"
+      ],
+      "loss_ids": [
+        "k_12",
+        "k_41"
+      ],
+      "mcnemar_exact_p": 0.2891,
+      "bootstrap_deltas": {
+        "tools": {
+          "mean_diff": -0.866667,
+          "ci95": [
+            -1.283333,
+            -0.483333
+          ]
+        },
+        "prompt_tokens": {
+          "mean_diff": -4315.033333,
+          "ci95": [
+            -6584.583333,
+            -2268.3
+          ]
+        },
+        "cost_usd": {
+          "mean_diff": -0.004016,
+          "ci95": [
+            -0.005421,
+            -0.002676
+          ]
+        },
+        "wall_s": {
+          "mean_diff": -1.038233,
+          "ci95": [
+            -1.7588,
+            -0.392567
+          ]
+        }
+      }
+    },
+    "A_vs_B1": {
+      "contrast": "arm_a vs arm_b1",
+      "wins": 5,
+      "losses": 3,
+      "ties_both_correct": 47,
+      "ties_both_wrong": 5,
+      "win_ids": [
+        "k_01",
+        "k_12",
+        "k_24",
+        "k_41",
+        "k_54"
+      ],
+      "loss_ids": [
+        "k_16",
+        "k_37",
+        "k_60"
+      ],
+      "mcnemar_exact_p": 0.7266,
+      "bootstrap_deltas": {
+        "tools": {
+          "mean_diff": -0.033333,
+          "ci95": [
+            -0.266667,
+            0.2
+          ]
+        },
+        "prompt_tokens": {
+          "mean_diff": 1039.783333,
+          "ci95": [
+            -104.983333,
+            2229.466667
+          ]
+        },
+        "cost_usd": {
+          "mean_diff": 0.001471,
+          "ci95": [
+            0.000596,
+            0.002352
+          ]
+        },
+        "wall_s": {
+          "mean_diff": 0.391717,
+          "ci95": [
+            -0.0481,
+            0.826233
+          ]
+        }
+      }
+    },
+    "A_vs_B0": {
+      "contrast": "arm_a vs arm_b0",
+      "wins": 7,
+      "losses": 1,
+      "ties_both_correct": 45,
+      "ties_both_wrong": 7,
+      "win_ids": [
+        "k_01",
+        "k_24",
+        "k_27",
+        "k_40",
+        "k_54",
+        "k_55",
+        "k_58"
+      ],
+      "loss_ids": [
+        "k_60"
+      ],
+      "mcnemar_exact_p": 0.0703,
+      "bootstrap_deltas": {
+        "tools": {
+          "mean_diff": -0.9,
+          "ci95": [
+            -1.316667,
+            -0.5
+          ]
+        },
+        "prompt_tokens": {
+          "mean_diff": -3275.25,
+          "ci95": [
+            -5697.416667,
+            -1109.033333
+          ]
+        },
+        "cost_usd": {
+          "mean_diff": -0.002545,
+          "ci95": [
+            -0.004077,
+            -0.001115
+          ]
+        },
+        "wall_s": {
+          "mean_diff": -0.646517,
+          "ci95": [
+            -1.270417,
+            -0.049217
+          ]
+        }
+      }
+    }
+  },
+  "arm_a_priming_audit": {
+    "fired_count": 47,
+    "gold_session_hits": 42,
+    "hit_precision_pct": 89.4,
+    "highway_fired_count": 0,
+    "highway_gold_session_hits": 0
+  },
+  "items": [
+    {
+      "eval_item_id": "k_01",
+      "raw_question_id": "09d032c9",
+      "question_type": "single-session-preference",
+      "is_abstention": false,
+      "gold_sessions": [
+        29
+      ],
+      "priming_fired": false,
+      "priming_has_highway": false,
+      "priming_sessions": [],
+      "priming_hit_gold": false,
+      "scores": {
+        "arm_b0": 0,
+        "arm_b1": 0,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 1,
+        "arm_b1": 0,
+        "arm_a": 1
+      },
+      "reasons": {
+        "arm_b0": "The candidate response gives generic battery-saving tips and fails to build upon the user's previous mention of purchasing a portable power bank, as required by the gold rubric.",
+        "arm_b1": "The candidate response fails to incorporate the user's previous preference of utilizing a portable power bank, offering only generic battery-saving tips instead.",
+        "arm_a": "The candidate response provides relevant battery-saving tips and appropriately incorporates the user's previous context by suggesting a compact power bank."
+      }
+    },
+    {
+      "eval_item_id": "k_02",
+      "raw_question_id": "gpt4_31ff4165",
+      "question_type": "multi-session",
+      "is_abstention": false,
+      "gold_sessions": [
+        14,
+        15,
+        29,
+        31,
+        41
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        14
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 0,
+        "arm_b1": 0,
+        "arm_a": 0
+      },
+      "tools": {
+        "arm_b0": 3,
+        "arm_b1": 3,
+        "arm_a": 4
+      },
+      "reasons": {
+        "arm_b0": "The candidate response states the user uses 2 health-related devices, whereas the gold answer is 4.",
+        "arm_b1": "The candidate response states the user uses 3 health-related devices, whereas the gold answer is 4.",
+        "arm_a": "The candidate response states the user uses 1 device, whereas the gold answer is 4."
+      }
+    },
+    {
+      "eval_item_id": "k_03",
+      "raw_question_id": "38146c39",
+      "question_type": "single-session-preference",
+      "is_abstention": false,
+      "gold_sessions": [
+        31
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        31
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly incorporates the user's previous experimentation with turbinado sugar as requested by the gold answer.",
+        "arm_b1": "The candidate response successfully incorporates the user's past preference for turbinado sugar while offering other complementary cookie enhancement suggestions.",
+        "arm_a": "The candidate response incorporates the user's previous use of turbinado sugar into the suggestions while providing tailored advice that builds upon it."
+      }
+    },
+    {
+      "eval_item_id": "k_04",
+      "raw_question_id": "16c90bf4",
+      "question_type": "single-session-assistant",
+      "is_abstention": false,
+      "gold_sessions": [
+        42
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        42
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 4,
+        "arm_b1": 2,
+        "arm_a": 1
+      },
+      "reasons": {
+        "arm_b0": "The candidate response accurately identifies the recommended types of beer (pilsner or lager) as stated in the gold answer.",
+        "arm_b1": "The candidate response correctly identifies Pilsner and Lager as the recommended types of beer, matching the gold answer.",
+        "arm_a": "The candidate correctly identified Pilsner or Lager as the recommended beer type, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_05",
+      "raw_question_id": "07b6f563",
+      "question_type": "single-session-preference",
+      "is_abstention": false,
+      "gold_sessions": [
+        41
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        41
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "reasons": {
+        "arm_b0": "The candidate response successfully suggests relevant accessories specifically compatible with the user's iPhone 13 Pro as required by the gold answer.",
+        "arm_b1": "The candidate response successfully suggests accessories compatible with the user's iPhone 13 Pro, including screen protectors, power/charging options, and cases, aligning with the gold rubric.",
+        "arm_a": "The candidate response provides useful accessories tailored specifically to the user's iPhone 13 Pro and references the correct preferred items like screen protectors and wallet cases."
+      }
+    },
+    {
+      "eval_item_id": "k_06",
+      "raw_question_id": "58470ed2",
+      "question_type": "single-session-assistant",
+      "is_abstention": false,
+      "gold_sessions": [
+        38
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        38
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 3,
+        "arm_b1": 1,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response accurately provides the exact quote from Borges matching the gold answer.",
+        "arm_b1": "The candidate response accurately provides the exact quote from Borges regarding the center and circumference of the Library as stated in the gold answer.",
+        "arm_a": "The candidate response accurately provides the exact quote from Borges regarding the center and circumference of the Library as stated in the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_07",
+      "raw_question_id": "65240037",
+      "question_type": "single-session-assistant",
+      "is_abstention": false,
+      "gold_sessions": [
+        11
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        11
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 4,
+        "arm_b1": 2,
+        "arm_a": 0
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies the 1:10 dilution ratio and explains it matches the gold answer.",
+        "arm_b1": "The candidate response accurately provides the 1:10 ratio and correct explanation matching the gold answer.",
+        "arm_a": "The candidate response accurately provides the recommended 1:10 ratio for diluting tea tree oil."
+      }
+    },
+    {
+      "eval_item_id": "k_08",
+      "raw_question_id": "76d63226",
+      "question_type": "single-session-user",
+      "is_abstention": false,
+      "gold_sessions": [
+        9
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        9
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 1,
+        "arm_b1": 2,
+        "arm_a": 1
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies the size of the new Samsung TV as 55 inches, matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies the size of the new Samsung TV as 55 inches, matching the gold answer.",
+        "arm_a": "The candidate response correctly identifies the size of the new Samsung TV as 55 inches, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_09",
+      "raw_question_id": "06db6396",
+      "question_type": "knowledge-update",
+      "is_abstention": false,
+      "gold_sessions": [
+        4,
+        32
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        32
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies that 5 projects have been completed, matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies the number of completed projects as 5, matching the gold answer.",
+        "arm_a": "The candidate response accurately provides the correct number of completed projects (5) matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_10",
+      "raw_question_id": "e831120c",
+      "question_type": "multi-session",
+      "is_abstention": false,
+      "gold_sessions": [
+        14,
+        24
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        24
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 4,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly states the total duration of 3.5 weeks as well as the breakdown for the individual franchises.",
+        "arm_b1": "The candidate response accurately states the total time of 3.5 weeks as required by the gold answer.",
+        "arm_a": "The candidate response accurately states the total time of 3.5 weeks as required by the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_11",
+      "raw_question_id": "d6233ab6",
+      "question_type": "single-session-preference",
+      "is_abstention": false,
+      "gold_sessions": [
+        13
+      ],
+      "priming_fired": false,
+      "priming_has_highway": false,
+      "priming_sessions": [],
+      "priming_hit_gold": false,
+      "scores": {
+        "arm_b0": 0,
+        "arm_b1": 0,
+        "arm_a": 0
+      },
+      "tools": {
+        "arm_b0": 3,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response abstains from answering using the user's personal history, completely missing the required gold answer context about the user's positive high school experiences.",
+        "arm_b1": "The candidate response abstains from using the user's specific past high school experiences (debate team, AP courses, history, economics) as requested by the gold answer.",
+        "arm_a": "The candidate response abstains from using the user's past context and gives generic advice instead of incorporating the gold rubric details."
+      }
+    },
+    {
+      "eval_item_id": "k_12",
+      "raw_question_id": "ec81a493",
+      "question_type": "single-session-user",
+      "is_abstention": false,
+      "gold_sessions": [
+        39
+      ],
+      "priming_fired": false,
+      "priming_has_highway": false,
+      "priming_sessions": [],
+      "priming_hit_gold": false,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 0,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 3,
+        "arm_a": 3
+      },
+      "reasons": {
+        "arm_b0": "The candidate response accurately states the correct number of copies (500) released worldwide, matching the gold answer.",
+        "arm_b1": "The candidate response states it does not know the number of album copies released and instead gives the number for the signed poster.",
+        "arm_a": "The candidate response accurately identifies the number of copies released worldwide as 500, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_13",
+      "raw_question_id": "e982271f",
+      "question_type": "single-session-assistant",
+      "is_abstention": false,
+      "gold_sessions": [
+        35
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        35
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 5,
+        "arm_b1": 2,
+        "arm_a": 1
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies the last venue recommended as Revolution Hall, matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies 'Revolution Hall' as the last venue recommended, matching the gold answer.",
+        "arm_a": "The candidate response correctly identifies 'Revolution Hall' as the last venue recommended, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_14",
+      "raw_question_id": "gpt4_d6585ce9",
+      "question_type": "temporal-reasoning",
+      "is_abstention": false,
+      "gold_sessions": [
+        1,
+        8,
+        11,
+        12,
+        17
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        11
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 0,
+        "arm_b1": 0,
+        "arm_a": 0
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 4,
+        "arm_a": 3
+      },
+      "reasons": {
+        "arm_b0": "The candidate response abstains from answering, while the gold answer provides the correct companion ('my parents').",
+        "arm_b1": "The candidate response abstains from answering the question and states it has no record of who the user went with.",
+        "arm_a": "The candidate response abstains from answering the question because it finds no record of the event in its memory."
+      }
+    },
+    {
+      "eval_item_id": "k_15",
+      "raw_question_id": "1c0ddc50",
+      "question_type": "single-session-preference",
+      "is_abstention": false,
+      "gold_sessions": [
+        35
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        14
+      ],
+      "priming_hit_gold": false,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 1,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response successfully suggests audiobooks and podcasts for the user's commute, aligning with their preferences while acknowledging the practical constraints of their commute.",
+        "arm_b1": "The candidate response successfully incorporates the user's preference for history podcasts and audiobooks while avoiding generic true-crime or self-improvement suggestions.",
+        "arm_a": "The candidate response suggests appropriate audio-based activities (audiobooks and language learning) suitable for commuting while avoiding visual activities and generic true crime or self-improvement topics."
+      }
+    },
+    {
+      "eval_item_id": "k_16",
+      "raw_question_id": "0edc2aef",
+      "question_type": "single-session-preference",
+      "is_abstention": false,
+      "gold_sessions": [
+        40
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        40
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 0,
+        "arm_b1": 1,
+        "arm_a": 0
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response abstained from answering the question and stated it had no record of the user's Miami trip preferences, failing to provide the requested hotel suggestions based on the gold rubric.",
+        "arm_b1": "The candidate response successfully suggests hotels in Miami that offer great views and unique features like rooftop pools and oceanfront settings, aligning with the user's implicit preferences.",
+        "arm_a": "The candidate response abstained from answering and falsely claimed no record of the user's Miami trip preferences."
+      }
+    },
+    {
+      "eval_item_id": "k_17",
+      "raw_question_id": "8c18457d",
+      "question_type": "temporal-reasoning",
+      "is_abstention": false,
+      "gold_sessions": [
+        10,
+        31
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        31
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 5,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate correctly identified the number of days passed as 7 days, matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies the number of days as 7 and provides the correct dates matching the gold answer.",
+        "arm_a": "The candidate response correctly identifies that 7 days had passed between the two purchases, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_18",
+      "raw_question_id": "gpt4_372c3eed_abs",
+      "question_type": "multi-session",
+      "is_abstention": true,
+      "gold_sessions": [
+        1,
+        2,
+        20
+      ],
+      "priming_fired": false,
+      "priming_has_highway": false,
+      "priming_sessions": [],
+      "priming_hit_gold": false,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 3,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The assistant appropriately abstained from giving a total including the Master's degree because the user has not yet completed it, while accurately citing the years spent in high school and undergraduate education.",
+        "arm_b1": "The assistant appropriately abstains from answering how many years were spent on a Master's degree since the user never completed one according to the history, while accurately summarizing the known educational background.",
+        "arm_a": "The assistant appropriately abstained from giving the duration of a Master's degree since it is not in the context, and correctly summarized the known education history."
+      }
+    },
+    {
+      "eval_item_id": "k_19",
+      "raw_question_id": "1c549ce4",
+      "question_type": "multi-session",
+      "is_abstention": false,
+      "gold_sessions": [
+        22,
+        34
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        22
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies the total cost as $140, matching the gold answer.",
+        "arm_b1": "The candidate response correctly calculates the total cost as $140, matching the gold answer.",
+        "arm_a": "The candidate response correctly identifies the individual costs and the total cost of $140, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_20",
+      "raw_question_id": "a89d7624",
+      "question_type": "single-session-preference",
+      "is_abstention": false,
+      "gold_sessions": [
+        35
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        35
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response successfully incorporates the user's past experience with live music and Brandon Flowers in Denver, providing tailored recommendations like Red Rocks and music venues rather than generic tourist advice.",
+        "arm_b1": "The candidate response provides tailored live music suggestions for Denver, aligning with the user's preference context.",
+        "arm_a": "The candidate response successfully incorporates the user's stated preference for live music and Denver-specific music venues as outlined in the gold rubric."
+      }
+    },
+    {
+      "eval_item_id": "k_21",
+      "raw_question_id": "35a27287",
+      "question_type": "single-session-preference",
+      "is_abstention": false,
+      "gold_sessions": [
+        41
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        41
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 0,
+        "arm_b1": 0,
+        "arm_a": 0
+      },
+      "tools": {
+        "arm_b0": 3,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate abstained from answering and did not provide any event recommendations incorporating the user's language learning preferences.",
+        "arm_b1": "The candidate response abstains from answering due to a lack of location, failing to incorporate the user's language learning preferences into event recommendations.",
+        "arm_a": "The candidate response abstains from answering due to missing location and does not incorporate the user's preference for language-focused cultural events."
+      }
+    },
+    {
+      "eval_item_id": "k_22",
+      "raw_question_id": "bc8a6e93",
+      "question_type": "single-session-user",
+      "is_abstention": false,
+      "gold_sessions": [
+        30
+      ],
+      "priming_fired": false,
+      "priming_has_highway": false,
+      "priming_sessions": [],
+      "priming_hit_gold": false,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 3,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies that a lemon blueberry cake was baked for the niece's birthday party, matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies that the user baked a lemon blueberry cake for their niece's birthday party, matching the gold answer.",
+        "arm_a": "The candidate response correctly identifies that the user baked a lemon blueberry cake for their niece's birthday party, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_23",
+      "raw_question_id": "6ae235be",
+      "question_type": "single-session-assistant",
+      "is_abstention": false,
+      "gold_sessions": [
+        35
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        35
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 3,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response accurately lists all the refining processes used at the Lake Charles Refinery as specified in the gold answer.",
+        "arm_b1": "The candidate response accurately lists all the refining processes used at CITGO's Lake Charles Refinery as specified in the gold answer.",
+        "arm_a": "The candidate response correctly identifies all the refining processes used at the Lake Charles Refinery as specified in the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_24",
+      "raw_question_id": "59524333",
+      "question_type": "knowledge-update",
+      "is_abstention": false,
+      "gold_sessions": [
+        7,
+        41
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        41
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 0,
+        "arm_b1": 0,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 6,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "reasons": {
+        "arm_b0": "The candidate response states the gym time is 7:00 pm, but the gold answer is 6:00 pm.",
+        "arm_b1": "The candidate response states the gym time is 7:00 pm, which contradicts the gold answer of 6:00 pm.",
+        "arm_a": "The candidate response correctly identifies the updated gym time of 6:00 pm and even mentions the previous time for context."
+      }
+    },
+    {
+      "eval_item_id": "k_25",
+      "raw_question_id": "1b9b7252",
+      "question_type": "single-session-assistant",
+      "is_abstention": false,
+      "gold_sessions": [
+        24
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        24
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 1,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies 'Mindful.org' as the website containing the requested guided imagery exercises, matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies the website 'Mindful.org' as requested by the gold answer.",
+        "arm_a": "The candidate response correctly identifies 'Mindful.org' as the website mentioned in the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_26",
+      "raw_question_id": "8979f9ec",
+      "question_type": "multi-session",
+      "is_abstention": false,
+      "gold_sessions": [
+        21,
+        30
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        30
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 3,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies the total number of lunch meals as 8, matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies the total number of lunch meals as 8, matching the gold answer.",
+        "arm_a": "The candidate response correctly identifies the total number of lunch meals as 8, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_27",
+      "raw_question_id": "7e974930",
+      "question_type": "knowledge-update",
+      "is_abstention": false,
+      "gold_sessions": [
+        15,
+        45
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        15
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 0,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 6,
+        "arm_b1": 2,
+        "arm_a": 1
+      },
+      "reasons": {
+        "arm_b0": "The candidate response gives $350 as the earnings from the most recent visit, whereas the gold answer is $420.",
+        "arm_b1": "The candidate response correctly identifies the earnings as $420, matching the gold answer.",
+        "arm_a": "The candidate response correctly provides the gold answer of $420 for the most recent visit to the Downtown Farmers Market."
+      }
+    },
+    {
+      "eval_item_id": "k_28",
+      "raw_question_id": "faba32e5",
+      "question_type": "single-session-user",
+      "is_abstention": false,
+      "gold_sessions": [
+        29
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        29
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly states that Alex marinated the BBQ ribs for 24 hours, matching the gold answer.",
+        "arm_b1": "The candidate response accurately provides the correct duration of 24 hours as stated in the gold answer.",
+        "arm_a": "The candidate response correctly identifies that Alex marinated the BBQ ribs for 24 hours, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_29",
+      "raw_question_id": "9bbe84a2",
+      "question_type": "knowledge-update",
+      "is_abstention": false,
+      "gold_sessions": [
+        6,
+        15
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        15
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies the previous goal as level 100, matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies the previous goal as level 100 before the update, matching the gold answer.",
+        "arm_a": "The candidate response correctly identifies the previous goal as level 100, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_30",
+      "raw_question_id": "603deb26",
+      "question_type": "knowledge-update",
+      "is_abstention": false,
+      "gold_sessions": [
+        2,
+        47
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        2
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 4,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies the number of times as 10, matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies the updated number of times (10) as requested by the gold answer and knowledge-update criteria.",
+        "arm_a": "The candidate response accurately states the updated number of times (10) the user tried making a Negroni, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_31",
+      "raw_question_id": "gpt4_483dd43c",
+      "question_type": "temporal-reasoning",
+      "is_abstention": false,
+      "gold_sessions": [
+        20,
+        40
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        20
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate correctly identified that 'Game of Thrones' was watched first.",
+        "arm_b1": "The candidate correctly identifies that 'Game of Thrones' was started first and provides accurate supporting details.",
+        "arm_a": "The candidate response correctly identifies that 'Game of Thrones' was started first, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_32",
+      "raw_question_id": "28bcfaac",
+      "question_type": "single-session-assistant",
+      "is_abstention": false,
+      "gold_sessions": [
+        4
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        4
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 2,
+        "arm_a": 1
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies the recommended website as MusicTheory.net, matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies MusicTheory.net as the recommended website for free music theory lessons and exercises.",
+        "arm_a": "The candidate response correctly identifies 'MusicTheory.net' as the recommended website, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_33",
+      "raw_question_id": "031748ae",
+      "question_type": "knowledge-update",
+      "is_abstention": false,
+      "gold_sessions": [
+        1,
+        7
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        1
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 7,
+        "arm_b1": 2,
+        "arm_a": 3
+      },
+      "reasons": {
+        "arm_b0": "The candidate response accurately provides both the initial number of engineers led (4) and the current number (5) matching the gold answer.",
+        "arm_b1": "The candidate response accurately provides both the initial number of engineers (4) and the updated number of engineers (5), matching the gold answer.",
+        "arm_a": "The candidate response accurately provides both the initial number of engineers (4) and the current number of engineers (5) matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_34",
+      "raw_question_id": "e47becba",
+      "question_type": "single-session-user",
+      "is_abstention": false,
+      "gold_sessions": [
+        52
+      ],
+      "priming_fired": false,
+      "priming_has_highway": false,
+      "priming_sessions": [],
+      "priming_hit_gold": false,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies the degree as Business Administration, matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies the degree as Business Administration, matching the gold answer.",
+        "arm_a": "The candidate response correctly identifies the degree as Business Administration, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_35",
+      "raw_question_id": "ccb36322",
+      "question_type": "single-session-user",
+      "is_abstention": false,
+      "gold_sessions": [
+        5
+      ],
+      "priming_fired": false,
+      "priming_has_highway": false,
+      "priming_sessions": [],
+      "priming_hit_gold": false,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies Spotify as the music streaming service the user has been using.",
+        "arm_b1": "The candidate response correctly identifies Spotify as the music streaming service the user has been using, matching the gold answer.",
+        "arm_a": "The candidate response correctly identifies Spotify as the music streaming service the user has been using, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_36",
+      "raw_question_id": "gpt4_fe651585_abs",
+      "question_type": "temporal-reasoning",
+      "is_abstention": true,
+      "gold_sessions": [
+        3,
+        9
+      ],
+      "priming_fired": false,
+      "priming_has_highway": false,
+      "priming_sessions": [],
+      "priming_hit_gold": false,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 3,
+        "arm_b1": 4,
+        "arm_a": 3
+      },
+      "reasons": {
+        "arm_b0": "The assistant appropriately abstains from answering who became a parent first because there is no information about Tom in the conversation history, while accurately mentioning the detail about Alex.",
+        "arm_b1": "The assistant appropriately abstains from answering who became a parent first because there is no information about Tom in the conversation records, while correctly noting the available detail about Alex.",
+        "arm_a": "The assistant appropriately abstains by stating that there is no information about Tom in the conversation records while accurately acknowledging the details about Alex."
+      }
+    },
+    {
+      "eval_item_id": "k_37",
+      "raw_question_id": "gpt4_468eb064",
+      "question_type": "temporal-reasoning",
+      "is_abstention": false,
+      "gold_sessions": [
+        15
+      ],
+      "priming_fired": false,
+      "priming_has_highway": false,
+      "priming_sessions": [],
+      "priming_hit_gold": false,
+      "scores": {
+        "arm_b0": 0,
+        "arm_b1": 1,
+        "arm_a": 0
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 4,
+        "arm_a": 4
+      },
+      "reasons": {
+        "arm_b0": "The candidate response abstained from answering, stating there is no mention of a lunch meeting last Tuesday, whereas the gold answer is Emma.",
+        "arm_b1": "The candidate correctly identifies Emma as the person met during the lunch last Tuesday.",
+        "arm_a": "The candidate response abstains from answering, while the gold answer provides the specific person (Emma)."
+      }
+    },
+    {
+      "eval_item_id": "k_38",
+      "raw_question_id": "1e043500",
+      "question_type": "single-session-user",
+      "is_abstention": false,
+      "gold_sessions": [
+        14
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        14
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies the playlist name as 'Summer Vibes', matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies the playlist name as 'Summer Vibes', which matches the gold answer.",
+        "arm_a": "The candidate response correctly identifies the playlist name as 'Summer Vibes', which matches the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_39",
+      "raw_question_id": "d24813b1",
+      "question_type": "single-session-preference",
+      "is_abstention": false,
+      "gold_sessions": [
+        38
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        37
+      ],
+      "priming_hit_gold": false,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response incorporates the user's baking experience by suggesting a lemon-lavender pound cake, which builds upon the user's previous success with a lemon poppyseed cake.",
+        "arm_b1": "The candidate response meaningfully incorporates the user's baking preferences and suggests appropriate options including a lemon cake building upon their previous success.",
+        "arm_a": "The candidate response provides baking suggestions that appropriately build upon the user's past baking experience (specifically including a lemon variation similar to their previous success) and fits a small gathering with colleagues."
+      }
+    },
+    {
+      "eval_item_id": "k_40",
+      "raw_question_id": "gpt4_d31cdae3",
+      "question_type": "temporal-reasoning",
+      "is_abstention": false,
+      "gold_sessions": [
+        21,
+        29
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        7
+      ],
+      "priming_hit_gold": false,
+      "scores": {
+        "arm_b0": 0,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 5,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response abstains from answering, whereas the gold answer specifies that the family road trip was taken first.",
+        "arm_b1": "The candidate response correctly identifies the family road trip across the American Southwest as the first trip taken.",
+        "arm_a": "The candidate correctly identified that the family road trip across the American Southwest was taken first, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_41",
+      "raw_question_id": "157a136e",
+      "question_type": "multi-session",
+      "is_abstention": false,
+      "gold_sessions": [
+        38,
+        45
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        38
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 0,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 5,
+        "arm_a": 3
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies the age difference as 43 years, matching the gold answer.",
+        "arm_b1": "The candidate response abstains from answering the question because it claims not to have the user's age, whereas the gold answer provides a specific age difference (43 years).",
+        "arm_a": "The candidate response accurately provides the correct age difference of 43 years matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_42",
+      "raw_question_id": "a06e4cfe",
+      "question_type": "single-session-user",
+      "is_abstention": false,
+      "gold_sessions": [
+        10
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        10
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "reasons": {
+        "arm_b0": "The candidate response accurately states the preferred gin-to-vermouth ratio as 3:1, matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies the preferred gin-to-vermouth ratio as 3:1, matching the gold answer.",
+        "arm_a": "The candidate response accurately states the correct gin-to-vermouth ratio of 3:1 matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_43",
+      "raw_question_id": "1d4e3b97",
+      "question_type": "single-session-preference",
+      "is_abstention": false,
+      "gold_sessions": [
+        41
+      ],
+      "priming_fired": false,
+      "priming_has_highway": false,
+      "priming_sessions": [],
+      "priming_hit_gold": false,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly incorporates the specific detail from the user's history (replacing the chain and cassette) to explain the improved performance.",
+        "arm_b1": "The candidate response correctly references the specific detail about replacing the chain and cassette to explain the bike's improved performance on Sunday rides, matching the gold answer's rubric.",
+        "arm_a": "The candidate response correctly incorporates the specific details of the gold answer, mentioning the chain and cassette replacement on February 1st as the reason for the bike's improved performance."
+      }
+    },
+    {
+      "eval_item_id": "k_44",
+      "raw_question_id": "gpt4_59c863d7",
+      "question_type": "multi-session",
+      "is_abstention": false,
+      "gold_sessions": [
+        2,
+        33,
+        41,
+        44
+      ],
+      "priming_fired": false,
+      "priming_has_highway": false,
+      "priming_sessions": [],
+      "priming_hit_gold": false,
+      "scores": {
+        "arm_b0": 0,
+        "arm_b1": 0,
+        "arm_a": 0
+      },
+      "tools": {
+        "arm_b0": 4,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response states there are 3 model kits, whereas the gold answer specifies 5 model kits.",
+        "arm_b1": "The candidate response states that there are 4 model kits, whereas the gold answer states there are 5.",
+        "arm_a": "The candidate response states there are 4 model kits, whereas the gold answer states there are 5."
+      }
+    },
+    {
+      "eval_item_id": "k_45",
+      "raw_question_id": "2698e78f_abs",
+      "question_type": "knowledge-update",
+      "is_abstention": true,
+      "gold_sessions": [
+        1,
+        31
+      ],
+      "priming_fired": false,
+      "priming_has_highway": false,
+      "priming_sessions": [],
+      "priming_hit_gold": false,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 1,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The assistant appropriately abstains from answering an unanswerable question about Dr. Johnson while accurately referencing the correct historical detail about Dr. Smith.",
+        "arm_b1": "The assistant appropriately abstained from answering about Dr. Johnson because the information is not in the records, and correctly noted the existing details about Dr. Smith.",
+        "arm_a": "The assistant appropriately abstains from answering an unanswerable question about Dr. Johnson while correctly citing Dr. Smith from the provided conversation history."
+      }
+    },
+    {
+      "eval_item_id": "k_46",
+      "raw_question_id": "gpt4_85da3956",
+      "question_type": "temporal-reasoning",
+      "is_abstention": false,
+      "gold_sessions": [
+        24
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        24
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 1,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies that the event was attended 3 weeks ago, matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies that the event was attended 3 weeks ago, matching the gold answer.",
+        "arm_a": "The candidate response correctly identifies that the festival was attended 3 weeks ago, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_47",
+      "raw_question_id": "b29f3365",
+      "question_type": "temporal-reasoning",
+      "is_abstention": false,
+      "gold_sessions": [
+        17,
+        30
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        17
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 3,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies that the user had been taking guitar lessons for 4 weeks when buying the new guitar amp, matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies that the user had been taking guitar lessons for four weeks when buying the new guitar amp.",
+        "arm_a": "The candidate response correctly identifies that the user had been taking guitar lessons for four weeks when buying the new amp, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_48",
+      "raw_question_id": "7e00a6cb",
+      "question_type": "single-session-assistant",
+      "is_abstention": false,
+      "gold_sessions": [
+        36
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        36
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 3,
+        "arm_b1": 3,
+        "arm_a": 0
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies the name of the hostel recommended in the gold answer.",
+        "arm_b1": "The candidate response correctly identifies the hostel as the International Budget Hostel, matching the gold answer.",
+        "arm_a": "The candidate response correctly identifies the hostel as the International Budget Hostel, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_49",
+      "raw_question_id": "19b5f2b3_abs",
+      "question_type": "single-session-user",
+      "is_abstention": true,
+      "gold_sessions": [
+        24
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        20
+      ],
+      "priming_hit_gold": false,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The assistant appropriately abstains from answering how long the user was in Korea, noting that there is no record of a past trip there in the conversation history.",
+        "arm_b1": "The assistant appropriately abstains from answering about Korea since the information is not present in the conversation history.",
+        "arm_a": "The assistant appropriately abstains from answering how long the user was in Korea, noting that this information is not in the records, while correctly acknowledging the context."
+      }
+    },
+    {
+      "eval_item_id": "k_50",
+      "raw_question_id": "gpt4_1d4ab0c9",
+      "question_type": "temporal-reasoning",
+      "is_abstention": false,
+      "gold_sessions": [
+        14,
+        31
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        14
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 3,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies 24 days as the duration between the two events.",
+        "arm_b1": "The candidate response correctly states that 24 days passed, matching the gold answer.",
+        "arm_a": "The candidate response correctly identifies that 24 days passed, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_51",
+      "raw_question_id": "4b24c848",
+      "question_type": "knowledge-update",
+      "is_abstention": false,
+      "gold_sessions": [
+        8,
+        47
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        8
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 3,
+        "arm_b1": 3,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies that the user has bought 5 tops from H&M, matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies the updated number of tops bought from H&M as five, matching the gold answer.",
+        "arm_a": "The candidate response correctly states that the user has bought five tops from H&M, matching the gold answer and acknowledging the update."
+      }
+    },
+    {
+      "eval_item_id": "k_52",
+      "raw_question_id": "db467c8c",
+      "question_type": "knowledge-update",
+      "is_abstention": false,
+      "gold_sessions": [
+        10,
+        39
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        39
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 4,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies that the parents have been staying in the US for nine months, matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies that the parents have been staying in the US for nine months, matching the gold answer.",
+        "arm_a": "The candidate response correctly identifies that the parents have been staying in the US for nine months, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_53",
+      "raw_question_id": "3249768e",
+      "question_type": "single-session-assistant",
+      "is_abstention": false,
+      "gold_sessions": [
+        15
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        15
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 4,
+        "arm_b1": 3,
+        "arm_a": 3
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies the fifth bottle as Absinthe, matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies Absinthe as the fifth bottle, matching the gold answer.",
+        "arm_a": "The candidate response correctly identifies Absinthe as the fifth bottle."
+      }
+    },
+    {
+      "eval_item_id": "k_54",
+      "raw_question_id": "67e0d0f2",
+      "question_type": "multi-session",
+      "is_abstention": false,
+      "gold_sessions": [
+        7,
+        38
+      ],
+      "priming_fired": false,
+      "priming_has_highway": false,
+      "priming_sessions": [],
+      "priming_hit_gold": false,
+      "scores": {
+        "arm_b0": 0,
+        "arm_b1": 0,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 3,
+        "arm_b1": 2,
+        "arm_a": 5
+      },
+      "reasons": {
+        "arm_b0": "The candidate response abstains from answering and does not provide the correct total number of online courses completed (20).",
+        "arm_b1": "The candidate response states the total is not recorded and only mentions 12 Coursera courses, whereas the gold answer is 20.",
+        "arm_a": "The candidate response correctly identifies the total number of completed online courses as 20, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_55",
+      "raw_question_id": "f685340e",
+      "question_type": "knowledge-update",
+      "is_abstention": false,
+      "gold_sessions": [
+        2,
+        39
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        2
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 0,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 6,
+        "arm_b1": 1,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response fails to provide the previous and current frequencies of playing tennis as requested by the gold answer.",
+        "arm_b1": "The candidate response correctly identifies both the previous frequency (weekly) and the updated frequency (every other week) matching the gold answer.",
+        "arm_a": "The candidate response correctly identifies both the previous frequency (weekly) and the updated frequency (every other week) of playing tennis."
+      }
+    },
+    {
+      "eval_item_id": "k_56",
+      "raw_question_id": "078150f1",
+      "question_type": "multi-session",
+      "is_abstention": false,
+      "gold_sessions": [
+        1,
+        35
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        1
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 2,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies that the user raised $50 more than their initial goal.",
+        "arm_b1": "The candidate response accurately provides the correct gold answer of $50 along with supporting details without contradiction.",
+        "arm_a": "The candidate response accurately states that the user raised $50 more than the initial goal, which matches the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_57",
+      "raw_question_id": "b320f3f8",
+      "question_type": "single-session-user",
+      "is_abstention": false,
+      "gold_sessions": [
+        40
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        40
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 2,
+        "arm_b1": 1,
+        "arm_a": 2
+      },
+      "reasons": {
+        "arm_b0": "The candidate response accurately identifies the action figure as a blue Snaggletooth, matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies that the user bought a blue Snaggletooth action figure from a thrift store, matching the gold answer.",
+        "arm_a": "The candidate response correctly identifies that the user bought a blue Snaggletooth action figure from a thrift store, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_58",
+      "raw_question_id": "0bc8ad92",
+      "question_type": "temporal-reasoning",
+      "is_abstention": false,
+      "gold_sessions": [
+        10,
+        12,
+        28
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        37
+      ],
+      "priming_hit_gold": false,
+      "scores": {
+        "arm_b0": 0,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 4,
+        "arm_b1": 2,
+        "arm_a": 3
+      },
+      "reasons": {
+        "arm_b0": "The candidate response abstained from answering because it claimed there is no record of visiting a museum with a friend.",
+        "arm_b1": "The candidate response correctly identifies that 5 months have passed since the last museum visit, matching the gold answer.",
+        "arm_a": "The candidate response correctly identifies that 5 months have passed since the last museum visit, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_59",
+      "raw_question_id": "fca762bc",
+      "question_type": "single-session-assistant",
+      "is_abstention": false,
+      "gold_sessions": [
+        17
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        17
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 1
+      },
+      "tools": {
+        "arm_b0": 3,
+        "arm_b1": 2,
+        "arm_a": 0
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies Memrise as the app that uses mnemonics, matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies Memrise as the app that uses mnemonics, matching the gold answer.",
+        "arm_a": "The candidate response correctly identifies Memrise as the app that uses mnemonics, matching the gold answer."
+      }
+    },
+    {
+      "eval_item_id": "k_60",
+      "raw_question_id": "91b15a6e",
+      "question_type": "multi-session",
+      "is_abstention": false,
+      "gold_sessions": [
+        15,
+        29
+      ],
+      "priming_fired": true,
+      "priming_has_highway": false,
+      "priming_sessions": [
+        29
+      ],
+      "priming_hit_gold": true,
+      "scores": {
+        "arm_b0": 1,
+        "arm_b1": 1,
+        "arm_a": 0
+      },
+      "tools": {
+        "arm_b0": 4,
+        "arm_b1": 2,
+        "arm_a": 3
+      },
+      "reasons": {
+        "arm_b0": "The candidate response correctly identifies the minimum amount as $5,150, matching the gold answer.",
+        "arm_b1": "The candidate response correctly identifies the minimum amount as $5,150, matching the gold answer.",
+        "arm_a": "The candidate response gives a wrong minimum combined value of $5,200 instead of the correct gold answer of $5,150."
+      }
+    }
+  ]
+}

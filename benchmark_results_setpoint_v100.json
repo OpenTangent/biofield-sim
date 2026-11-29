@@ -1,0 +1,1347 @@
+{
+  "generated_utc": "2026-11-29T03:56:39.765392+00:00",
+  "elapsed_s": 7.19,
+  "seeds": 30,
+  "part_a_1hop": {
+    "world": "1hop_v070_exact_30seeds",
+    "baselines": {
+      "1hop_symnorm": {
+        "800": {
+          "recall_at_8": 0.6083,
+          "recall_at_8_sd": 0.1434,
+          "recall_at_16": 0.8958,
+          "calls": 2.7
+        },
+        "1100": {
+          "recall_at_8": 0.8042,
+          "recall_at_8_sd": 0.0951,
+          "recall_at_16": 0.9083,
+          "calls": 4.1667
+        },
+        "1900": {
+          "recall_at_8": 0.7,
+          "recall_at_8_sd": 0.1275,
+          "recall_at_16": 0.95,
+          "calls": 2.3333
+        }
+      },
+      "1hop_condnorm": {
+        "800": {
+          "recall_at_8": 0.2833,
+          "recall_at_8_sd": 0.1404,
+          "recall_at_16": 0.6708,
+          "calls": 3.2
+        },
+        "1100": {
+          "recall_at_8": 0.8833,
+          "recall_at_8_sd": 0.0909,
+          "recall_at_16": 0.9583,
+          "calls": 3.7333
+        },
+        "1900": {
+          "recall_at_8": 0.9167,
+          "recall_at_8_sd": 0.1087,
+          "recall_at_16": 1.0,
+          "calls": 1.4333
+        }
+      },
+      "1hop_pmi": {
+        "800": {
+          "recall_at_8": 0.2833,
+          "recall_at_8_sd": 0.1404,
+          "recall_at_16": 0.6708,
+          "calls": 3.1667
+        },
+        "1100": {
+          "recall_at_8": 0.8833,
+          "recall_at_8_sd": 0.0909,
+          "recall_at_16": 0.9583,
+          "calls": 3.7333
+        },
+        "1900": {
+          "recall_at_8": 0.9167,
+          "recall_at_8_sd": 0.1087,
+          "recall_at_16": 1.0,
+          "calls": 1.4333
+        }
+      },
+      "actr_powerlaw_fan": {
+        "800": {
+          "recall_at_8": 0.5333,
+          "recall_at_8_sd": 0.1067,
+          "recall_at_16": 0.8875,
+          "calls": 2.7333
+        },
+        "1100": {
+          "recall_at_8": 0.85,
+          "recall_at_8_sd": 0.0935,
+          "recall_at_16": 0.9583,
+          "calls": 4.2667
+        },
+        "1900": {
+          "recall_at_8": 0.9875,
+          "recall_at_8_sd": 0.0375,
+          "recall_at_16": 1.0,
+          "calls": 1.1
+        }
+      },
+      "hebb_static_2hop": {
+        "800": {
+          "recall_at_8": 0.6083,
+          "recall_at_8_sd": 0.1359,
+          "recall_at_16": 0.9083,
+          "calls": 2.5667
+        },
+        "1100": {
+          "recall_at_8": 0.2958,
+          "recall_at_8_sd": 0.1425,
+          "recall_at_16": 0.5458,
+          "calls": 7.5333
+        },
+        "1900": {
+          "recall_at_8": 0.575,
+          "recall_at_8_sd": 0.1534,
+          "recall_at_16": 0.8708,
+          "calls": 2.6
+        }
+      }
+    },
+    "legacy_unstable_k_sweep": {
+      "K=1": {
+        "800": {
+          "recall_at_8": 0.6083,
+          "recall_at_8_sd": 0.1434,
+          "recall_at_16": 0.8958,
+          "calls": 2.7
+        },
+        "1100": {
+          "recall_at_8": 0.8042,
+          "recall_at_8_sd": 0.0951,
+          "recall_at_16": 0.9083,
+          "calls": 4.1667
+        },
+        "1900": {
+          "recall_at_8": 0.7,
+          "recall_at_8_sd": 0.1275,
+          "recall_at_16": 0.95,
+          "calls": 2.3333
+        }
+      },
+      "K=5": {
+        "800": {
+          "recall_at_8": 0.6125,
+          "recall_at_8_sd": 0.1305,
+          "recall_at_16": 0.9,
+          "calls": 2.6667
+        },
+        "1100": {
+          "recall_at_8": 0.7833,
+          "recall_at_8_sd": 0.0965,
+          "recall_at_16": 0.9,
+          "calls": 4.6333
+        },
+        "1900": {
+          "recall_at_8": 0.6792,
+          "recall_at_8_sd": 0.1318,
+          "recall_at_16": 0.9458,
+          "calls": 2.3333
+        }
+      },
+      "K=15": {
+        "800": {
+          "recall_at_8": 0.6125,
+          "recall_at_8_sd": 0.1264,
+          "recall_at_16": 0.9,
+          "calls": 2.6333
+        },
+        "1100": {
+          "recall_at_8": 0.7542,
+          "recall_at_8_sd": 0.094,
+          "recall_at_16": 0.8875,
+          "calls": 4.7333
+        },
+        "1900": {
+          "recall_at_8": 0.6542,
+          "recall_at_8_sd": 0.1278,
+          "recall_at_16": 0.9333,
+          "calls": 2.3667
+        }
+      },
+      "K=25": {
+        "800": {
+          "recall_at_8": 0.6083,
+          "recall_at_8_sd": 0.1196,
+          "recall_at_16": 0.9083,
+          "calls": 2.6
+        },
+        "1100": {
+          "recall_at_8": 0.7125,
+          "recall_at_8_sd": 0.1028,
+          "recall_at_16": 0.8708,
+          "calls": 4.9333
+        },
+        "1900": {
+          "recall_at_8": 0.6167,
+          "recall_at_8_sd": 0.1477,
+          "recall_at_16": 0.9042,
+          "calls": 2.4667
+        }
+      },
+      "K=50": {
+        "800": {
+          "recall_at_8": 0.6125,
+          "recall_at_8_sd": 0.1179,
+          "recall_at_16": 0.9,
+          "calls": 2.6
+        },
+        "1100": {
+          "recall_at_8": 0.5333,
+          "recall_at_8_sd": 0.1328,
+          "recall_at_16": 0.7917,
+          "calls": 5.7333
+        },
+        "1900": {
+          "recall_at_8": 0.55,
+          "recall_at_8_sd": 0.15,
+          "recall_at_16": 0.85,
+          "calls": 2.6667
+        }
+      },
+      "K=100": {
+        "800": {
+          "recall_at_8": 0.6042,
+          "recall_at_8_sd": 0.1167,
+          "recall_at_16": 0.9042,
+          "calls": 2.5667
+        },
+        "1100": {
+          "recall_at_8": 0.0917,
+          "recall_at_8_sd": 0.1017,
+          "recall_at_16": 0.2333,
+          "calls": 8.2
+        },
+        "1900": {
+          "recall_at_8": 0.4167,
+          "recall_at_8_sd": 0.1419,
+          "recall_at_16": 0.7125,
+          "calls": 2.9333
+        }
+      },
+      "K=200": {
+        "800": {
+          "recall_at_8": 0.6,
+          "recall_at_8_sd": 0.1181,
+          "recall_at_16": 0.9042,
+          "calls": 2.5667
+        },
+        "1100": {
+          "recall_at_8": 0.0042,
+          "recall_at_8_sd": 0.0224,
+          "recall_at_16": 0.0125,
+          "calls": 9.7333
+        },
+        "1900": {
+          "recall_at_8": 0.3167,
+          "recall_at_8_sd": 0.1397,
+          "recall_at_16": 0.625,
+          "calls": 2.9667
+        }
+      }
+    },
+    "convergent_ppr": {
+      "alpha=0.35": {
+        "alpha": 0.35,
+        "leak": 0.2275,
+        "rho_M": 0.95775,
+        "k_sweep": {
+          "K=1": {
+            "800": {
+              "recall_at_8": 0.6083,
+              "recall_at_8_sd": 0.1434,
+              "recall_at_16": 0.8958,
+              "calls": 2.7
+            },
+            "1100": {
+              "recall_at_8": 0.8042,
+              "recall_at_8_sd": 0.0951,
+              "recall_at_16": 0.9083,
+              "calls": 4.1667
+            },
+            "1900": {
+              "recall_at_8": 0.7,
+              "recall_at_8_sd": 0.1275,
+              "recall_at_16": 0.95,
+              "calls": 2.3333
+            }
+          },
+          "K=5": {
+            "800": {
+              "recall_at_8": 0.6083,
+              "recall_at_8_sd": 0.1434,
+              "recall_at_16": 0.8958,
+              "calls": 2.7
+            },
+            "1100": {
+              "recall_at_8": 0.8,
+              "recall_at_8_sd": 0.0946,
+              "recall_at_16": 0.9042,
+              "calls": 4.6
+            },
+            "1900": {
+              "recall_at_8": 0.6875,
+              "recall_at_8_sd": 0.1281,
+              "recall_at_16": 0.9458,
+              "calls": 2.3333
+            }
+          },
+          "K=15": {
+            "800": {
+              "recall_at_8": 0.6125,
+              "recall_at_8_sd": 0.1305,
+              "recall_at_16": 0.8958,
+              "calls": 2.7
+            },
+            "1100": {
+              "recall_at_8": 0.7833,
+              "recall_at_8_sd": 0.0965,
+              "recall_at_16": 0.9,
+              "calls": 4.6333
+            },
+            "1900": {
+              "recall_at_8": 0.6833,
+              "recall_at_8_sd": 0.132,
+              "recall_at_16": 0.9458,
+              "calls": 2.3333
+            }
+          },
+          "K=25": {
+            "800": {
+              "recall_at_8": 0.6125,
+              "recall_at_8_sd": 0.1305,
+              "recall_at_16": 0.9,
+              "calls": 2.6667
+            },
+            "1100": {
+              "recall_at_8": 0.775,
+              "recall_at_8_sd": 0.099,
+              "recall_at_16": 0.9,
+              "calls": 4.6667
+            },
+            "1900": {
+              "recall_at_8": 0.6792,
+              "recall_at_8_sd": 0.1318,
+              "recall_at_16": 0.9458,
+              "calls": 2.3333
+            }
+          },
+          "K=50": {
+            "800": {
+              "recall_at_8": 0.6167,
+              "recall_at_8_sd": 0.1247,
+              "recall_at_16": 0.9,
+              "calls": 2.6667
+            },
+            "1100": {
+              "recall_at_8": 0.7708,
+              "recall_at_8_sd": 0.0918,
+              "recall_at_16": 0.8958,
+              "calls": 4.7
+            },
+            "1900": {
+              "recall_at_8": 0.6583,
+              "recall_at_8_sd": 0.1205,
+              "recall_at_16": 0.9375,
+              "calls": 2.3333
+            }
+          },
+          "K=100": {
+            "800": {
+              "recall_at_8": 0.6167,
+              "recall_at_8_sd": 0.1247,
+              "recall_at_16": 0.9,
+              "calls": 2.6667
+            },
+            "1100": {
+              "recall_at_8": 0.7667,
+              "recall_at_8_sd": 0.0954,
+              "recall_at_16": 0.8917,
+              "calls": 4.7
+            },
+            "1900": {
+              "recall_at_8": 0.6542,
+              "recall_at_8_sd": 0.1278,
+              "recall_at_16": 0.9333,
+              "calls": 2.3667
+            }
+          },
+          "K=200": {
+            "800": {
+              "recall_at_8": 0.6125,
+              "recall_at_8_sd": 0.1264,
+              "recall_at_16": 0.9,
+              "calls": 2.6667
+            },
+            "1100": {
+              "recall_at_8": 0.7625,
+              "recall_at_8_sd": 0.0933,
+              "recall_at_16": 0.8917,
+              "calls": 4.7
+            },
+            "1900": {
+              "recall_at_8": 0.6542,
+              "recall_at_8_sd": 0.1278,
+              "recall_at_16": 0.9333,
+              "calls": 2.3667
+            }
+          }
+        },
+        "closed_form": {
+          "800": {
+            "recall_at_8": 0.6125,
+            "recall_at_8_sd": 0.1264,
+            "recall_at_16": 0.9,
+            "calls": 2.6667
+          },
+          "1100": {
+            "recall_at_8": 0.7625,
+            "recall_at_8_sd": 0.0933,
+            "recall_at_16": 0.8917,
+            "calls": 4.7
+          },
+          "1900": {
+            "recall_at_8": 0.6542,
+            "recall_at_8_sd": 0.1278,
+            "recall_at_16": 0.9333,
+            "calls": 2.3667
+          }
+        }
+      },
+      "alpha=0.55": {
+        "alpha": 0.55,
+        "leak": 0.3575,
+        "rho_M": 0.97075,
+        "k_sweep": {
+          "K=1": {
+            "800": {
+              "recall_at_8": 0.6083,
+              "recall_at_8_sd": 0.1434,
+              "recall_at_16": 0.8958,
+              "calls": 2.7
+            },
+            "1100": {
+              "recall_at_8": 0.8042,
+              "recall_at_8_sd": 0.0951,
+              "recall_at_16": 0.9083,
+              "calls": 4.1667
+            },
+            "1900": {
+              "recall_at_8": 0.7,
+              "recall_at_8_sd": 0.1275,
+              "recall_at_16": 0.95,
+              "calls": 2.3333
+            }
+          },
+          "K=5": {
+            "800": {
+              "recall_at_8": 0.6042,
+              "recall_at_8_sd": 0.1372,
+              "recall_at_16": 0.8958,
+              "calls": 2.7
+            },
+            "1100": {
+              "recall_at_8": 0.8,
+              "recall_at_8_sd": 0.0946,
+              "recall_at_16": 0.9042,
+              "calls": 4.6
+            },
+            "1900": {
+              "recall_at_8": 0.6875,
+              "recall_at_8_sd": 0.1281,
+              "recall_at_16": 0.9458,
+              "calls": 2.3333
+            }
+          },
+          "K=15": {
+            "800": {
+              "recall_at_8": 0.6125,
+              "recall_at_8_sd": 0.1305,
+              "recall_at_16": 0.9,
+              "calls": 2.6667
+            },
+            "1100": {
+              "recall_at_8": 0.775,
+              "recall_at_8_sd": 0.099,
+              "recall_at_16": 0.9,
+              "calls": 4.6667
+            },
+            "1900": {
+              "recall_at_8": 0.6792,
+              "recall_at_8_sd": 0.1318,
+              "recall_at_16": 0.9458,
+              "calls": 2.3333
+            }
+          },
+          "K=25": {
+            "800": {
+              "recall_at_8": 0.6167,
+              "recall_at_8_sd": 0.1247,
+              "recall_at_16": 0.9,
+              "calls": 2.6667
+            },
+            "1100": {
+              "recall_at_8": 0.7708,
+              "recall_at_8_sd": 0.0918,
+              "recall_at_16": 0.8958,
+              "calls": 4.7
+            },
+            "1900": {
+              "recall_at_8": 0.6583,
+              "recall_at_8_sd": 0.1205,
+              "recall_at_16": 0.9375,
+              "calls": 2.3333
+            }
+          },
+          "K=50": {
+            "800": {
+              "recall_at_8": 0.6125,
+              "recall_at_8_sd": 0.1264,
+              "recall_at_16": 0.9,
+              "calls": 2.6333
+            },
+            "1100": {
+              "recall_at_8": 0.7542,
+              "recall_at_8_sd": 0.094,
+              "recall_at_16": 0.8833,
+              "calls": 4.7333
+            },
+            "1900": {
+              "recall_at_8": 0.65,
+              "recall_at_8_sd": 0.1225,
+              "recall_at_16": 0.9292,
+              "calls": 2.4
+            }
+          },
+          "K=100": {
+            "800": {
+              "recall_at_8": 0.6125,
+              "recall_at_8_sd": 0.1264,
+              "recall_at_16": 0.9042,
+              "calls": 2.6
+            },
+            "1100": {
+              "recall_at_8": 0.7333,
+              "recall_at_8_sd": 0.0954,
+              "recall_at_16": 0.8708,
+              "calls": 4.9
+            },
+            "1900": {
+              "recall_at_8": 0.625,
+              "recall_at_8_sd": 0.1479,
+              "recall_at_16": 0.9125,
+              "calls": 2.4333
+            }
+          },
+          "K=200": {
+            "800": {
+              "recall_at_8": 0.6083,
+              "recall_at_8_sd": 0.1196,
+              "recall_at_16": 0.9042,
+              "calls": 2.6
+            },
+            "1100": {
+              "recall_at_8": 0.7125,
+              "recall_at_8_sd": 0.1028,
+              "recall_at_16": 0.8667,
+              "calls": 4.9
+            },
+            "1900": {
+              "recall_at_8": 0.625,
+              "recall_at_8_sd": 0.1479,
+              "recall_at_16": 0.9083,
+              "calls": 2.4667
+            }
+          }
+        },
+        "closed_form": {
+          "800": {
+            "recall_at_8": 0.6083,
+            "recall_at_8_sd": 0.1196,
+            "recall_at_16": 0.9042,
+            "calls": 2.6
+          },
+          "1100": {
+            "recall_at_8": 0.7125,
+            "recall_at_8_sd": 0.1028,
+            "recall_at_16": 0.8667,
+            "calls": 4.9
+          },
+          "1900": {
+            "recall_at_8": 0.625,
+            "recall_at_8_sd": 0.1479,
+            "recall_at_16": 0.9083,
+            "calls": 2.4667
+          }
+        }
+      },
+      "alpha=0.75": {
+        "alpha": 0.75,
+        "leak": 0.4875,
+        "rho_M": 0.98375,
+        "k_sweep": {
+          "K=1": {
+            "800": {
+              "recall_at_8": 0.6083,
+              "recall_at_8_sd": 0.1434,
+              "recall_at_16": 0.8958,
+              "calls": 2.7
+            },
+            "1100": {
+              "recall_at_8": 0.8042,
+              "recall_at_8_sd": 0.0951,
+              "recall_at_16": 0.9083,
+              "calls": 4.1667
+            },
+            "1900": {
+              "recall_at_8": 0.7,
+              "recall_at_8_sd": 0.1275,
+              "recall_at_16": 0.95,
+              "calls": 2.3333
+            }
+          },
+          "K=5": {
+            "800": {
+              "recall_at_8": 0.6042,
+              "recall_at_8_sd": 0.1372,
+              "recall_at_16": 0.8958,
+              "calls": 2.7
+            },
+            "1100": {
+              "recall_at_8": 0.8,
+              "recall_at_8_sd": 0.0946,
+              "recall_at_16": 0.9,
+              "calls": 4.6
+            },
+            "1900": {
+              "recall_at_8": 0.6875,
+              "recall_at_8_sd": 0.1281,
+              "recall_at_16": 0.9458,
+              "calls": 2.3333
+            }
+          },
+          "K=15": {
+            "800": {
+              "recall_at_8": 0.6167,
+              "recall_at_8_sd": 0.1247,
+              "recall_at_16": 0.9,
+              "calls": 2.6667
+            },
+            "1100": {
+              "recall_at_8": 0.7708,
+              "recall_at_8_sd": 0.0918,
+              "recall_at_16": 0.8958,
+              "calls": 4.7
+            },
+            "1900": {
+              "recall_at_8": 0.6625,
+              "recall_at_8_sd": 0.1256,
+              "recall_at_16": 0.9417,
+              "calls": 2.3333
+            }
+          },
+          "K=25": {
+            "800": {
+              "recall_at_8": 0.6125,
+              "recall_at_8_sd": 0.1264,
+              "recall_at_16": 0.8958,
+              "calls": 2.6667
+            },
+            "1100": {
+              "recall_at_8": 0.7542,
+              "recall_at_8_sd": 0.094,
+              "recall_at_16": 0.8875,
+              "calls": 4.7333
+            },
+            "1900": {
+              "recall_at_8": 0.6542,
+              "recall_at_8_sd": 0.1278,
+              "recall_at_16": 0.9333,
+              "calls": 2.3667
+            }
+          },
+          "K=50": {
+            "800": {
+              "recall_at_8": 0.6083,
+              "recall_at_8_sd": 0.1196,
+              "recall_at_16": 0.9042,
+              "calls": 2.6
+            },
+            "1100": {
+              "recall_at_8": 0.7125,
+              "recall_at_8_sd": 0.1028,
+              "recall_at_16": 0.8708,
+              "calls": 4.9
+            },
+            "1900": {
+              "recall_at_8": 0.625,
+              "recall_at_8_sd": 0.1479,
+              "recall_at_16": 0.9042,
+              "calls": 2.4667
+            }
+          },
+          "K=100": {
+            "800": {
+              "recall_at_8": 0.6083,
+              "recall_at_8_sd": 0.1196,
+              "recall_at_16": 0.9042,
+              "calls": 2.6
+            },
+            "1100": {
+              "recall_at_8": 0.6458,
+              "recall_at_8_sd": 0.1372,
+              "recall_at_16": 0.8542,
+              "calls": 5.2
+            },
+            "1900": {
+              "recall_at_8": 0.6,
+              "recall_at_8_sd": 0.1528,
+              "recall_at_16": 0.8833,
+              "calls": 2.5333
+            }
+          },
+          "K=200": {
+            "800": {
+              "recall_at_8": 0.6042,
+              "recall_at_8_sd": 0.1211,
+              "recall_at_16": 0.9,
+              "calls": 2.6
+            },
+            "1100": {
+              "recall_at_8": 0.6125,
+              "recall_at_8_sd": 0.1264,
+              "recall_at_16": 0.8333,
+              "calls": 5.4
+            },
+            "1900": {
+              "recall_at_8": 0.5833,
+              "recall_at_8_sd": 0.1592,
+              "recall_at_16": 0.875,
+              "calls": 2.5667
+            }
+          }
+        },
+        "closed_form": {
+          "800": {
+            "recall_at_8": 0.6042,
+            "recall_at_8_sd": 0.1211,
+            "recall_at_16": 0.9,
+            "calls": 2.6
+          },
+          "1100": {
+            "recall_at_8": 0.6083,
+            "recall_at_8_sd": 0.128,
+            "recall_at_16": 0.8333,
+            "calls": 5.5
+          },
+          "1900": {
+            "recall_at_8": 0.5833,
+            "recall_at_8_sd": 0.1592,
+            "recall_at_16": 0.875,
+            "calls": 2.5667
+          }
+        }
+      }
+    },
+    "legacy_unstable_rho_M": 1.015
+  },
+  "part_b_sparse_2hop": {
+    "world": "2hop_sparse_transitive_30seeds",
+    "baselines": {
+      "1hop_symnorm": {
+        "800": {
+          "recall_at_6": 0.5,
+          "hop2_recall_at_6": 0.0,
+          "stale_intrusion_rate_top6": 0.0
+        },
+        "1100": {
+          "recall_at_6": 0.5,
+          "hop2_recall_at_6": 0.0,
+          "stale_intrusion_rate_top6": 0.0111
+        },
+        "1900": {
+          "recall_at_6": 0.5,
+          "hop2_recall_at_6": 0.0,
+          "stale_intrusion_rate_top6": 0.0
+        }
+      },
+      "1hop_condnorm": {
+        "800": {
+          "recall_at_6": 0.5,
+          "hop2_recall_at_6": 0.0,
+          "stale_intrusion_rate_top6": 0.0
+        },
+        "1100": {
+          "recall_at_6": 0.5,
+          "hop2_recall_at_6": 0.0,
+          "stale_intrusion_rate_top6": 0.0111
+        },
+        "1900": {
+          "recall_at_6": 0.5,
+          "hop2_recall_at_6": 0.0,
+          "stale_intrusion_rate_top6": 0.0
+        }
+      }
+    },
+    "legacy_unstable_k_sweep": {
+      "K=1": {
+        "800": {
+          "recall_at_6": 0.5,
+          "hop2_recall_at_6": 0.0,
+          "stale_intrusion_rate_top6": 0.0
+        },
+        "1100": {
+          "recall_at_6": 0.5,
+          "hop2_recall_at_6": 0.0,
+          "stale_intrusion_rate_top6": 0.0111
+        },
+        "1900": {
+          "recall_at_6": 0.5,
+          "hop2_recall_at_6": 0.0,
+          "stale_intrusion_rate_top6": 0.0
+        }
+      },
+      "K=5": {
+        "800": {
+          "recall_at_6": 0.6278,
+          "hop2_recall_at_6": 0.2556,
+          "stale_intrusion_rate_top6": 0.0
+        },
+        "1100": {
+          "recall_at_6": 0.6444,
+          "hop2_recall_at_6": 0.2889,
+          "stale_intrusion_rate_top6": 0.0
+        },
+        "1900": {
+          "recall_at_6": 0.6889,
+          "hop2_recall_at_6": 0.3778,
+          "stale_intrusion_rate_top6": 0.0
+        }
+      },
+      "K=15": {
+        "800": {
+          "recall_at_6": 1.0,
+          "hop2_recall_at_6": 1.0,
+          "stale_intrusion_rate_top6": 0.0
+        },
+        "1100": {
+          "recall_at_6": 0.95,
+          "hop2_recall_at_6": 0.9,
+          "stale_intrusion_rate_top6": 0.0056
+        },
+        "1900": {
+          "recall_at_6": 1.0,
+          "hop2_recall_at_6": 1.0,
+          "stale_intrusion_rate_top6": 0.0
+        }
+      },
+      "K=25": {
+        "800": {
+          "recall_at_6": 1.0,
+          "hop2_recall_at_6": 1.0,
+          "stale_intrusion_rate_top6": 0.0
+        },
+        "1100": {
+          "recall_at_6": 0.9778,
+          "hop2_recall_at_6": 0.9556,
+          "stale_intrusion_rate_top6": 0.0111
+        },
+        "1900": {
+          "recall_at_6": 1.0,
+          "hop2_recall_at_6": 1.0,
+          "stale_intrusion_rate_top6": 0.0
+        }
+      },
+      "K=50": {
+        "800": {
+          "recall_at_6": 1.0,
+          "hop2_recall_at_6": 1.0,
+          "stale_intrusion_rate_top6": 0.0
+        },
+        "1100": {
+          "recall_at_6": 0.9722,
+          "hop2_recall_at_6": 0.9444,
+          "stale_intrusion_rate_top6": 0.0278
+        },
+        "1900": {
+          "recall_at_6": 1.0,
+          "hop2_recall_at_6": 1.0,
+          "stale_intrusion_rate_top6": 0.0
+        }
+      },
+      "K=100": {
+        "800": {
+          "recall_at_6": 1.0,
+          "hop2_recall_at_6": 1.0,
+          "stale_intrusion_rate_top6": 0.0
+        },
+        "1100": {
+          "recall_at_6": 0.6833,
+          "hop2_recall_at_6": 0.3667,
+          "stale_intrusion_rate_top6": 0.3167
+        },
+        "1900": {
+          "recall_at_6": 1.0,
+          "hop2_recall_at_6": 1.0,
+          "stale_intrusion_rate_top6": 0.0
+        }
+      },
+      "K=200": {
+        "800": {
+          "recall_at_6": 0.1778,
+          "hop2_recall_at_6": 0.0556,
+          "stale_intrusion_rate_top6": 0.0
+        },
+        "1100": {
+          "recall_at_6": 0.1333,
+          "hop2_recall_at_6": 0.0,
+          "stale_intrusion_rate_top6": 0.1222
+        },
+        "1900": {
+          "recall_at_6": 0.1667,
+          "hop2_recall_at_6": 0.0333,
+          "stale_intrusion_rate_top6": 0.1111
+        }
+      }
+    },
+    "convergent_ppr": {
+      "alpha=0.35": {
+        "alpha": 0.35,
+        "leak": 0.2275,
+        "rho_M": 0.95775,
+        "k_sweep": {
+          "K=1": {
+            "800": {
+              "recall_at_6": 0.5,
+              "hop2_recall_at_6": 0.0,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.5,
+              "hop2_recall_at_6": 0.0,
+              "stale_intrusion_rate_top6": 0.0111
+            },
+            "1900": {
+              "recall_at_6": 0.5,
+              "hop2_recall_at_6": 0.0,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          },
+          "K=5": {
+            "800": {
+              "recall_at_6": 0.5,
+              "hop2_recall_at_6": 0.0,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.5944,
+              "hop2_recall_at_6": 0.1889,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1900": {
+              "recall_at_6": 0.5,
+              "hop2_recall_at_6": 0.0,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          },
+          "K=15": {
+            "800": {
+              "recall_at_6": 0.5611,
+              "hop2_recall_at_6": 0.1222,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.6222,
+              "hop2_recall_at_6": 0.2444,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1900": {
+              "recall_at_6": 0.6,
+              "hop2_recall_at_6": 0.2,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          },
+          "K=25": {
+            "800": {
+              "recall_at_6": 0.7944,
+              "hop2_recall_at_6": 0.5889,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.7833,
+              "hop2_recall_at_6": 0.5667,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1900": {
+              "recall_at_6": 0.8833,
+              "hop2_recall_at_6": 0.7667,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          },
+          "K=50": {
+            "800": {
+              "recall_at_6": 0.9556,
+              "hop2_recall_at_6": 0.9111,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.8889,
+              "hop2_recall_at_6": 0.7778,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1900": {
+              "recall_at_6": 0.9778,
+              "hop2_recall_at_6": 0.9556,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          },
+          "K=100": {
+            "800": {
+              "recall_at_6": 0.9833,
+              "hop2_recall_at_6": 0.9667,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.9167,
+              "hop2_recall_at_6": 0.8333,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1900": {
+              "recall_at_6": 1.0,
+              "hop2_recall_at_6": 1.0,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          },
+          "K=200": {
+            "800": {
+              "recall_at_6": 0.9889,
+              "hop2_recall_at_6": 0.9778,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.9222,
+              "hop2_recall_at_6": 0.8444,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1900": {
+              "recall_at_6": 1.0,
+              "hop2_recall_at_6": 1.0,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          }
+        },
+        "closed_form": {
+          "800": {
+            "recall_at_6": 0.9889,
+            "hop2_recall_at_6": 0.9778,
+            "stale_intrusion_rate_top6": 0.0
+          },
+          "1100": {
+            "recall_at_6": 0.9222,
+            "hop2_recall_at_6": 0.8444,
+            "stale_intrusion_rate_top6": 0.0
+          },
+          "1900": {
+            "recall_at_6": 1.0,
+            "hop2_recall_at_6": 1.0,
+            "stale_intrusion_rate_top6": 0.0
+          }
+        }
+      },
+      "alpha=0.55": {
+        "alpha": 0.55,
+        "leak": 0.3575,
+        "rho_M": 0.97075,
+        "k_sweep": {
+          "K=1": {
+            "800": {
+              "recall_at_6": 0.5,
+              "hop2_recall_at_6": 0.0,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.5,
+              "hop2_recall_at_6": 0.0,
+              "stale_intrusion_rate_top6": 0.0111
+            },
+            "1900": {
+              "recall_at_6": 0.5,
+              "hop2_recall_at_6": 0.0,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          },
+          "K=5": {
+            "800": {
+              "recall_at_6": 0.5056,
+              "hop2_recall_at_6": 0.0111,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.5944,
+              "hop2_recall_at_6": 0.1889,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1900": {
+              "recall_at_6": 0.5,
+              "hop2_recall_at_6": 0.0,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          },
+          "K=15": {
+            "800": {
+              "recall_at_6": 0.8222,
+              "hop2_recall_at_6": 0.6444,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.8,
+              "hop2_recall_at_6": 0.6,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1900": {
+              "recall_at_6": 0.9,
+              "hop2_recall_at_6": 0.8,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          },
+          "K=25": {
+            "800": {
+              "recall_at_6": 0.9833,
+              "hop2_recall_at_6": 0.9667,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.9111,
+              "hop2_recall_at_6": 0.8222,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1900": {
+              "recall_at_6": 0.9944,
+              "hop2_recall_at_6": 0.9889,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          },
+          "K=50": {
+            "800": {
+              "recall_at_6": 1.0,
+              "hop2_recall_at_6": 1.0,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.95,
+              "hop2_recall_at_6": 0.9,
+              "stale_intrusion_rate_top6": 0.0056
+            },
+            "1900": {
+              "recall_at_6": 1.0,
+              "hop2_recall_at_6": 1.0,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          },
+          "K=100": {
+            "800": {
+              "recall_at_6": 1.0,
+              "hop2_recall_at_6": 1.0,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.9556,
+              "hop2_recall_at_6": 0.9111,
+              "stale_intrusion_rate_top6": 0.0056
+            },
+            "1900": {
+              "recall_at_6": 1.0,
+              "hop2_recall_at_6": 1.0,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          },
+          "K=200": {
+            "800": {
+              "recall_at_6": 1.0,
+              "hop2_recall_at_6": 1.0,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.9556,
+              "hop2_recall_at_6": 0.9111,
+              "stale_intrusion_rate_top6": 0.0111
+            },
+            "1900": {
+              "recall_at_6": 1.0,
+              "hop2_recall_at_6": 1.0,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          }
+        },
+        "closed_form": {
+          "800": {
+            "recall_at_6": 1.0,
+            "hop2_recall_at_6": 1.0,
+            "stale_intrusion_rate_top6": 0.0
+          },
+          "1100": {
+            "recall_at_6": 0.9556,
+            "hop2_recall_at_6": 0.9111,
+            "stale_intrusion_rate_top6": 0.0111
+          },
+          "1900": {
+            "recall_at_6": 1.0,
+            "hop2_recall_at_6": 1.0,
+            "stale_intrusion_rate_top6": 0.0
+          }
+        }
+      },
+      "alpha=0.75": {
+        "alpha": 0.75,
+        "leak": 0.4875,
+        "rho_M": 0.98375,
+        "k_sweep": {
+          "K=1": {
+            "800": {
+              "recall_at_6": 0.5,
+              "hop2_recall_at_6": 0.0,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.5,
+              "hop2_recall_at_6": 0.0,
+              "stale_intrusion_rate_top6": 0.0111
+            },
+            "1900": {
+              "recall_at_6": 0.5,
+              "hop2_recall_at_6": 0.0,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          },
+          "K=5": {
+            "800": {
+              "recall_at_6": 0.5111,
+              "hop2_recall_at_6": 0.0222,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.5944,
+              "hop2_recall_at_6": 0.1889,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1900": {
+              "recall_at_6": 0.5222,
+              "hop2_recall_at_6": 0.0444,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          },
+          "K=15": {
+            "800": {
+              "recall_at_6": 0.95,
+              "hop2_recall_at_6": 0.9,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.8889,
+              "hop2_recall_at_6": 0.7778,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1900": {
+              "recall_at_6": 0.9667,
+              "hop2_recall_at_6": 0.9333,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          },
+          "K=25": {
+            "800": {
+              "recall_at_6": 0.9944,
+              "hop2_recall_at_6": 0.9889,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.9444,
+              "hop2_recall_at_6": 0.8889,
+              "stale_intrusion_rate_top6": 0.0056
+            },
+            "1900": {
+              "recall_at_6": 1.0,
+              "hop2_recall_at_6": 1.0,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          },
+          "K=50": {
+            "800": {
+              "recall_at_6": 1.0,
+              "hop2_recall_at_6": 1.0,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.9667,
+              "hop2_recall_at_6": 0.9333,
+              "stale_intrusion_rate_top6": 0.0111
+            },
+            "1900": {
+              "recall_at_6": 1.0,
+              "hop2_recall_at_6": 1.0,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          },
+          "K=100": {
+            "800": {
+              "recall_at_6": 1.0,
+              "hop2_recall_at_6": 1.0,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.9778,
+              "hop2_recall_at_6": 0.9556,
+              "stale_intrusion_rate_top6": 0.0111
+            },
+            "1900": {
+              "recall_at_6": 1.0,
+              "hop2_recall_at_6": 1.0,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          },
+          "K=200": {
+            "800": {
+              "recall_at_6": 1.0,
+              "hop2_recall_at_6": 1.0,
+              "stale_intrusion_rate_top6": 0.0
+            },
+            "1100": {
+              "recall_at_6": 0.9667,
+              "hop2_recall_at_6": 0.9333,
+              "stale_intrusion_rate_top6": 0.0222
+            },
+            "1900": {
+              "recall_at_6": 1.0,
+              "hop2_recall_at_6": 1.0,
+              "stale_intrusion_rate_top6": 0.0
+            }
+          }
+        },
+        "closed_form": {
+          "800": {
+            "recall_at_6": 1.0,
+            "hop2_recall_at_6": 1.0,
+            "stale_intrusion_rate_top6": 0.0
+          },
+          "1100": {
+            "recall_at_6": 0.9556,
+            "hop2_recall_at_6": 0.9111,
+            "stale_intrusion_rate_top6": 0.0333
+          },
+          "1900": {
+            "recall_at_6": 1.0,
+            "hop2_recall_at_6": 1.0,
+            "stale_intrusion_rate_top6": 0.0
+          }
+        }
+      }
+    }
+  }
+}

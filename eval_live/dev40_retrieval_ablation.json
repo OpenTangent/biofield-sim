@@ -1,0 +1,2838 @@
+{
+  "mode": "dev40",
+  "n": 40,
+  "results": [
+    {
+      "question_id": "0ddfec37",
+      "question_type": "knowledge-update",
+      "gold_sessions": [
+        19,
+        33
+      ],
+      "n_gold": 2,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "f0e564bc",
+      "question_type": "multi-session",
+      "gold_sessions": [
+        12,
+        35
+      ],
+      "n_gold": 2,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "4baee567",
+      "question_type": "single-session-assistant",
+      "gold_sessions": [
+        38
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "caf03d32",
+      "question_type": "single-session-preference",
+      "gold_sessions": [
+        51
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 2
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 2
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 2
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 2
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 2
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 2
+        }
+      }
+    },
+    {
+      "question_id": "5d3d2817",
+      "question_type": "single-session-user",
+      "gold_sessions": [
+        27
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 0,
+          "all_rk": 0,
+          "any_r1": 0,
+          "mrr": 0.08333333333333333,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 1
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.3333333333333333,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "hybrid_w06@5": {
+          "any_rk": 0,
+          "all_rk": 0,
+          "any_r1": 0,
+          "mrr": 0.07692307692307693,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 1
+        },
+        "hybrid_w06@7": {
+          "any_rk": 0,
+          "all_rk": 0,
+          "any_r1": 0,
+          "mrr": 0.07692307692307693,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 1
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 0,
+          "all_rk": 0,
+          "any_r1": 0,
+          "mrr": 0.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 1
+        }
+      }
+    },
+    {
+      "question_id": "gpt4_fa19884d",
+      "question_type": "temporal-reasoning",
+      "gold_sessions": [
+        28,
+        34
+      ],
+      "n_gold": 2,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "a2f3aa27",
+      "question_type": "knowledge-update",
+      "gold_sessions": [
+        13,
+        40
+      ],
+      "n_gold": 2,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "6d550036",
+      "question_type": "multi-session",
+      "gold_sessions": [
+        7,
+        17,
+        25,
+        40
+      ],
+      "n_gold": 4,
+      "arms": {
+        "dense@5": {
+          "any_rk": 0,
+          "all_rk": 0,
+          "any_r1": 0,
+          "mrr": 0.125,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 0,
+          "all_rk": 0,
+          "any_r1": 0,
+          "mrr": 0.1111111111111111,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 0,
+          "all_rk": 0,
+          "any_r1": 0,
+          "mrr": 0.07692307692307693,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 0,
+          "all_rk": 0,
+          "any_r1": 0,
+          "mrr": 0.07692307692307693,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 0,
+          "all_rk": 0,
+          "any_r1": 0,
+          "mrr": 0.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "a40e080f",
+      "question_type": "single-session-assistant",
+      "gold_sessions": [
+        31
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "75f70248",
+      "question_type": "single-session-preference",
+      "gold_sessions": [
+        26
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "c14c00dd",
+      "question_type": "single-session-user",
+      "gold_sessions": [
+        11
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        }
+      }
+    },
+    {
+      "question_id": "9a707b82",
+      "question_type": "temporal-reasoning",
+      "gold_sessions": [
+        12,
+        13
+      ],
+      "n_gold": 2,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 2
+        },
+        "bm25@5": {
+          "any_rk": 0,
+          "all_rk": 0,
+          "any_r1": 0,
+          "mrr": 0.09090909090909091,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 2
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 0,
+          "mrr": 0.2,
+          "naive300": 0,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 2
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 0,
+          "mrr": 0.3333333333333333,
+          "naive300": 0,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 2
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.3333333333333333,
+          "naive300": 0,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 2
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.3333333333333333,
+          "naive300": 0,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 2
+        }
+      }
+    },
+    {
+      "question_id": "42ec0761",
+      "question_type": "knowledge-update",
+      "gold_sessions": [
+        45,
+        47
+      ],
+      "n_gold": 2,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "d23cf73b",
+      "question_type": "multi-session",
+      "gold_sessions": [
+        21,
+        33,
+        44,
+        48
+      ],
+      "n_gold": 4,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 0,
+          "mrr": 0.3333333333333333,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.5,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 0,
+          "mrr": 0.5,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.5,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.5,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "8cf51dda",
+      "question_type": "single-session-assistant",
+      "gold_sessions": [
+        39
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "6b7dfb22",
+      "question_type": "single-session-preference",
+      "gold_sessions": [
+        10
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.5,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "3b6f954b",
+      "question_type": "single-session-user",
+      "gold_sessions": [
+        22
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "gpt4_ec93e27f",
+      "question_type": "temporal-reasoning",
+      "gold_sessions": [
+        11,
+        27
+      ],
+      "n_gold": 2,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.25,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.5,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.5,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.5,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.5,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "6aeb4375",
+      "question_type": "knowledge-update",
+      "gold_sessions": [
+        36,
+        47
+      ],
+      "n_gold": 2,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        }
+      }
+    },
+    {
+      "question_id": "a4996e51",
+      "question_type": "multi-session",
+      "gold_sessions": [
+        20,
+        44
+      ],
+      "n_gold": 2,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "5809eb10",
+      "question_type": "single-session-assistant",
+      "gold_sessions": [
+        52
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "fca70973",
+      "question_type": "single-session-preference",
+      "gold_sessions": [
+        45
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.5,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "75499fd8",
+      "question_type": "single-session-user",
+      "gold_sessions": [
+        27
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "b46e15ee",
+      "question_type": "temporal-reasoning",
+      "gold_sessions": [
+        2,
+        11,
+        23,
+        29
+      ],
+      "n_gold": 4,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 2
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 2
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 2
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 2
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 2
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 2
+        }
+      }
+    },
+    {
+      "question_id": "22d2cb42",
+      "question_type": "knowledge-update",
+      "gold_sessions": [
+        11,
+        25
+      ],
+      "n_gold": 2,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        }
+      }
+    },
+    {
+      "question_id": "dd2973ad",
+      "question_type": "multi-session",
+      "gold_sessions": [
+        23,
+        45
+      ],
+      "n_gold": 2,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.5,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "c8f1aeed",
+      "question_type": "single-session-assistant",
+      "gold_sessions": [
+        8
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "32260d93",
+      "question_type": "single-session-preference",
+      "gold_sessions": [
+        38
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 0,
+          "all_rk": 0,
+          "any_r1": 0,
+          "mrr": 0.1,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "311778f1",
+      "question_type": "single-session-user",
+      "gold_sessions": [
+        34
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "gpt4_a1b77f9c",
+      "question_type": "temporal-reasoning",
+      "gold_sessions": [
+        27,
+        29,
+        36,
+        39,
+        41,
+        42
+      ],
+      "n_gold": 6,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 1
+        }
+      }
+    },
+    {
+      "question_id": "e61a7584",
+      "question_type": "knowledge-update",
+      "gold_sessions": [
+        17,
+        32
+      ],
+      "n_gold": 2,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 0,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "gpt4_7fce9456",
+      "question_type": "multi-session",
+      "gold_sessions": [
+        23,
+        29,
+        30,
+        36,
+        40
+      ],
+      "n_gold": 5,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "7161e7e2",
+      "question_type": "single-session-assistant",
+      "gold_sessions": [
+        12
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "95228167",
+      "question_type": "single-session-preference",
+      "gold_sessions": [
+        28
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "726462e0",
+      "question_type": "single-session-user",
+      "gold_sessions": [
+        12
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 0,
+          "all_rk": 0,
+          "any_r1": 0,
+          "mrr": 0.08333333333333333,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.25,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.25,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.25,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.25,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "5e1b23de",
+      "question_type": "temporal-reasoning",
+      "gold_sessions": [
+        15
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 0,
+          "all_rk": 0,
+          "any_r1": 0,
+          "mrr": 0.125,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 1
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.25,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 1
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.3333333333333333,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 1
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.3333333333333333,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 1
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.3333333333333333,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 1
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 0,
+          "mrr": 0.3333333333333333,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 1
+        }
+      }
+    },
+    {
+      "question_id": "7a87bd0c",
+      "question_type": "knowledge-update",
+      "gold_sessions": [
+        1,
+        37
+      ],
+      "n_gold": 2,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "4bc144e2",
+      "question_type": "multi-session",
+      "gold_sessions": [
+        6,
+        41
+      ],
+      "n_gold": 2,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 1
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 1
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 1
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 0,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 1
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 1
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": null,
+          "cent300": null,
+          "cent450": null,
+          "morpho_extras_count": 1
+        }
+      }
+    },
+    {
+      "question_id": "6222b6eb",
+      "question_type": "single-session-assistant",
+      "gold_sessions": [
+        31
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 1,
+          "cent300": 1,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        }
+      }
+    },
+    {
+      "question_id": "3d86fd0a",
+      "question_type": "single-session-user",
+      "gold_sessions": [
+        9
+      ],
+      "n_gold": 1,
+      "arms": {
+        "dense@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "bm25@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_eq@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@5": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_w06@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        },
+        "hybrid_morpho_5p2@7": {
+          "any_rk": 1,
+          "all_rk": 1,
+          "any_r1": 1,
+          "mrr": 1.0,
+          "naive300": 0,
+          "cent300": 0,
+          "cent450": 1,
+          "morpho_extras_count": 0
+        }
+      }
+    }
+  ]
+}

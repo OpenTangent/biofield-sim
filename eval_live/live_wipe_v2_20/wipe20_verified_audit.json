@@ -1,0 +1,260 @@
+{
+  "gemini": {
+    "arm_stats": {
+      "arm_b1": {
+        "n": 20,
+        "mean_fc_pct": 100.0,
+        "perfect_6of6": 20,
+        "verified_stale_intrusions": 0,
+        "mean_retrieval_calls": 2.5,
+        "mean_rounds": 2.0,
+        "mean_prompt_tokens": 14513.8,
+        "mean_uncached_prompt": 8835.1,
+        "mean_cached_prompt": 5678.6,
+        "mean_reasoning_tokens": 642.0,
+        "mean_visible_output": 465.5,
+        "mean_cost_usd": 0.02198,
+        "mean_wall_s": 9.76
+      },
+      "arm_b2": {
+        "n": 20,
+        "mean_fc_pct": 100.0,
+        "perfect_6of6": 20,
+        "verified_stale_intrusions": 0,
+        "mean_retrieval_calls": 2.5,
+        "mean_rounds": 2.0,
+        "mean_prompt_tokens": 15686.0,
+        "mean_uncached_prompt": 9327.0,
+        "mean_cached_prompt": 6359.0,
+        "mean_reasoning_tokens": 654.6,
+        "mean_visible_output": 460.2,
+        "mean_cost_usd": 0.02283,
+        "mean_wall_s": 9.53
+      },
+      "arm_a": {
+        "n": 20,
+        "mean_fc_pct": 100.0,
+        "perfect_6of6": 20,
+        "verified_stale_intrusions": 0,
+        "mean_retrieval_calls": 2.35,
+        "mean_rounds": 2.0,
+        "mean_prompt_tokens": 15761.7,
+        "mean_uncached_prompt": 9289.0,
+        "mean_cached_prompt": 6472.8,
+        "mean_reasoning_tokens": 636.0,
+        "mean_visible_output": 457.2,
+        "mean_cost_usd": 0.02262,
+        "mean_wall_s": 9.12
+      }
+    },
+    "contrasts": {
+      "A_vs_B1": {
+        "calls": {
+          "wins": 7,
+          "losses": 6,
+          "p_raw": 1.0,
+          "p_holm": 1.0
+        },
+        "prompt_tokens": {
+          "wins": 2,
+          "losses": 18,
+          "p_raw": 0.000402,
+          "p_holm": 0.004829
+        },
+        "cost_usd": {
+          "wins": 8,
+          "losses": 12,
+          "p_raw": 0.503445,
+          "p_holm": 1.0
+        },
+        "wall_s": {
+          "wins": 15,
+          "losses": 5,
+          "p_raw": 0.041389,
+          "p_holm": 0.413895
+        }
+      },
+      "A_vs_B2": {
+        "calls": {
+          "wins": 6,
+          "losses": 3,
+          "p_raw": 0.507812,
+          "p_holm": 1.0
+        },
+        "prompt_tokens": {
+          "wins": 10,
+          "losses": 10,
+          "p_raw": 1.0,
+          "p_holm": 1.0
+        },
+        "cost_usd": {
+          "wins": 10,
+          "losses": 10,
+          "p_raw": 1.0,
+          "p_holm": 1.0
+        },
+        "wall_s": {
+          "wins": 10,
+          "losses": 10,
+          "p_raw": 1.0,
+          "p_holm": 1.0
+        }
+      },
+      "B2_vs_B1": {
+        "calls": {
+          "wins": 5,
+          "losses": 6,
+          "p_raw": 1.0,
+          "p_holm": 1.0
+        },
+        "prompt_tokens": {
+          "wins": 4,
+          "losses": 16,
+          "p_raw": 0.011818,
+          "p_holm": 0.129997
+        },
+        "cost_usd": {
+          "wins": 8,
+          "losses": 12,
+          "p_raw": 0.503445,
+          "p_holm": 1.0
+        },
+        "wall_s": {
+          "wins": 12,
+          "losses": 8,
+          "p_raw": 0.503445,
+          "p_holm": 1.0
+        }
+      }
+    }
+  },
+  "haiku": {
+    "arm_stats": {
+      "arm_b1": {
+        "n": 20,
+        "mean_fc_pct": 100.0,
+        "perfect_6of6": 20,
+        "verified_stale_intrusions": 0,
+        "mean_retrieval_calls": 2.65,
+        "mean_rounds": 2.55,
+        "mean_prompt_tokens": 30986.7,
+        "mean_uncached_prompt": 30986.7,
+        "mean_cached_prompt": 0.0,
+        "mean_reasoning_tokens": 640.7,
+        "mean_visible_output": 1088.2,
+        "mean_cost_usd": 0.00396,
+        "mean_wall_s": 9.94
+      },
+      "arm_b2": {
+        "n": 20,
+        "mean_fc_pct": 100.0,
+        "perfect_6of6": 20,
+        "verified_stale_intrusions": 2,
+        "mean_retrieval_calls": 2.4,
+        "mean_rounds": 2.2,
+        "mean_prompt_tokens": 28522.2,
+        "mean_uncached_prompt": 28522.2,
+        "mean_cached_prompt": 0.0,
+        "mean_reasoning_tokens": 671.4,
+        "mean_visible_output": 1056.8,
+        "mean_cost_usd": 0.00372,
+        "mean_wall_s": 9.21
+      },
+      "arm_a": {
+        "n": 20,
+        "mean_fc_pct": 92.5,
+        "perfect_6of6": 18,
+        "verified_stale_intrusions": 2,
+        "mean_retrieval_calls": 1.75,
+        "mean_rounds": 2.0,
+        "mean_prompt_tokens": 24445.8,
+        "mean_uncached_prompt": 24445.8,
+        "mean_cached_prompt": 0.0,
+        "mean_reasoning_tokens": 485.0,
+        "mean_visible_output": 896.4,
+        "mean_cost_usd": 0.00314,
+        "mean_wall_s": 7.71
+      }
+    },
+    "contrasts": {
+      "A_vs_B1": {
+        "calls": {
+          "wins": 13,
+          "losses": 2,
+          "p_raw": 0.007385,
+          "p_holm": 0.081238
+        },
+        "prompt_tokens": {
+          "wins": 12,
+          "losses": 8,
+          "p_raw": 0.503445,
+          "p_holm": 1.0
+        },
+        "cost_usd": {
+          "wins": 13,
+          "losses": 7,
+          "p_raw": 0.263176,
+          "p_holm": 1.0
+        },
+        "wall_s": {
+          "wins": 18,
+          "losses": 2,
+          "p_raw": 0.000402,
+          "p_holm": 0.004829
+        }
+      },
+      "A_vs_B2": {
+        "calls": {
+          "wins": 11,
+          "losses": 3,
+          "p_raw": 0.057373,
+          "p_holm": 0.57373
+        },
+        "prompt_tokens": {
+          "wins": 12,
+          "losses": 8,
+          "p_raw": 0.503445,
+          "p_holm": 1.0
+        },
+        "cost_usd": {
+          "wins": 14,
+          "losses": 6,
+          "p_raw": 0.115318,
+          "p_holm": 1.0
+        },
+        "wall_s": {
+          "wins": 14,
+          "losses": 6,
+          "p_raw": 0.115318,
+          "p_holm": 1.0
+        }
+      },
+      "B2_vs_B1": {
+        "calls": {
+          "wins": 7,
+          "losses": 5,
+          "p_raw": 0.774414,
+          "p_holm": 1.0
+        },
+        "prompt_tokens": {
+          "wins": 11,
+          "losses": 9,
+          "p_raw": 0.823803,
+          "p_holm": 1.0
+        },
+        "cost_usd": {
+          "wins": 11,
+          "losses": 9,
+          "p_raw": 0.823803,
+          "p_holm": 1.0
+        },
+        "wall_s": {
+          "wins": 11,
+          "losses": 9,
+          "p_raw": 0.823803,
+          "p_holm": 1.0
+        }
+      }
+    }
+  }
+}

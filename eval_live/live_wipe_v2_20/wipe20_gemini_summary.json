@@ -1,0 +1,59 @@
+{
+  "model_id": "google/gemini-4-hydrogen",
+  "tag": "gemini",
+  "dex_unchanged": true,
+  "total_cost_usd": 1.34863,
+  "by_arm": {
+    "arm_b1": {
+      "n": 20,
+      "mean_fc_pct": 68.34,
+      "perfect_6of6": 1,
+      "total_stale_intrusions": 0,
+      "total_distractor_intrusions": 0,
+      "mean_retrieval_calls": 2.5,
+      "mean_rounds": 2.0,
+      "mean_prompt_tokens": 14513.8,
+      "mean_uncached_prompt": 8835.1,
+      "mean_cached_prompt": 5678.6,
+      "mean_reasoning_tokens": 642.0,
+      "mean_visible_output": 465.5,
+      "mean_cost_usd": 0.02198,
+      "mean_wall_s": 9.76,
+      "kv_cache_invariant_all": true
+    },
+    "arm_b2": {
+      "n": 20,
+      "mean_fc_pct": 78.34,
+      "perfect_6of6": 7,
+      "total_stale_intrusions": 0,
+      "total_distractor_intrusions": 0,
+      "mean_retrieval_calls": 2.5,
+      "mean_rounds": 2.0,
+      "mean_prompt_tokens": 15686.0,
+      "mean_uncached_prompt": 9327.0,
+      "mean_cached_prompt": 6359.0,
+      "mean_reasoning_tokens": 654.6,
+      "mean_visible_output": 460.2,
+      "mean_cost_usd": 0.02283,
+      "mean_wall_s": 9.53,
+      "kv_cache_invariant_all": true
+    },
+    "arm_a": {
+      "n": 20,
+      "mean_fc_pct": 78.34,
+      "perfect_6of6": 7,
+      "total_stale_intrusions": 0,
+      "total_distractor_intrusions": 0,
+      "mean_retrieval_calls": 2.35,
+      "mean_rounds": 2.0,
+      "mean_prompt_tokens": 15761.7,
+      "mean_uncached_prompt": 9289.0,
+      "mean_cached_prompt": 6472.8,
+      "mean_reasoning_tokens": 636.0,
+      "mean_visible_output": 457.2,
+      "mean_cost_usd": 0.02262,
+      "mean_wall_s": 9.12,
+      "kv_cache_invariant_all": true
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "model_id": "google/gemini-4-hydrogen",
+  "judge_model": "openai/gpt-4o-2024-08-06",
+  "total_cost_usd": 5.7306,
+  "oracle_n60": {
+    "n": 60,
+    "correct": 54,
+    "pct": 90.0,
+    "wilson_ci95": [
+      79.85,
+      95.34
+    ],
+    "mean_prompt_tokens": 5262.5,
+    "mean_cached_prompt": 0.0,
+    "mean_reasoning_tokens": 256.8,
+    "mean_visible_output": 74.2,
+    "mean_cost_usd": 0.01038,
+    "mean_wall_s": 3.02
+  },
+  "oracle_n30_rep30": {
+    "n": 30,
+    "correct": 27,
+    "pct": 90.0,
+    "wilson_ci95": [
+      74.38,
+      96.54
+    ],
+    "mean_prompt_tokens": 5297.8,
+    "mean_cached_prompt": 0.0,
+    "mean_reasoning_tokens": 243.2,
+    "mean_visible_output": 64.5,
+    "mean_cost_usd": 0.01026,
+    "mean_wall_s": 2.84
+  },
+  "full_context_n30_rep30": {
+    "n": 30,
+    "correct": 26,
+    "pct": 86.67,
+    "wilson_ci95": [
+      70.32,
+      94.69
+    ],
+    "mean_prompt_tokens": 109171.5,
+    "mean_cached_prompt": 0.0,
+    "mean_reasoning_tokens": 310.0,
+    "mean_visible_output": 78.6,
+    "mean_cost_usd": 0.16667,
+    "mean_wall_s": 5.64
+  }
+}

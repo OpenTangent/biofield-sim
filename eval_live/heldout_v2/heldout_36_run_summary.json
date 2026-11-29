@@ -1,0 +1,31 @@
+{
+  "completed_utc": "2026-11-21T06:36:03.130271+00:00",
+  "total_trials": 108,
+  "cumulative_spend_usd": 2.142081,
+  "wall_clock_s": 887.42,
+  "dex_authoritative_state_unchanged": true,
+  "dex_pre": {
+    "settings.json": "19c7e9b7caf3609ef1c171615927fd7cce09dec565a6e17b402c6306959d0f53",
+    "trajectory.json": "1dc2569ff04c606ce0324446e8f52832c4d7012f3cb5789cf86025e3bb0f2a92",
+    "mempalace/chroma.sqlite3": "155b08b9f6a2b2e9e28bf84bbdd5c5866734374a4b2698e1ca2aa7c07ec67464",
+    "mempalace/mirrors.json": "b8d8844aaad89bbbe2bd2120b326e1dad7b9e59d477f16b659fe24f5b5412e8e",
+    "mempalace/short_term_mem.json": "20175c4ebfc93fa2d72fac10792dbae7d3d18dc875a0fdb45da4a96127129d16",
+    "morpho_counts": {
+      "nodes": 215,
+      "edges": 0,
+      "setpoints": 2
+    }
+  },
+  "dex_post": {
+    "settings.json": "19c7e9b7caf3609ef1c171615927fd7cce09dec565a6e17b402c6306959d0f53",
+    "trajectory.json": "1dc2569ff04c606ce0324446e8f52832c4d7012f3cb5789cf86025e3bb0f2a92",
+    "mempalace/chroma.sqlite3": "155b08b9f6a2b2e9e28bf84bbdd5c5866734374a4b2698e1ca2aa7c07ec67464",
+    "mempalace/mirrors.json": "b8d8844aaad89bbbe2bd2120b326e1dad7b9e59d477f16b659fe24f5b5412e8e",
+    "mempalace/short_term_mem.json": "20175c4ebfc93fa2d72fac10792dbae7d3d18dc875a0fdb45da4a96127129d16",
+    "morpho_counts": {
+      "nodes": 215,
+      "edges": 0,
+      "setpoints": 2
+    }
+  }
+}
