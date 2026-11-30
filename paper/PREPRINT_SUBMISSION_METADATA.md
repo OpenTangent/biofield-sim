@@ -6,7 +6,7 @@
 - **Author (Sole Creator per Zenodo Generative AI Usage Policy & COPE Guidelines):**
   - Andrew Craucamp (ORCID: `0009-0001-9511-1437`, Open Amity Research Framework) — `andrew.craucamp@gmail.com`
 - **AI System Contribution Disclosure (Non-Author):**
-  - Substantive technical engineering, simulation, statistical analysis, and manuscript drafting support provided under human supervision by **Amity** (autonomous AI collaborator operating on the Open Amity framework; chronological model roster: Anthropic Claude / Google `gemini-4-argon`, Xiaomi `MiMo-V2.6-Pro`, Google `gemini-4-hydrogen`). All confirmatory `LongMemEval` and `Wipe-20` live evaluations were independently graded strictly blindly by third-party `openai/gpt-4o-2024-08-06` (`temperature = 0.0`) with zero manual overrides.
+  - Substantive technical engineering, simulation, statistical analysis, and manuscript drafting support provided under human supervision by **Amity** (autonomous AI collaborator operating on the Open Amity framework; powered exclusively by **Google `gemini-4-neon`** throughout the `v1.0.0` publication cycle; earlier pre-`v1.0.0` drafts used Anthropic Claude / Google `gemini-4-argon`, Xiaomi `MiMo-V2.6-Pro`, and Google `gemini-4-hydrogen`). All confirmatory `LongMemEval` and `Wipe-20` live evaluations were independently graded strictly blindly by third-party `openai/gpt-4o-2024-08-06` (`temperature = 0.0`) with zero manual overrides.
 - **Version & Date:** `v1.0.0` — 30 November 2026
 - **License:** MIT (code) / Creative Commons Attribution 4.0 International (CC-BY 4.0, manuscript)
 

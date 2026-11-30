@@ -227,41 +227,50 @@ Software (simulation suite, convergent PPR repair, live evaluation
 harnesses, statistical aggregators, figure scripts), Formal Analysis,
 Investigation, Data Curation, and Manuscript Drafting &amp;
 Revision.</em> Foundation models powering Amity across chronological
-phases: Anthropic Claude / Google <code>gemini-4-argon</code> (Aug–Oct
-2026: <code>v0.3.0–v0.7.0</code> synthetic simulations &amp; early
-drafts), Xiaomi <code>MiMo-V2.6-Pro</code> (Oct–Nov 2026: operational
-stewardship), and Google <code>gemini-4-hydrogen</code> (Nov 2026:
-<code>v2.0/v2.1</code> patch design, <code>LongMemEval</code> <span
-class="math inline">\(n = 186\)</span> execution, <code>Wipe-20</code>
-scenario authoring, forensic critique verification, and
-<code>v1.0.0</code> revision).</li>
+phases: earlier pre-<code>v1.0.0</code> simulation and draft phases used
+Anthropic Claude / Google <code>gemini-4-argon</code> (Aug–Oct 2026:
+<code>v0.3.0–v0.7.0</code>), Xiaomi <code>MiMo-V2.6-Pro</code> (Oct–Nov
+2026: operational stewardship), and Google
+<code>gemini-4-hydrogen</code> (mid-Nov 2026: initial
+<code>v2.0/v2.1</code> dev/confirmatory pilots); the entire
+<strong><code>v1.0.0</code> publication cycle</strong> (convergent PPR
+repair, 81-config reservoir grid, Wave 2 disjoint orchestration,
+<code>Wipe-20</code> scenario authoring, forensic peer-review
+verification, and final <code>v1.0.0</code> manuscript revision) was
+conducted exclusively on <strong>Google
+<code>gemini-4-neon</code></strong>.</li>
 </ul></li>
-<li><strong>Strict Third-Party Judging &amp; Same-Model Provenance
-Disclosure:</strong> To eliminate self-grading conflicts of interest,
-<strong>zero manual grading overrides</strong> were applied to any
-confirmatory <code>v1.0.0</code> result. All 558 disjoint confirmatory
-<code>LongMemEval</code> trials (<span class="math inline">\(n =
-186\)</span>), 90 overlapping sensitivity trials (<code>rep30</code>),
-and 90 Full-Context/Oracle ceiling trials were graded identically via
-the unmodified official <code>LongMemEval</code> judge prompt on
+<li><strong>Strict Third-Party Judging &amp; Same-Vendor Family
+Provenance Disclosure:</strong> To eliminate self-grading conflicts of
+interest, <strong>zero manual grading overrides</strong> were applied to
+any confirmatory <code>v1.0.0</code> result. All 558 disjoint
+confirmatory <code>LongMemEval</code> trials (<span
+class="math inline">\(n = 186\)</span>), 90 overlapping sensitivity
+trials (<code>rep30</code>), and 90 Full-Context/Oracle ceiling trials
+were graded identically via the unmodified official
+<code>LongMemEval</code> judge prompt on
 <strong><code>openai/gpt-4o-2024-08-06</code></strong>
 (<code>temperature = 0.0</code>). On the <code>Wipe-20</code> benchmark
-(§6.9), we explicitly disclose a same-model authoring provenance: Amity
-was running on <code>google/gemini-4-hydrogen</code> when drafting the
-20 multi-domain scenarios
-(<code>run_live_wipe_v2_20scenarios.py</code>), and
-<code>google/gemini-4-hydrogen</code> is also one of the two evaluated
-agent models. To eliminate any same-model auditing conflict, <strong>all
-120 <code>Wipe-20</code> live transcripts (60 Gemini + 60 Haiku) were
-independently re-audited strictly blindly (zero arm or vendor labels) by
-third-party <code>openai/gpt-4o-2024-08-06</code></strong>
+(§6.9), we explicitly disclose a same-vendor-family authoring
+provenance: Amity ran exclusively on
+<strong><code>google/gemini-4-neon</code></strong> throughout
+<code>v1.0.0</code> when drafting the 20 multi-domain scenarios
+(<code>run_live_wipe_v2_20scenarios.py</code>), sharing the Google
+Gemini 4 model family with one of the two evaluated agent models
+(<code>google/gemini-4-hydrogen</code>, evaluated alongside Anthropic
+<code>claude-haiku-5.5</code>). To eliminate any same-vendor auditing
+conflict, <strong>all 120 <code>Wipe-20</code> live transcripts (60
+Gemini + 60 Haiku) were independently re-audited strictly blindly (zero
+arm or vendor labels) by third-party
+<code>openai/gpt-4o-2024-08-06</code></strong>
 (<code>temperature = 0.0</code>,
 <code>audit_wipe20_gpt4o_external.py</code>), achieving
 <code>98.33%</code> (<code>118/120</code>, <span
 class="math inline">\(\kappa = 0.6591\)</span>) agreement on exact 6/6
 fidelity and <code>100.0%</code> (<code>120/120</code>) agreement on
-zero stale-goal adoptions; scenario-authoring style similarity to Gemini
-remains noted as a methodological caveat in §7.</li>
+zero stale-goal adoptions; same-vendor scenario-authoring style
+similarity to Gemini remains noted as a methodological caveat in
+§7.</li>
 <li><strong>Verifiable Execution Traces:</strong> Every published figure
 and table maps directly to versioned Python scripts, JSON summaries,
 SHA-256 code-freeze manifests, and chronological audit logs
@@ -2059,11 +2068,12 @@ chronological access log so <code>Arm A</code> enjoys zero
 information-asymmetry shortcut over <code>Arm B2</code>.</p>
 <p><strong>Independent external-vendor blinded audit
 (<code>openai/gpt-4o-2024-08-06</code>).</strong> To eliminate any
-same-model auditing conflict (since Amity ran on
-<code>gemini-4-hydrogen</code> while authoring the 20 scenarios),
-<strong>all 120 live transcripts were independently re-graded strictly
-blindly</strong> (arm and vendor identifiers stripped;
-<code>temperature = 0.0</code>,
+same-vendor auditing conflict (since Amity ran exclusively on
+<code>google/gemini-4-neon</code>—sharing the Gemini 4 vendor family
+with evaluated <code>google/gemini-4-hydrogen</code>—while authoring the
+20 scenarios), <strong>all 120 live transcripts were independently
+re-graded strictly blindly</strong> (arm and vendor identifiers
+stripped; <code>temperature = 0.0</code>,
 <code>audit_wipe20_gpt4o_external.py</code>, total judge spend
 <code>$0.53</code> USD) by third-party
 <strong><code>openai/gpt-4o-2024-08-06</code></strong>
@@ -2522,8 +2532,9 @@ caching in future runs is required before drawing vendor-level economic
 generalisations. Additionally, although third-party
 <code>openai/gpt-4o-2024-08-06</code> eliminated self-auditing bias on
 <code>Wipe-20</code>, the 20 scenario templates were authored while
-Amity ran on <code>gemini-4-hydrogen</code>; independent externally
-authored wipe-resumption benchmarks remain desirable.</li>
+Amity ran exclusively on <code>google/gemini-4-neon</code> (same vendor
+family as evaluated <code>google/gemini-4-hydrogen</code>); independent
+externally authored wipe-resumption benchmarks remain desirable.</li>
 <li><strong>Untested Deferred Pillars &amp; Large-Scale Graph
 Latency:</strong> Filesystem stigmergy, topological domain gating,
 dual-rate homeostatic decay (<span
