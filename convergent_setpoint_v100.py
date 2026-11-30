@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 biofield_sim/convergent_setpoint_v100.py — Strictly Contracting Setpoint Readout (v1.0.0)
-Authors: Amity & Andrew Craucamp
+Author: Andrew Craucamp (with autonomous AI engineering support from Amity / Open Amity)
 
 Repairs the supercritical Euler instability discovered in v0.7.0 (`setpoint_layer.py`,
 where leak=0.8 > gamma+decay=0.65 yielded spectral radius rho(M)=1.015 > 1 and
@@ -22,10 +22,15 @@ Under these conditions:
   - The continuous-time system matrix A = (gamma + decay)*I - leak*G is strictly
     symmetric positive definite (an M-matrix), guaranteeing a unique Lyapunov-stable
     fixed point with quadratic energy bounded below:
-      V* = (1 - alpha) * (I - alpha * G)^{-1} * (gamma / (gamma + decay)) * V_target
-  - This steady state is algebraically identical to Label Propagation / Local and Global
-    Consistency (Zhou et al., NeurIPS 2003) and symmetric damped Personalized PageRank
-    (Haveliwala, WWW 2002) with damping factor alpha = leak / (gamma + decay).
+      V* = (I - alpha * G)^{-1} * b,   where b = (gamma / (gamma + decay)) * V_target.
+  - Because (I - alpha * G)^{-1} = sum_{k>=0} alpha^k G^k and ||G||_2 <= 1, the exact
+    steady state satisfies ||V*||_2 <= ||b||_2 / (1 - alpha). Note that on small or
+    tightly coupled graphs (e.g., a 2-node connected pair at alpha=0.55), individual
+    entries of the unclipped linear fixed point can exceed 1.0 (V*_g = b_g / (1 - alpha^2)
+    approx 1.323 > 1); multiplying by the positive scalar (1 - alpha) recovers the
+    exact Label Propagation / Local and Global Consistency normalisation (Zhou et al.,
+    NeurIPS 2003) and symmetric damped Personalized PageRank (Haveliwala, WWW 2002)
+    without altering node rankings.
 """
 
 from __future__ import annotations
@@ -99,8 +104,10 @@ class ConvergentSetpointLayer:
     ) -> np.ndarray:
         """
         Execute n_steps of strictly contracting Euler relaxation.
-        Because rho(M) < 1 and V_target in [0,1], V remains bounded in [0,1] without
-        requiring an artificial upper clip (clip=False by default for exact linearity).
+        Because rho(M) < 1 and M is non-negative, V converges monotonically to the
+        unique fixed point V* = (I - alpha*G)^{-1} b with ||V*||_2 <= ||b||_2/(1 - alpha)
+        (clip=False by default for exact linearity; Open Amity production morphological_layer.py
+        applies [0, 1] clipping plus Concentric Sphere target weights and W_max=10.0).
         """
         self.set_goal(goal_idx)
         G = self._compute_coupling(W)

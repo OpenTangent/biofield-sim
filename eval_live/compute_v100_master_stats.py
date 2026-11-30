@@ -132,16 +132,16 @@ for name, tpath, spath, kpath, model, ver, is_disjoint in slices:
     key_raw = json.loads(kpath.read_text())
     # sealed key may be list or dict
     if isinstance(key_raw, list):
-        qids = {it.get("eval_item_id"): it.get("question_id") for it in key_raw}
+        qids = {it.get("eval_item_id"): it.get("raw_question_id") or it.get("question_id") for it in key_raw}
     elif isinstance(key_raw, dict):
         if "items" in key_raw:
             items_k = key_raw["items"]
             if isinstance(items_k, list):
-                qids = {it.get("eval_item_id"): it.get("question_id") for it in items_k}
+                qids = {it.get("eval_item_id"): it.get("raw_question_id") or it.get("question_id") for it in items_k}
             else:
-                qids = {k: v.get("question_id") for k, v in items_k.items()}
+                qids = {k: v.get("raw_question_id") or v.get("question_id") for k, v in items_k.items()}
         else:
-            qids = {k: (v.get("question_id") if isinstance(v, dict) else None) for k, v in key_raw.items()}
+            qids = {k: (v.get("raw_question_id") or v.get("question_id") if isinstance(v, dict) else None) for k, v in key_raw.items()}
     else:
         qids = {}
 
@@ -303,6 +303,43 @@ master["aggregates"]["v21_all_disjoint_n150"] = summarize_group(
     "All v2.1 Strictly Disjoint (n=150: h60 + w2_g60 + w2_h30)",
     all_records["heldout_60"] + all_records["wave2_gemini60"] + all_records["wave2_haiku30_disjoint"]
 )
+
+# Matched-denominator ceiling comparisons & native LongMemEval-S category-reweighted scores
+rep30_ids = set(json.loads((ROOT / "replication_haiku55/rep30_manifest.json").read_text())["selected_eval_ids"])
+gem_rep30 = [r for r in all_records["heldout_60"] if r["eval_item_id"] in rep30_ids]
+master["matched_denominator_ceilings"] = {
+    "rep30_exact_n30_gemini_vs_fullcontext": summarize_group("Gemini on exact rep30 subset (n=30)", gem_rep30),
+    "heldout_60_exact_n60_gemini_vs_oracle": master["slices"]["heldout_60"],
+}
+# Native LongMemEval-S (500-item) category weights (Wu et al., ICLR 2025):
+# single-session-user=70, single-session-assistant=56, single-session-preference=30,
+# knowledge-update=78, temporal-reasoning=133, multi-session=133 (total=500)
+NATIVE_W = {
+    "single-session-user": 70.0 / 500.0,
+    "single-session-assistant": 56.0 / 500.0,
+    "single-session-preference": 30.0 / 500.0,
+    "knowledge-update": 78.0 / 500.0,
+    "temporal-reasoning": 133.0 / 500.0,
+    "multi-session": 133.0 / 500.0,
+}
+def reweight_native(recs):
+    by_c = defaultdict(list)
+    for r in recs:
+        by_c[r["question_type"]].append(r)
+    res = {}
+    for arm in ("arm_b0", "arm_b1", "arm_a"):
+        raw = 100.0 * sum(r["arms"][arm]["correct"] for r in recs) / len(recs)
+        rew = 100.0 * sum(NATIVE_W[c] * (sum(r["arms"][arm]["correct"] for r in by_c[c]) / len(by_c[c])) for c in NATIVE_W if by_c[c])
+        res[arm] = {"raw_pct": round(raw, 2), "native_reweighted_pct": round(rew, 2)}
+    return res
+
+master["native_longmemeval_s_reweighted"] = {
+    "weights": NATIVE_W,
+    "pooled_disjoint_n186": reweight_native(all_records["heldout_36"] + all_records["heldout_60"] + all_records["wave2_gemini60"] + all_records["wave2_haiku30_disjoint"]),
+    "gemini_disjoint_n156": reweight_native(all_records["heldout_36"] + all_records["heldout_60"] + all_records["wave2_gemini60"]),
+    "gemini_v21_disjoint_n120": reweight_native(all_records["heldout_60"] + all_records["wave2_gemini60"]),
+    "haiku_disjoint_n30": reweight_native(all_records["wave2_haiku30_disjoint"]),
+}
 
 out_path = ROOT / "v100_master_stats.json"
 out_path.write_text(json.dumps(master, indent=2))

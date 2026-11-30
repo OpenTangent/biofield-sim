@@ -34,7 +34,7 @@ w = 0.255
 c_b0, c_b1, c_a = "#94a3b8", "#2563eb", "#7c3aed"
 
 for arm, col, lbl, offset, txt_col in [
-    ("arm_b0", c_b0, "Arm B0 (Dense/BM25 Base)", -w, "#0f172a"),
+    ("arm_b0", c_b0, "Arm B0 (Dense-Only Base)", -w, "#0f172a"),
     ("arm_b1", c_b1, "Arm B1 (Hybrid RRF + Snippets)", 0.0, "#ffffff"),
     ("arm_a",  c_a,  "Arm A (Turn-0 Priming + RRF)", +w, "#ffffff"),
 ]:
@@ -99,7 +99,7 @@ ax2.text(1.0, 4.25, "Haiku A vs B1:\n-25.4% calls (Holm p=.0125)\n-11.5% lat (ra
          ha="center", va="top", fontsize=8.0, color="#1e293b",
          bbox=dict(boxstyle="round,pad=0.32", fc="#ecfdf5", ec="#059669", lw=1.0))
 
-ax2.text(0.5, 4.68, "Gemini Reference Ceilings: Full-Context = $0.1667 cold (~$0.0111 95%-cached), Oracle = $0.0104",
+ax2.text(0.5, 4.68, "Gemini Ceilings: Full-Context $0.1667 cold ($0.0189 @95%-hit / $0.0111 @100%-hit); Oracle $0.0104", parse_math=False,
          ha="center", va="center", fontsize=7.6, fontweight="bold", color="#334155",
          bbox=dict(boxstyle="round,pad=0.28", fc="#f1f5f9", ec="#94a3b8", lw=0.9))
 

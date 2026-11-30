@@ -58,8 +58,18 @@ def test_eval_live_anti_leakage_and_zero_split_overlap_n186():
 def test_wipe20_and_master_stats_artifacts_present():
     ev = ROOT / "eval_live"
     ms = json.loads((ev / "v100_master_stats.json").read_text(encoding="utf-8"))
+    assert ms["disjointness_audit"]["total_unique_question_ids_across_4_disjoint_slices"] == 186
     assert ms["aggregates"]["pooled_disjoint_n186"]["n"] == 186
+    assert "matched_denominator_ceilings" in ms and "native_longmemeval_s_reweighted" in ms
     w20 = json.loads((ev / "live_wipe_v2_20/wipe20_verified_audit.json").read_text(encoding="utf-8"))
     for vendor in ("gemini", "haiku"):
         for arm in ("arm_b1", "arm_b2", "arm_a"):
             assert w20[vendor]["arm_stats"][arm]["n"] == 20
+    ext = json.loads((ev / "live_wipe_v2_20/wipe20_gpt4o_external_audit.json").read_text(encoding="utf-8"))
+    assert ext["judge_model"] == "openai/gpt-4o-2024-08-06"
+    assert ext["strictly_arm_and_vendor_blinded"] is True
+    assert ext["total_trials_audited"] == 120
+    for grp in ("gemini_all_n20", "haiku_all_n20"):
+        for arm in ("arm_b1", "arm_b2", "arm_a"):
+            assert ext[grp]["arm_stats"][arm]["total_stale_adoptions"] == 0
+    assert ext["haiku_excl_armA_incomplete_n18"]["n_scenarios"] == 18

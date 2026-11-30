@@ -48,7 +48,7 @@ lines_a = [
     "  dense embeddings fused via equal RRF (k = 60).",
     "• Query-centred 450-char snippet windows preserve",
     "  session headers & cut wasted pagination.",
-    "• LongMemEval n=186 (gpt-4o): +9.14 pp over BM25",
+    "• LongMemEval n=186 (gpt-4o): +9.14 pp over dense-only B0",
     "  (79.0% vs 69.9%, Holm p = 0.023) at -16.6% USD."
 ]
 for i, ln in enumerate(lines_a):
@@ -97,7 +97,7 @@ draw.text((1200, 610), "Convergent Steady-State Readout & Empirical Control Benc
 # Left sub-card: Equation
 rbox((125, 642, 1170, 825), fill="#f5f3ff", outline="#8b5cf6", width=2)
 draw.text((647, 672), "Repaired Contractive Readout (Zhou et al. 2003 / Symmetric PPR)", font=subtitle_font, fill="#5b21b6", anchor="mm")
-draw.text((647, 714), "V* = (1 - alpha) (I - alpha * G)^(-1) * b,    alpha = l / (gamma + delta) < 1", font=subtitle_font, fill="#1e1b4b", anchor="mm")
+draw.text((647, 714), "V* = (I - alpha * G)^(-1) * b,    alpha = l / (gamma + delta) < 1", font=subtitle_font, fill="#1e1b4b", anchor="mm")
 draw.text((647, 756), "Strictly contractive (rho(M) < 1); eliminates v0.7.0 Euler instability (rho = 1.015).", font=body_font, fill="#334155", anchor="mm")
 draw.text((647, 790), "Multi-hop diffusion strictly reserved for multi-hop co-activation graphs.", font=body_font, fill="#334155", anchor="mm")
 
@@ -105,9 +105,9 @@ draw.text((647, 790), "Multi-hop diffusion strictly reserved for multi-hop co-ac
 rbox((1205, 642, 2275, 825), fill="#ecfdf5", outline="#059669", width=2)
 draw.text((1740, 672), "Fair Controls & Ceilings Added in v1.0.0 Revision", font=subtitle_font, fill="#065f46", anchor="mm")
 draw.text((1230, 712), "• LongMemEval Ceilings (Gemini, gpt-4o): Full-Context 86.7% ($0.167 cold /", font=body_font, fill="#1e293b", anchor="lm")
-draw.text((1248, 742), "~$0.011 95%-cached), Oracle 90.0% ($0.010) vs Agentic B1/A 82.5% ($0.016-$0.018).", font=body_font, fill="#1e293b", anchor="lm")
+draw.text((1248, 742), "$0.0189 @95%-hit / $0.0111 @100%-hit), Oracle 90.0% ($0.010) vs B1/A 82.5% ($0.016-$0.018).", font=body_font, fill="#1e293b", anchor="lm")
 draw.text((1230, 778), "• Wipe-20 Fair Access-Log Control (Arm B2): Chronological SQLite access log", font=body_font, fill="#1e293b", anchor="lm")
-draw.text((1248, 808), "matches Arm A on Gemini (100% fc) while Haiku Arm A cuts latency -16% vs B2.", font=body_font, fill="#1e293b", anchor="lm")
+draw.text((1248, 808), "matches Arm A on Gemini (100% fc); Haiku A vs B1 -22.4% lat (-19.1% n=18; A vs B2 ns).", font=body_font, fill="#1e293b", anchor="lm")
 
 # ZONE 2 (Bottom Left): RETIRED / FALSIFIED MECHANISMS
 rbox((60, 920, 1140, 1430), fill="#fef2f2", outline="#dc2626", width=3, radius=20)
