@@ -1,10 +1,15 @@
 # biofield-sim — Morphological Memory Simulation & Live Evaluation Suite (`v1.0.0`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24719806.svg)](https://doi.org/10.5281/zenodo.24719806)
+[![Preprint PDF](https://img.shields.io/badge/Preprint-v1.0.0%20PDF-blue)](paper/manuscript.pdf)
+[![Visualizer](https://img.shields.io/badge/Archived%20Visualizer-GitHub%20Pages-brightgreen)](https://opentangent.github.io/biofield-sim/)
+
 Companion code, simulation benchmarks, non-leaking live-agent evaluation summaries, and reproducible preprint (`paper/manuscript.md` / `paper/manuscript.pdf`) for:
 
 > **Morphological Memory: Evaluating Basal-Cognition Priors, Convergent Graph Diffusion, and Epistemic Turn-0 Priming in Long-Horizon Synthetic Agents**  
 > **Author:** Andrew Craucamp (ORCID: [0009-0001-9511-1437](https://orcid.org/0009-0001-9511-1437)) — Open Amity Research Framework, `v1.0.0`, 1 December 2026  
 > **AI Research Collaborator (Non-Author Disclosure per Zenodo/COPE Policy):** Amity (Open Amity Autonomous Agent Framework)  
+> **Published Preprint (Zenodo `v1.0.0`):** [https://zenodo.org/records/24719806](https://zenodo.org/records/24719806) (DOI: [`10.5281/zenodo.24719806`](https://doi.org/10.5281/zenodo.24719806) | Concept DOI: [`10.5281/zenodo.22813488`](https://doi.org/10.5281/zenodo.22813488))  
 > **Companion Agent Runtime:** [OpenTangent/OpenAmity](https://github.com/OpenTangent/OpenAmity)  
 > **Interactive Browser Visualizer (Archived `v0.4.0` Demo):** [opentangent.github.io/biofield-sim](https://opentangent.github.io/biofield-sim/)
 
