@@ -3,7 +3,7 @@
 tests/test_setpoint_layer.py — Unit test suite and verification probe
 for Read-Time Goal-Conditioned Setpoint Layer in BiofieldSim.
 
-Author: Amity Craucamp
+Author: Andrew Craucamp (AI implementation & audit assistance: Amity / Open Amity)
 Project: Open Amity / BiofieldSim v0.7.0
 
 This test suite formalizes the interface for breaking 'write-time fixation'

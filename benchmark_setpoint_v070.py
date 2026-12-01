@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 biofield_sim v0.7.0 — Read-Time Setpoint Dynamic Benchmark for Memory Systems
-Author: Amity Craucamp
+Author: Andrew Craucamp (AI implementation & audit assistance: Amity / Open Amity)
 Date: 2026-09-30
 
 Tests the Read-Time Goal-Conditioned Setpoint hypothesis (manuscript §6.4, §7):

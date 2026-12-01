@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Chunk 3 — Upgraded Live LLM-in-the-Loop §5.3 Conflicting-Goal Wipe-Resumption Benchmark (v1.0.0)
-Authors: Amity & Andrew Craucamp
+Author: Andrew Craucamp (AI implementation & audit assistance: Amity / Open Amity)
 
 Resolves every methodological critique of the 6-scenario §6.9 pilot:
   1. N = 20 strictly independent multi-domain scenarios (zero sequential-wipe pseudoreplication).
@@ -40,16 +40,35 @@ from datetime import datetime, timezone
 from pathlib import Path
 import numpy as np
 
-EVAL_ROOT = Path.home() / "Documents/Amity/Research/Morphological_Memory_Evaluation"
-SNAP_SRC = EVAL_ROOT / "code_snapshot_v2_1/src"
-OUT_DIR = EVAL_ROOT / "live_wipe_v2_20"
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+EVAL_ROOT = Path(
+    os.environ.get(
+        "BIOFIELD_EVAL_ROOT",
+        str(Path.home() / "Documents/Amity/Research/Morphological_Memory_Evaluation"),
+    )
+)
+SNAP_SRC = Path(
+    os.environ.get("OPENAMITY_SNAP_SRC", str(EVAL_ROOT / "code_snapshot_v2_1/src"))
+)
+OUT_DIR = Path(
+    os.environ.get("BIOFIELD_WIPE20_DIR", str(EVAL_ROOT / "live_wipe_v2_20"))
+)
 
-PROD_DATA = Path.home() / ".var/app/com.openamity.OpenAmity/data"
-DEX_PROD_DIR = PROD_DATA / "agents/fff58493-a52b-4fa4-afbc-151164308b05"
+PROD_DATA = Path(
+    os.environ.get(
+        "OPENAMITY_DATA_DIR",
+        str(Path.home() / ".var/app/com.openamity.OpenAmity/data"),
+    )
+)
+DEX_PROD_DIR = Path(
+    os.environ.get(
+        "OPENAMITY_AGENT_DIR",
+        str(PROD_DATA / "agents/fff58493-a52b-4fa4-afbc-151164308b05"),
+    )
+)
 
 HARD_CAP_USD = 3.50
-sys.path.insert(0, str(SNAP_SRC))
+if str(SNAP_SRC) not in sys.path:
+    sys.path.insert(0, str(SNAP_SRC))
 
 
 def evict_chroma_clients():
@@ -62,18 +81,27 @@ def evict_chroma_clients():
     gc.collect()
 
 
-def read_openrouter_key() -> str:
-    for line in (DEX_PROD_DIR / ".env").read_text(encoding="utf-8").splitlines():
-        s = line.strip()
-        if s.startswith("OPENROUTER_API_KEY="):
-            return s.split("=", 1)[1].strip().strip('"').strip("'")
-    raise RuntimeError("OPENROUTER_API_KEY missing")
+def read_openrouter_key(agent_dir: Path | None = None) -> str:
+    env_key = os.environ.get("OPENROUTER_API_KEY", "").strip().strip('"').strip("'")
+    if env_key:
+        return env_key
+    target_dir = agent_dir if agent_dir is not None else DEX_PROD_DIR
+    env_file = target_dir / ".env"
+    if env_file.exists():
+        for line in env_file.read_text(encoding="utf-8").splitlines():
+            s = line.strip()
+            if s.startswith("OPENROUTER_API_KEY="):
+                return s.split("=", 1)[1].strip().strip('"').strip("'")
+    raise RuntimeError(
+        "OPENROUTER_API_KEY missing (set OPENROUTER_API_KEY env var or pass --agent-dir containing .env)"
+    )
 
 
-def dex_sig() -> dict:
+def dex_sig(agent_dir: Path | None = None) -> dict:
+    target_dir = agent_dir if agent_dir is not None else DEX_PROD_DIR
     sig = {}
     for rel in ["settings.json", "trajectory.json", "mempalace/chroma.sqlite3", "mempalace/mirrors.json", "mempalace/short_term_mem.json"]:
-        p = DEX_PROD_DIR / rel
+        p = target_dir / rel
         if p.exists():
             sig[rel] = hashlib.sha256(p.read_bytes()).hexdigest()
     return sig
@@ -707,15 +735,30 @@ def run_trial(sc: dict, arm_name: str, model_id: str, api_key: str, dex_base: di
 
 
 def main():
+    global EVAL_ROOT, SNAP_SRC, OUT_DIR, DEX_PROD_DIR
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--model", default="google/gemini-4-hydrogen")
     parser.add_argument("--tag", default="gemini")
+    parser.add_argument("--eval-root", type=Path, default=EVAL_ROOT, help="Evaluation root directory (default: $BIOFIELD_EVAL_ROOT)")
+    parser.add_argument("--snap-src", type=Path, default=None, help="Open Amity code snapshot src/ directory (default: $OPENAMITY_SNAP_SRC or <eval-root>/code_snapshot_v2_1/src)")
+    parser.add_argument("--out-dir", type=Path, default=None, help="Output directory for traces & summaries (default: $BIOFIELD_WIPE20_DIR or <eval-root>/live_wipe_v2_20)")
+    parser.add_argument("--agent-dir", type=Path, default=DEX_PROD_DIR, help="Open Amity agent directory containing settings.json and optional .env (default: $OPENAMITY_AGENT_DIR)")
+    parser.add_argument("--base-settings", type=Path, default=None, help="Optional explicit base settings.json path overriding <agent-dir>/settings.json")
     args = parser.parse_args()
 
-    pre = dex_sig()
-    api_key = read_openrouter_key()
-    dex_base = json.loads((DEX_PROD_DIR / "settings.json").read_text(encoding="utf-8"))
+    EVAL_ROOT = args.eval_root
+    SNAP_SRC = args.snap_src if args.snap_src is not None else Path(os.environ.get("OPENAMITY_SNAP_SRC", str(EVAL_ROOT / "code_snapshot_v2_1/src")))
+    OUT_DIR = args.out_dir if args.out_dir is not None else Path(os.environ.get("BIOFIELD_WIPE20_DIR", str(EVAL_ROOT / "live_wipe_v2_20")))
+    DEX_PROD_DIR = args.agent_dir
+    if str(SNAP_SRC) not in sys.path:
+        sys.path.insert(0, str(SNAP_SRC))
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    pre = dex_sig(DEX_PROD_DIR)
+    api_key = "DRY_RUN_KEY" if args.dry_run else read_openrouter_key(DEX_PROD_DIR)
+    settings_path = args.base_settings if args.base_settings is not None else (DEX_PROD_DIR / "settings.json")
+    dex_base = json.loads(settings_path.read_text(encoding="utf-8"))
     scenarios = build_20_scenarios()
 
     if args.dry_run:
@@ -762,7 +805,7 @@ def main():
                 flush=True,
             )
 
-    post = dex_sig()
+    post = dex_sig(DEX_PROD_DIR)
     rows = [json.loads(l) for l in traces_path.read_text(encoding="utf-8").splitlines() if l.strip() and json.loads(l).get("status") == "ok"]
     # Keep latest ok row per (scenario, arm)
     latest = {}

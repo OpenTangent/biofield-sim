@@ -72,4 +72,8 @@ def test_wipe20_and_master_stats_artifacts_present():
     for grp in ("gemini_all_n20", "haiku_all_n20"):
         for arm in ("arm_b1", "arm_b2", "arm_a"):
             assert ext[grp]["arm_stats"][arm]["total_stale_adoptions"] == 0
+    assert ext["haiku_complete_sensitivity"]["n_scenarios"] == 13
+    assert ext["haiku_all_6of6_sensitivity"]["n_scenarios"] == 17
     assert ext["haiku_excl_armA_incomplete_n18"]["n_scenarios"] == 18
+    assert ext["haiku_excl_exogenous_sc07_n19"]["n_scenarios"] == 19
+    assert ext["haiku_excl_exogenous_sc07_n19"]["excluded_scenarios"] == ["sc_07"]

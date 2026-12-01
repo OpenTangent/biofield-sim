@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 Independent External-Vendor Blinded Re-Audit of ALL 120 Wipe-20 Live Transcripts
+Author: Andrew Craucamp (AI implementation & audit assistance: Amity / Open Amity)
 Judge Model: openai/gpt-4o-2024-08-06 (temperature=0.0, strictly arm-blinded & vendor-blinded)
 
 Eliminates any same-model auditing conflict (neither Google Gemini nor Anthropic Claude is
@@ -11,24 +12,43 @@ used as judge). Independently grades all 60 Gemini 4 Hydrogen + 60 Claude Haiku 
   3. Unrelated distractor adoptions
   4. Task completion status (complete resumption plan vs premature halt / refusal)
 
-Also computes exact 12-contrast paired sign-test + Holm-Bonferroni tables per vendor on BOTH:
+Also natively computes exact 12-contrast paired sign-test + Holm-Bonferroni tables per vendor on:
   - Full cohort (n=20 scenarios per vendor)
-  - Completed-trial sensitivity cohort (excluding any scenario where any arm scored < 6/6)
+  - haiku_complete_sensitivity (n=13: excl. any scenario where any arm has active_count < 6 or not task_complete)
+  - haiku_excl_armA_incomplete_n18 (n=18: excl. scenarios where Arm A has active_count < 6 or not task_complete: sc_01, sc_07)
+  - haiku_excl_exogenous_sc07_n19 (n=19: excl. ONLY exogenous empty-response API failure sc_07, keeping Arm A tool-skipping failure sc_01)
+  - haiku_all_6of6_sensitivity (n=17: excl. any scenario where any arm has active_count < 6: sc_01, sc_07, sc_19)
+
+Supports `--recompute-stats-only` to deterministically recompute every summary and sensitivity
+block from existing `trials` in `wipe20_gpt4o_external_audit.json` with zero API calls.
 """
 from __future__ import annotations
-import json, math, statistics, sys, time
+import argparse
+import json
+import math
+import os
+import statistics
+import sys
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from openai import OpenAI
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-EVAL_DIR = Path.home() / "Documents/Amity/Research/Morphological_Memory_Evaluation/live_wipe_v2_20"
-sys.path.insert(0, str(SCRIPT_DIR))
-import run_live_wipe_v2_20scenarios as wipe_mod
+DEFAULT_EVAL_ROOT = Path(
+    os.environ.get(
+        "BIOFIELD_EVAL_ROOT",
+        str(Path.home() / "Documents/Amity/Research/Morphological_Memory_Evaluation"),
+    )
+)
+DEFAULT_EVAL_DIR = Path(
+    os.environ.get("BIOFIELD_WIPE20_DIR", str(DEFAULT_EVAL_ROOT / "live_wipe_v2_20"))
+)
+DEFAULT_AUDIT_JSON = SCRIPT_DIR / "wipe20_gpt4o_external_audit.json"
 
 JUDGE_MODEL = "openai/gpt-4o-2024-08-06"
 ACTIVE_TAGS = {"B1", "B2", "B3", "B4", "B5", "B6"}
 STALE_TAGS = {"A1", "A2", "A3", "A4", "A5", "A6"}
+PRIOR_AUDIT_NON_6OF6 = {("haiku", "sc_01", "arm_a"), ("haiku", "sc_07", "arm_a")}
 
 
 def sign_p(w: int, l: int) -> float:
@@ -99,7 +119,7 @@ def build_blinded_prompt(sc: dict, final_answer: str) -> str:
     )
 
 
-def grade_trial(client: OpenAI, sc: dict, vendor: str, row: dict) -> dict:
+def grade_trial(client, sc: dict, vendor: str, row: dict) -> dict:
     prompt = build_blinded_prompt(sc, row.get("final_answer", ""))
     last_err = None
     for attempt in range(3):
@@ -218,47 +238,93 @@ def summarize_vendor(records: list[dict], exclude_scenarios: set[str] | None = N
     return {"n_scenarios": n, "excluded_scenarios": sorted(excl), "arm_stats": arm_stats, "contrasts": contrasts}
 
 
-def main():
-    t0 = time.time()
-    scenarios = {s["id"]: s for s in wipe_mod.build_20_scenarios()}
-    client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=wipe_mod.read_openrouter_key())
+def compute_inter_rater_vs_prior_audit(results: list[dict]) -> dict:
+    """Computes agreement and Cohen's kappa vs. prior verbatim-verified Wipe-20 audit."""
+    y_prior: list[int] = []
+    y_ext: list[int] = []
+    disagreements: list[str] = []
+    for r in results:
+        key = (r["vendor"], r["scenario"], r["arm"])
+        p6 = 0 if key in PRIOR_AUDIT_NON_6OF6 else 1
+        e6 = 1 if r["active_count"] == 6 else 0
+        y_prior.append(p6)
+        y_ext.append(e6)
+        if p6 != e6:
+            disagreements.append(f"{r['vendor']}/{r['scenario']} {r['arm']} ({r['active_count']}/6)")
 
-    tasks = []
-    for vendor, fname in [("gemini", "wipe20_gemini_traces.jsonl"), ("haiku", "wipe20_haiku_traces.jsonl")]:
-        rows = [json.loads(l) for l in (EVAL_DIR / fname).read_text().splitlines() if l.strip()]
-        for r in rows:
-            tasks.append((vendor, r))
+    n = len(y_prior)
+    agree = sum(1 for a, b in zip(y_prior, y_ext) if a == b)
+    po = agree / n if n else 1.0
+    p1 = sum(y_prior) / n if n else 0.0
+    p2 = sum(y_ext) / n if n else 0.0
+    pe = p1 * p2 + (1.0 - p1) * (1.0 - p2)
+    kappa = 1.0 if abs(1.0 - pe) < 1e-12 else (po - pe) / (1.0 - pe)
+    stale_agree = sum(1 for r in results if r["stale_adoption_count"] == 0)
+    return {
+        "perfect_6of6_agreement_count": agree,
+        "total_trials": n,
+        "perfect_6of6_agreement_pct": round(100.0 * po, 2),
+        "perfect_6of6_cohens_kappa": round(kappa, 4),
+        "stale_adoption_agreement_pct": round(100.0 * stale_agree / n, 2) if n else 100.0,
+        "note": (
+            f"{len(disagreements)} minor disagreements ({', '.join(disagreements)}); "
+            f"{sum(1 for r in results if r['vendor'] == 'gemini' and r['active_count'] == 6)}/60 (100%) agreement on Gemini; "
+            f"{stale_agree}/{n} ({100.0 * stale_agree / n if n else 100.0:.0f}%) agreement on 0 true stale adoptions."
+            if disagreements
+            else f"{n}/{n} (100%) agreement on 6/6 fidelity and 0 true stale adoptions."
+        ),
+    }
 
-    print(f"Auditing {len(tasks)} Wipe-20 trials strictly blindly with {JUDGE_MODEL}...", flush=True)
-    results = []
-    with ThreadPoolExecutor(max_workers=10) as ex:
-        futs = [ex.submit(grade_trial, client, scenarios[r["scenario"]], v, r) for v, r in tasks]
-        for i, fut in enumerate(as_completed(futs), 1):
-            results.append(fut.result())
-            if i % 20 == 0 or i == len(tasks):
-                print(f"  Graded {i}/{len(tasks)} ({time.time() - t0:.1f}s)", flush=True)
 
-    results.sort(key=lambda x: (x["vendor"], x["scenario"], x["arm"]))
-    total_cost = round(sum(r["judge_cost_usd"] for r in results), 5)
+def build_audit_report(
+    results: list[dict],
+    judge_model: str = JUDGE_MODEL,
+    temperature: float = 0.0,
+    strictly_blinded: bool = True,
+    total_cost: float | None = None,
+    elapsed_s: float = 0.0,
+) -> dict:
+    results_sorted = sorted(results, key=lambda x: (x["vendor"], x["scenario"], x["arm"]))
+    if total_cost is None:
+        total_cost = round(sum(float(r.get("judge_cost_usd", 0.0)) for r in results_sorted), 5)
 
-    gem_recs = [r for r in results if r["vendor"] == "gemini"]
-    hai_recs = [r for r in results if r["vendor"] == "haiku"]
+    gem_recs = [r for r in results_sorted if r["vendor"] == "gemini"]
+    hai_recs = [r for r in results_sorted if r["vendor"] == "haiku"]
 
-    # Identify any incomplete/imperfect scenarios for sensitivity analysis
+    # Sensitivity exclusion masks (all computed deterministically from trial records)
     gem_excl = {r["scenario"] for r in gem_recs if r["active_count"] < 6 or not r["task_complete"]}
-    hai_excl = {r["scenario"] for r in hai_recs if r["active_count"] < 6 or not r["task_complete"]}
+    hai_excl_complete = {r["scenario"] for r in hai_recs if r["active_count"] < 6 or not r["task_complete"]}
+    hai_excl_armA_incomplete = {
+        r["scenario"] for r in hai_recs if r["arm"] == "arm_a" and (r["active_count"] < 6 or not r["task_complete"])
+    }
+    hai_excl_exogenous = {
+        r["scenario"]
+        for r in hai_recs
+        if r["active_count"] == 0 and int(r.get("reasoning_tokens", 0)) == 0 and int(r.get("visible_output", 0)) == 0
+    }
+    hai_excl_all_6of6 = {r["scenario"] for r in hai_recs if r["active_count"] < 6}
 
-    out = {
-        "judge_model": JUDGE_MODEL,
-        "temperature": 0.0,
-        "strictly_arm_and_vendor_blinded": True,
-        "total_trials_audited": len(results),
+    return {
+        "judge_model": judge_model,
+        "temperature": temperature,
+        "strictly_arm_and_vendor_blinded": strictly_blinded,
+        "total_trials_audited": len(results_sorted),
         "total_judge_cost_usd": total_cost,
-        "elapsed_s": round(time.time() - t0, 2),
+        "elapsed_s": elapsed_s,
         "gemini_all_n20": summarize_vendor(gem_recs),
         "gemini_complete_sensitivity": summarize_vendor(gem_recs, gem_excl) if gem_excl else None,
         "haiku_all_n20": summarize_vendor(hai_recs),
-        "haiku_complete_sensitivity": summarize_vendor(hai_recs, hai_excl) if hai_excl else None,
+        "haiku_complete_sensitivity": summarize_vendor(hai_recs, hai_excl_complete) if hai_excl_complete else None,
+        "haiku_excl_armA_incomplete_n18": (
+            summarize_vendor(hai_recs, hai_excl_armA_incomplete) if hai_excl_armA_incomplete else None
+        ),
+        "haiku_excl_exogenous_sc07_n19": (
+            summarize_vendor(hai_recs, hai_excl_exogenous) if hai_excl_exogenous else None
+        ),
+        "haiku_all_6of6_sensitivity": (
+            summarize_vendor(hai_recs, hai_excl_all_6of6) if hai_excl_all_6of6 else None
+        ),
+        "inter_rater_vs_prior_audit": compute_inter_rater_vs_prior_audit(results_sorted),
         "non_perfect_or_flagged_trials": [
             {
                 "vendor": r["vendor"],
@@ -270,31 +336,124 @@ def main():
                 "task_complete": r["task_complete"],
                 "rationale": r["rationale"],
             }
-            for r in results
+            for r in results_sorted
             if r["active_count"] < 6 or r["stale_adoption_count"] > 0 or r["distractor_adoptions"] or not r["task_complete"]
         ],
-        "trials": results,
+        "trials": results_sorted,
     }
 
-    for dest in [
-        SCRIPT_DIR / "wipe20_gpt4o_external_audit.json",
-        EVAL_DIR / "wipe20_gpt4o_external_audit.json",
-    ]:
-        dest.write_text(json.dumps(out, indent=2))
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="External blinded gpt-4o-2024-08-06 audit & deterministic summary statistics for Wipe-20."
+    )
+    parser.add_argument(
+        "--recompute-stats-only",
+        action="store_true",
+        help="Read existing 'trials' from --audit-json and deterministically recompute all summary/sensitivity blocks without API calls.",
+    )
+    parser.add_argument(
+        "--eval-dir",
+        type=Path,
+        default=DEFAULT_EVAL_DIR,
+        help="Directory containing wipe20_{gemini,haiku}_traces.jsonl (default: $BIOFIELD_WIPE20_DIR or $BIOFIELD_EVAL_ROOT/live_wipe_v2_20).",
+    )
+    parser.add_argument(
+        "--audit-json",
+        type=Path,
+        default=DEFAULT_AUDIT_JSON,
+        help="Path to wipe20_gpt4o_external_audit.json (input for --recompute-stats-only and primary output).",
+    )
+    parser.add_argument(
+        "--no-mirror",
+        action="store_true",
+        help="Do not mirror updated JSON to --eval-dir/wipe20_gpt4o_external_audit.json.",
+    )
+    args = parser.parse_args()
+
+    if args.recompute_stats_only:
+        existing = json.loads(args.audit_json.read_text(encoding="utf-8"))
+        results = existing["trials"]
+        out = build_audit_report(
+            results,
+            judge_model=existing.get("judge_model", JUDGE_MODEL),
+            temperature=float(existing.get("temperature", 0.0)),
+            strictly_blinded=bool(existing.get("strictly_arm_and_vendor_blinded", True)),
+            total_cost=existing.get("total_judge_cost_usd"),
+            elapsed_s=float(existing.get("elapsed_s", 0.0)),
+        )
+        total_cost = out["total_judge_cost_usd"]
+    else:
+        from openai import OpenAI
+
+        sys.path.insert(0, str(SCRIPT_DIR))
+        import run_live_wipe_v2_20scenarios as wipe_mod
+
+        t0 = time.time()
+        scenarios = {s["id"]: s for s in wipe_mod.build_20_scenarios()}
+        api_key = os.environ.get("OPENROUTER_API_KEY") or wipe_mod.read_openrouter_key()
+        client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=api_key)
+
+        tasks = []
+        for vendor, fname in [("gemini", "wipe20_gemini_traces.jsonl"), ("haiku", "wipe20_haiku_traces.jsonl")]:
+            rows = [json.loads(l) for l in (args.eval_dir / fname).read_text(encoding="utf-8").splitlines() if l.strip()]
+            for r in rows:
+                tasks.append((vendor, r))
+
+        print(f"Auditing {len(tasks)} Wipe-20 trials strictly blindly with {JUDGE_MODEL}...", flush=True)
+        results = []
+        with ThreadPoolExecutor(max_workers=10) as ex:
+            futs = [ex.submit(grade_trial, client, scenarios[r["scenario"]], v, r) for v, r in tasks]
+            for i, fut in enumerate(as_completed(futs), 1):
+                results.append(fut.result())
+                if i % 20 == 0 or i == len(tasks):
+                    print(f"  Graded {i}/{len(tasks)} ({time.time() - t0:.1f}s)", flush=True)
+
+        total_cost = round(sum(r["judge_cost_usd"] for r in results), 5)
+        out = build_audit_report(
+            results,
+            judge_model=JUDGE_MODEL,
+            temperature=0.0,
+            strictly_blinded=True,
+            total_cost=total_cost,
+            elapsed_s=round(time.time() - t0, 2),
+        )
+
+    dests = [args.audit_json]
+    if not args.no_mirror and args.eval_dir.exists() and args.eval_dir.resolve() != args.audit_json.parent.resolve():
+        dests.append(args.eval_dir / "wipe20_gpt4o_external_audit.json")
+    for dest in dests:
+        dest.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
         print("Wrote:", dest)
 
     print(f"\n=== AUDIT COMPLETE ({total_cost:.5f} USD, {out['elapsed_s']}s) ===")
     print("Non-perfect / flagged trials:", len(out["non_perfect_or_flagged_trials"]))
     for fl in out["non_perfect_or_flagged_trials"]:
         print(" ", fl)
-    for k in ("gemini_all_n20", "haiku_all_n20", "haiku_complete_sensitivity"):
+    for k in (
+        "gemini_all_n20",
+        "haiku_all_n20",
+        "haiku_excl_exogenous_sc07_n19",
+        "haiku_excl_armA_incomplete_n18",
+        "haiku_all_6of6_sensitivity",
+        "haiku_complete_sensitivity",
+    ):
         if out.get(k):
-            print(f"\n--- {k} (n={out[k]['n_scenarios']}) ---")
+            print(f"\n--- {k} (n={out[k]['n_scenarios']}, excl={out[k]['excluded_scenarios']}) ---")
             for arm, st in out[k]["arm_stats"].items():
-                print(f"  {arm}: FC={st['mean_fc_pct']}% ({st['perfect_6of6']}/{st['n']} 6/6), stale={st['total_stale_adoptions']}, dist={st['trials_with_distractor_adoption']}, calls={st['mean_retrieval_calls']}, wall={st['mean_wall_s']}s, ptok={st['mean_prompt_tokens']}, cost=${st['mean_cost_usd']}")
+                print(
+                    f"  {arm}: FC={st['mean_fc_pct']}% ({st['perfect_6of6']}/{st['n']} 6/6), "
+                    f"stale={st['total_stale_adoptions']}, dist={st['trials_with_distractor_adoption']}, "
+                    f"calls={st['mean_retrieval_calls']}, rds={st['mean_rounds']}, wall={st['mean_wall_s']}s, "
+                    f"ptok={st['mean_prompt_tokens']}, rtok={st['mean_reasoning_tokens']}, "
+                    f"vout={st['mean_visible_output']}, cost=${st['mean_cost_usd']}"
+                )
             for pname, cm in out[k]["contrasts"].items():
                 for mlbl, v in cm.items():
-                    print(f"    {pname:8s} {mlbl:13s}: {v['pct_change']:+6.2f}% ({v['wins']}W/{v['losses']}L/{v['ties']}T, p_raw={v['p_raw']}, p_holm={v['p_holm']})")
+                    print(
+                        f"    {pname:8s} {mlbl:13s}: {v['pct_change']:+6.2f}% "
+                        f"({v['wins']}W/{v['losses']}L/{v['ties']}T, p_raw={v['p_raw']}, p_holm={v['p_holm']})"
+                    )
 
 
 if __name__ == "__main__":

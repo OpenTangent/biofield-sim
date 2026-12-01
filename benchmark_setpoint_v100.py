@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 biofield_sim v1.0.0 — Convergent Setpoint Readout, 1-Hop Baselines & 2-Hop Transitive Benchmark
-Authors: Amity & Andrew Craucamp
+Author: Andrew Craucamp (AI implementation & audit assistance: Amity / Open Amity)
 
 Addresses the mathematical and algorithmic audit of §6.4:
   Part A (Exact §6.4 1-Hop World, 30 seeds):

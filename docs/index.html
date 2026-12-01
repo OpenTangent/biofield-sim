@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BiofieldSim: Basal Cognition & Morphological Memory Visualizer</title>
+    <title>BiofieldSim v0.4.0 (Archived Educational Demo) — Interactive Bio-Inspired Visualizer</title>
     <style>
         :root {
             --bg-dark: #0a0e14;
@@ -256,6 +256,19 @@
             display: flex;
         }
 
+        .archive-banner {
+            background: rgba(245, 158, 11, 0.12);
+            border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+            color: #fcd34d;
+            padding: 8px 24px;
+            font-size: 0.78rem;
+            line-height: 1.35;
+        }
+
+        .archive-banner strong {
+            color: #fef3c7;
+        }
+
         .legend {
             display: flex;
             align-items: center;
@@ -277,14 +290,17 @@
 <body>
     <header>
         <div class="title-group">
-            <h1>BiofieldSim v0.4.0</h1>
-            <p>Basal Cognition & Morphological Memory Engine</p>
+            <h1>BiofieldSim v0.4.0 — Archived Educational Demo</h1>
+            <p>Interactive Bio-Inspired Toy Dynamics (FHN &amp; Physarum Substrates Retired in v1.0.0)</p>
         </div>
         <div class="nav-tabs">
             <button class="tab-btn active" id="tabBioelectric">Bioelectric Lattice</button>
             <button class="tab-btn" id="tabPhysarum">Physarum Vein Network</button>
         </div>
     </header>
+    <div class="archive-banner">
+        <strong>Archived / Educational v0.4.0 Demo:</strong> This standalone browser visualization illustrates the early bio-inspired FitzHugh-Nagumo lattice and <em>Physarum</em> flow dynamics explored in v0.4.0. In <strong>BiofieldSim v1.0.0</strong>, both continuous substrates were empirically falsified against Echo State Networks and Hebbian decay and retired in favor of strictly contracting Convergent Personalized PageRank (PPR). All readouts below report direct structural/numerical state variables of the toy simulation.
+    </div>
 
     <main>
         <div class="viewport-container">
@@ -332,19 +348,19 @@
                 </div>
 
                 <div>
-                    <div class="section-title">Morphological Metrics</div>
+                    <div class="section-title">Lattice State Readouts</div>
                     <div class="metrics-card">
                         <div class="metric-row">
-                            <span>Pattern Fidelity (Memory):</span>
-                            <span class="metric-value" id="metricFidelity">96.4%</span>
+                            <span>RMS Deviation vs. Init (u):</span>
+                            <span class="metric-value" id="metricRmsDev">0.000</span>
                         </div>
                         <div class="metric-row">
-                            <span>Laplacian Spatial Attenuation:</span>
-                            <span class="metric-value" id="metricLaplacian">-14.2 dB</span>
+                            <span>Mean |∇²u| Flux Density:</span>
+                            <span class="metric-value" id="metricLaplacianFlux">0.0000</span>
                         </div>
                         <div class="metric-row">
-                            <span>Active Domain Vortices:</span>
-                            <span class="metric-value" id="metricSolitons">2</span>
+                            <span>Intact Gap Junctions:</span>
+                            <span class="metric-value" id="metricIntactJunctions">100.0%</span>
                         </div>
                         <div class="legend">
                             <span>-2.0V (Rest)</span>
@@ -355,7 +371,7 @@
                 </div>
 
                 <div class="info-box">
-                    <strong>Morphological Memory Principle:</strong> The continuous Laplacian operator <code>∇²V</code> acts as an intrinsic spatial low-pass filter. Local noise and sharp lesions are dynamically smoothed and guided back toward target morphological attractors without discrete symbolic lookups.
+                    <strong>Educational Demo Note (v0.4.0):</strong> Visualizes coupled 2D FitzHugh-Nagumo reaction-diffusion kinetics with nearest-neighbour Laplacian coupling (<code>∇²u</code>). In <code>v1.0.0</code> (<code>benchmark_reservoir_grid_v100.py</code>), this continuous substrate underperformed matched Echo State Networks by 3.5&times; on linear memory capacity and was retired from the production architecture.
                 </div>
             </div>
 
@@ -395,25 +411,25 @@
                 </div>
 
                 <div>
-                    <div class="section-title">Network Optimization Metrics</div>
+                    <div class="section-title">Structural Graph Readouts</div>
                     <div class="metrics-card">
                         <div class="metric-row">
-                            <span>Hydraulic Transport Cost:</span>
-                            <span class="metric-value" id="metricDissipation">1.42 W</span>
+                            <span>Active Conducting Veins (r &gt; 0.3):</span>
+                            <span class="metric-value" id="metricActiveVeins">0 / 0</span>
                         </div>
                         <div class="metric-row">
-                            <span>Steiner Path Efficiency:</span>
-                            <span class="metric-value" id="metricEfficiency">91.8%</span>
+                            <span>Mean Conductance (mean C):</span>
+                            <span class="metric-value" id="metricMeanConductance">0.0000</span>
                         </div>
                         <div class="metric-row">
-                            <span>Active Conducting Veins:</span>
-                            <span class="metric-value" id="metricActiveVeins">14 / 32</span>
+                            <span>Flow Density (mean |Q| / edge):</span>
+                            <span class="metric-value" id="metricFlowDensity">0.0000</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="info-box">
-                    <strong>Hagen-Poiseuille Memristive Dynamics:</strong> Fluid conductance scales with <code>R⁴</code>. Tubes experiencing higher shear stress expand, while unutilized tubes intrinsically decay (<code>dR/dt = f(|Q|) - λR</code>), autonomously solving optimal transport networks.
+                    <strong>Educational Demo Note (v0.4.0):</strong> Visualizes Hagen-Poiseuille tube remodelling (<code>C &prop; r⁴/L</code>, <code>dr/dt = f(|Q|) - λr</code>) on a toy proximity graph. In <code>v0.6.0</code> / <code>v1.0.0</code> (<code>benchmark_wipe_v060.py</code>), competitive <em>Physarum</em> flux pruning over-pruned multi-constraint memory sets and was retired in favor of exponential Hebbian decay + Convergent PPR.
                 </div>
             </div>
         </aside>
@@ -442,6 +458,7 @@
         let a_param = 0.7;
         let b_param = 0.8;
         let simSpeed = 1.0;
+        let lastMeanAbsLap = 0.0;
 
         function initBioelectric() {
             gapH.fill(1.0);
@@ -499,13 +516,16 @@
                 }
 
                 // Update kinetics
+                let sumAbsLap = 0.0;
                 for (let k = 0; k < GRID_SIZE * GRID_SIZE; k++) {
+                    sumAbsLap += Math.abs(lap[k]);
                     const noise = (Math.random() - 0.5) * 2.0 * noise_level;
                     const du = (u[k] - (u[k]*u[k]*u[k])/3.0 - v[k] + lap[k] + noise) * dt;
                     const dv = (eps * (u[k] + a_param - b_param * v[k])) * dt;
                     u[k] += du;
                     v[k] += dv;
                 }
+                lastMeanAbsLap = sumAbsLap / (GRID_SIZE * GRID_SIZE);
             }
         }
 
@@ -554,10 +574,17 @@
                 }
             }
 
-            // Update Metrics
-            const fidelity = Math.max(0, 100 - (mse / (GRID_SIZE * GRID_SIZE)) * 30).toFixed(1);
-            document.getElementById('metricFidelity').textContent = `${fidelity}%`;
-            document.getElementById('metricLaplacian').textContent = `${(-12.0 - (1.0 - g_gap) * 10).toFixed(1)} dB`;
+            // Update direct lattice state readouts
+            const rmsDev = Math.sqrt(mse / (GRID_SIZE * GRID_SIZE));
+            let intactCount = 0;
+            for (let k = 0; k < gapH.length; k++) if (gapH[k] >= 0.1) intactCount++;
+            for (let k = 0; k < gapV.length; k++) if (gapV[k] >= 0.1) intactCount++;
+            const totalJunctions = gapH.length + gapV.length;
+            const intactPct = totalJunctions > 0 ? (100.0 * intactCount / totalJunctions) : 0.0;
+
+            document.getElementById('metricRmsDev').textContent = rmsDev.toFixed(3);
+            document.getElementById('metricLaplacianFlux').textContent = lastMeanAbsLap.toFixed(4);
+            document.getElementById('metricIntactJunctions').textContent = `${intactPct.toFixed(1)}% (${intactCount}/${totalJunctions})`;
         }
 
         // --- 2. PHYSARUM POLYCEPHALUM VEIN NETWORK SIMULATOR ---
@@ -642,7 +669,8 @@
 
             // 2. Compute Flow Rates & Update Radii dR/dt = f(|Q|) - lambda * R
             let activeCount = 0;
-            let totalDissipation = 0;
+            let sumConductance = 0.0;
+            let sumAbsFlow = 0.0;
 
             for (const edge of edges) {
                 const C = (Math.PI * Math.pow(edge.radius, 4)) / (8 * 0.01 * edge.length);
@@ -656,12 +684,17 @@
                 edge.radius = Math.max(0.02, Math.min(2.5, edge.radius + (growth - decay) * dt));
 
                 if (edge.radius > 0.3) activeCount++;
-                totalDissipation += Math.abs(deltaP * edge.flow);
+                sumConductance += C;
+                sumAbsFlow += absQ;
             }
 
-            document.getElementById('metricDissipation').textContent = `${(totalDissipation * 0.1).toFixed(2)} W`;
-            document.getElementById('metricActiveVeins').textContent = `${activeCount} / ${edges.length}`;
-            document.getElementById('metricEfficiency').textContent = `${Math.min(99.4, (82 + activeCount * 0.8)).toFixed(1)}%`;
+            const edgeCount = edges.length;
+            const meanConductance = edgeCount > 0 ? (sumConductance / edgeCount) : 0.0;
+            const flowDensity = edgeCount > 0 ? (sumAbsFlow / edgeCount) : 0.0;
+
+            document.getElementById('metricActiveVeins').textContent = `${activeCount} / ${edgeCount}`;
+            document.getElementById('metricMeanConductance').textContent = meanConductance.toFixed(4);
+            document.getElementById('metricFlowDensity').textContent = flowDensity.toFixed(4);
         }
 
         function renderPhysarum() {

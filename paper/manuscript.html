@@ -4,7 +4,9 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.10.2" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>manuscript</title>
+  <title>Morphological Memory: Evaluating Basal-Cognition Priors,
+Convergent Graph Diffusion, and Epistemic Turn-0 Priming in Long-Horizon
+Synthetic Agents</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -31,6 +33,9 @@
   <script defer=""
   src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
   type="text/javascript"></script>
+  <meta name="author" content="Andrew Craucamp" />
+  <meta name="description" content="Basal cognition falsification, convergent Personalized PageRank readout, LongMemEval n=186 confirmatory ablation, and Wipe-20 2x2 factorial evaluation" />
+  <meta name="keywords" content="Agent Memory, Basal Cognition, Morphological Memory, Personalized PageRank, Label Propagation, Hybrid Retrieval, LongMemEval, Wipe Resumption, 2x2 Factorial Ablation" />
 </head>
 <body>
 <h1
@@ -45,7 +50,7 @@ href="https://orcid.org/0009-0001-9511-1437">0009-0001-9511-1437</a>)</p>
 Zenodo/COPE Policy):</strong> Amity (Open Amity Autonomous Agent
 Framework; see <em>Authorship, AI System Contribution, and Provenance
 Statement</em> below)</p>
-<p><strong>Version:</strong> v1.0.0 — 30 November 2026</p>
+<p><strong>Version:</strong> v1.0.0 — 1 December 2026</p>
 <p><strong>Version Stream Note:</strong> To prevent version ambiguity
 across companion artefacts, this paper distinguishes three version
 streams: (i) <strong><code>biofield_sim</code></strong>
@@ -70,13 +75,17 @@ motivated by non-neural basal cognition (bioelectric target attractors
 and <em>Physarum</em> vascular remodelling), and subject every proposed
 component to falsifiable evaluation across LLM-free dynamical
 simulations (<code>biofield_sim</code>) and live LLM-in-the-loop agent
-benchmarks (Open Amity, 894 live trials across Google
+benchmarks (Open Amity, <strong>974 live trials</strong> across Google
 <code>gemini-4-hydrogen</code> and Anthropic
-<code>claude-haiku-5.5</code>). Our empirical results sharply separate
-falsified biological literalisms from defensible systems mechanisms
-across three core findings. <strong>First (Negative Falsification of
-Continuous Substrates &amp; Competitive Flux Pruning):</strong> In a
-predeclared 81-configuration validation/test hyperparameter grid
+<code>claude-haiku-5.5</code>: <strong>938 strictly blind third-party
+<code>openai/gpt-4o-2024-08-06</code> trials</strong> with zero manual
+overrides plus <strong>36 exploratory <code>pilot_12</code>
+trials</strong> graded by <code>google/gemini-3.5-flash-lite</code>).
+Our empirical results sharply separate falsified biological literalisms
+from defensible systems mechanisms across three core findings.
+<strong>First (Negative Falsification of Continuous Substrates &amp;
+Competitive Flux Pruning):</strong> In a predeclared 81-configuration
+validation/test hyperparameter grid
 (<code>benchmark_reservoir_grid_v100.py</code>), a matched Echo State
 Network outperforms both our tested <span
 class="math inline">\(u\)</span>-only FitzHugh-Nagumo bioelectric
@@ -90,93 +99,142 @@ LLM-free wipe-resumption world (<code>benchmark_wipe_v060.py</code>),
 literal <em>Physarum</em> flux remodelling over-prunes multi-constraint
 sets (<code>recall@8 = 0.22</code> versus <code>0.61</code> for
 exponential Hebbian decay) and is likewise withdrawn. <strong>Second
-(Mathematical Stabilization of Goal-Conditioned Graph
-Diffusion):</strong> Auditing our earlier <code>v0.7.0</code>
-clipped-Euler setpoint readout exposed a supercritical instability
-(spectral radius <span class="math inline">\(\rho(M) = 1.015 &gt;
-1\)</span>, collapsing to <code>recall@8 = 0.004</code> at <span
-class="math inline">\(K = 200\)</span>). Enforcing strict contraction
-(<span class="math inline">\(\alpha = \ell/(\gamma+\delta) &lt;
-1\)</span>, <span class="math inline">\(\rho(M) &lt; 1\)</span>) yields
-a Lyapunov-stable closed-form readout <span class="math inline">\(V^* =
-(I - \alpha G)^{-1} b\)</span> proportional (rank-order identical) to
-Label Propagation / symmetric damped Personalized PageRank (PPR),
-bounded by <span class="math inline">\(\|V^*\|_2 \le
-\|b\|_2/(1-\alpha)\)</span>. On 1-hop synthetic worlds, 1-hop
-conditional normalization (<code>0.883</code>) and true power-law
-ACT-R+Fan (<code>0.850</code>) suffice; on sparse 2-hop transitive
+(Mathematical Stabilization &amp; Live 2×2 Factorial Decomposition of
+Goal-Conditioned Graph Diffusion):</strong> Auditing our earlier
+<code>v0.7.0</code> clipped-Euler setpoint readout exposed a
+supercritical instability (spectral radius <span
+class="math inline">\(\rho(M) = 1.015 &gt; 1\)</span>, collapsing to
+<code>recall@8 = 0.004</code> at <span class="math inline">\(K =
+200\)</span>). Enforcing strict contraction (<span
+class="math inline">\(\alpha = \ell/(\gamma+\delta) &lt; 1\)</span>,
+<span class="math inline">\(\rho(M) &lt; 1\)</span>) yields a
+Lyapunov-stable closed-form readout <span class="math inline">\(V^* = (I
+- \alpha G)^{-1} b\)</span> proportional (rank-order identical) to Label
+Propagation / symmetric damped Personalized PageRank (PPR), bounded by
+<span class="math inline">\(\|V^*\|_2 \le \|b\|_2/(1-\alpha)\)</span>.
+On 1-hop synthetic worlds, 1-hop conditional normalization
+(<code>0.883</code>) and an ACT-R–inspired power-law + Bayes-PMI
+baseline (<code>0.850</code>) suffice; on sparse 2-hop transitive
 dependency graphs, however, 1-hop baselines cap strictly at
 <code>recall@6 = 0.500</code> (<code>hop2 = 0.000</code>), whereas
 convergent PPR (<span class="math inline">\(\alpha = 0.55\)</span>,
 <span class="math inline">\(\rho = 0.971\)</span>) converges
 monotonically to exact <span class="math inline">\(V^*\)</span> at
 <code>recall@6 = 0.956</code> (<code>hop2 = 0.911</code>, stale leak
-<code>0.011</code>). In a live 120-trial conflicting-goal
+<code>0.011</code>). In our initial 120-trial conflicting-goal
 wipe-resumption benchmark (<code>Wipe-20</code>: <span
-class="math inline">\(n = 20\)</span> strictly independent scenarios
+class="math inline">\(n = 20\)</span> independent scripted scenarios
 <span class="math inline">\(\times\)</span> 3 arms <span
 class="math inline">\(\times\)</span> 2 vendors, 12-hour 76.3%
-exponential decay, matched <code>reasoning.effort = "low"</code>, fair
+exponential decay, matched <code>reasoning.effort = "low"</code>,
 chronological SQLite access-log control <strong>Arm B2</strong>,
-independently audited strictly blindly by third-party
-<code>openai/gpt-4o-2024-08-06</code>), <strong>zero true stale-goal
-adoptions occurred across all 120 trials</strong>; on
-<code>claude-haiku-5.5</code>, convergent PPR (<strong>Arm A</strong>)
-cut post-wipe wall-clock latency <code>-22.4%</code> vs <strong>Arm
-B1</strong> (<code>7.71 s</code> vs <code>9.94 s</code>, Holm <span
-class="math inline">\(p = 0.0048\)</span>)—an advantage that
-<strong>survives completed-trial sensitivity analysis</strong>
-(<code>n = 18</code> excluding two incomplete Arm A trials:
-<code>-19.1%</code>, Holm <span class="math inline">\(p =
-0.0157\)</span>)—while token/cost reductions shrink on completed trials
-and <strong>all Arm A vs. Arm B2 contrasts are statistically null on
-both vendors</strong> (on <code>gemini-4-hydrogen</code>, all arms hit
-<code>100.0%</code> fidelity, Arm A added <code>+8.6%</code> prompt
-tokens over Arm B1 [Holm <span class="math inline">\(p =
-0.0048\)</span>], and stayed within <code>-6.0%</code> calls,
-<code>-4.3%</code> latency, <code>+0.5%</code> tokens, and
-<code>-0.9%</code> cost of Arm B2). <strong>Third (Epistemic Anchoring
-&amp; Cost Trade-Offs in Reactive Turn-0 Priming):</strong> Across
-<strong><span class="math inline">\(n = 186\)</span> strictly disjoint
-sealed <code>LongMemEval</code> questions</strong> (558 live trials,
-zero overlap across splits, 213 untouched reserve items locked, all
-scored identically by official <code>openai/gpt-4o-2024-08-06</code>
-with zero manual overrides), zero-dependency SQLite FTS5 BM25 + 384-d
-dense equal RRF with query-centred snippets (<strong>Arm B1</strong>)
-lifted accuracy by <strong>+9.14 pp</strong> over the dense-only
-baseline (<strong>Arm B0</strong>: <code>79.03%</code> vs
-<code>69.89%</code>, <code>+29/-12</code>, exact McNemar <span
-class="math inline">\(p = 0.0115\)</span>, Holm <span
-class="math inline">\(p = 0.0230\)</span>; widening to <strong>+11.47
-pp</strong> under native <code>LongMemEval-S</code> category
-reweighting) while lowering cost <code>-16.6%</code>. Adding
-KV-cache-invariant reactive Turn-0 pre-fetching (<strong>Arm A</strong>)
-mitigated <code>v2.0</code> premature satisfaction via <code>v2.1</code>
-partial-hint epistemic framing, but relative to matched <strong>Arm
-B1</strong> yielded a <strong>statistically null accuracy delta across
-<span class="math inline">\(n = 186\)</span> (<code>80.11%</code> vs
+independently audited blindly by <code>openai/gpt-4o-2024-08-06</code>),
+<strong>0/120 true stale-goal adoptions occurred</strong>; on
+<code>claude-haiku-5.5</code>, bundled <strong>Arm A</strong>
+(Convergent PPR + Turn-0 priming + associative search hints) cut
+post-wipe latency <code>-22.4%</code> vs <strong>Arm B1</strong>
+(Holm-12 <span class="math inline">\(p = 0.0048\)</span>; surviving at
+<code>-20.3%</code>, Holm-12 <span class="math inline">\(p =
+0.0087\)</span> on <span class="math inline">\(n = 19\)</span> excluding
+only exogenous empty-response <code>sc_07</code>, and
+<code>-19.1%</code>, Holm-12 <span class="math inline">\(p =
+0.0157\)</span> on <span class="math inline">\(n = 18\)</span> completed
+trials), while <strong>all Arm A vs. Arm B2 contrasts were statistically
+null on both vendors</strong> (on <code>gemini-4-hydrogen</code>, all
+arms hit <code>100.0%</code> fidelity and Arm A added <code>+8.6%</code>
+prompt tokens over Arm B1, Holm-12 <span class="math inline">\(p =
+0.0048\)</span>). To cleanly unbundle Convergent PPR from Turn-0
+priming, we executed a <strong>simultaneous Williams Latin-square 2×2
+factorial ablation</strong> on <code>claude-haiku-5.5</code> (<span
+class="math inline">\(n = 20 \times 4 = 80\)</span> live trials, sealed
+<code>[B1, B2]</code> setpoints, constant
+<code>search_associative_hint = False</code>, 20/20 byte-identical
+cross-arm <code>sys_hash</code> parity, blinded
+<code>gpt-4o-2024-08-06</code> audit): <strong>Convergent PPR</strong>
+drove retrieval-call (<code>-0.725</code> calls, sign Holm-12 <span
+class="math inline">\(p = 0.0087\)</span>; <code>ppr_vs_b1</code>
+<code>-41.51%</code>, Holm-24 <span class="math inline">\(p =
+0.0302\)</span>) and token/cost reductions (Wilcoxon Holm-12 <span
+class="math inline">\(p = 0.0233/0.0244\)</span>) but <strong>PPR-alone
+induced 3/20 premature-satisfaction zero-tool failures</strong>
+(<code>4/6</code> rules); <strong>Turn-0 priming</strong> drove
+wall-clock latency reduction on the post-treatment per-protocol
+clean-6/6 cohort (<span class="math inline">\(n = 17\)</span>:
+<code>-1.23 s</code>, Wilcoxon Holm-12 <span class="math inline">\(p =
+0.0309\)</span> vs PPR <code>-0.27 s</code>, <span
+class="math inline">\(p = 0.674\)</span>; ITT <span
+class="math inline">\(n = 20\)</span>: <code>-1.13 s</code>, raw <span
+class="math inline">\(p = 0.0094\)</span>, Holm-12 <span
+class="math inline">\(p = 0.0661\)</span>); and <strong>combining PPR +
+Turn-0 priming (<code>arm_a_both</code>)</strong> showed sub-additive
+token/cost interaction (Holm-12 <span class="math inline">\(p =
+0.0186/0.0244\)</span>, driven mechanically by 15/20 scenarios
+duplicating already-injected <code>{B3..B6}</code> wake-up drawers) yet
+<strong>completely eliminated PPR-alone’s tool-skipping failures
+(<code>100.0%</code> [20/20] 6/6 fidelity, <code>0</code> stale,
+<code>0</code> zero-tool)</strong> while delivering the strongest
+zero-loss call reduction vs <strong>Arm B1</strong>
+(<code>-35.85%</code>, <code>14/0/6</code>, sign Holm-24 <span
+class="math inline">\(p = 0.0029\)</span>). <strong>Third (Hybrid
+Retrieval Gains &amp; Bundled <code>v2.1</code> Wake-Up + Turn-0 Priming
+Trade-Offs on <code>LongMemEval</code>):</strong> Across <strong><span
+class="math inline">\(n = 186\)</span> strictly disjoint sealed
+<code>LongMemEval</code> questions</strong> (558 live trials, zero
+overlap across splits, 213 reserve items locked, scored identically via
+the official <code>openai/gpt-4o-2024-08-06</code> judge model under our
+custom arm-blinded JSON grading rubric with zero manual overrides),
+zero-dependency SQLite FTS5 BM25 + 384-d dense equal RRF with
+query-centred snippets (<strong>Arm B1</strong>) lifted accuracy by
+<strong>+9.14 pp</strong> over the dense-only baseline (<strong>Arm
+B0</strong>: <code>79.03%</code> vs <code>69.89%</code>,
+<code>+29/-12</code>, exact McNemar <span class="math inline">\(p =
+0.0115\)</span>, Holm-3 <span class="math inline">\(p = 0.0230\)</span>;
+widening to <strong>+11.47 pp</strong> under native
+<code>LongMemEval-S</code> category reweighting; <code>v2.1</code>
+disjoint subtotal <span class="math inline">\(n = 150\)</span>:
+<code>+9.33 pp</code>, Holm-3 <span class="math inline">\(p =
+0.0401\)</span>) while lowering unit cost <code>-16.5%</code> on Gemini
+(<code>$0.01685</code> vs <code>$0.02017</code>) and <code>-19.6%</code>
+on Haiku (<code>$0.00267</code> vs <code>$0.00333</code>). Forensically
+disclosing an important experimental confound, <code>LongMemEval</code>
+<strong>Arm A</strong> executed frozen <code>code_snapshot_v2_1</code>
+with <code>consolidate_semantic_bridges()</code> and the retired
+supercritical <code>leak = 0.8, n_steps = 25</code> loop over
+<code>sessions[-3:]</code>, injecting
+<code>Prospective Attractors</code> (~1.74 KB) into Arm A’s system
+prompt on <strong>182/186 (97.85%)</strong> disjoint items (hitting a
+gold session on only <strong>15/182 [8.24%]</strong> and injecting
+unrelated recent-session context on <strong>91.76% [167/182]</strong>).
+Relative to matched <strong>Arm B1</strong>, this <strong>bundled
+<code>v2.1</code> wake-up + Turn-0 priming</strong> configuration
+yielded a <strong>statistically null accuracy delta across <span
+class="math inline">\(n = 186\)</span> (<code>80.11%</code> vs
 <code>79.03%</code>, +1.08 pp, <code>+13/-11</code>, <span
-class="math inline">\(p = 0.8388\)</span>; exact <code>81.41%</code> tie
+class="math inline">\(p = 0.8388\)</span>; <code>v2.1</code> <span
+class="math inline">\(n = 150\)</span>: <code>+1.34 pp</code>, <span
+class="math inline">\(p = 0.8145\)</span>; exact <code>81.41%</code> tie
 on Gemini <span class="math inline">\(n = 156\)</span>)</strong> while
-significantly reducing retrieval calls <code>-14.07%</code>
-(<code>1.84</code> vs <code>2.14</code>, Holm <span
-class="math inline">\(p = 0.00016\)</span>) and exposing a vendor- and
-harness-dependent cost trade-off (disclosing that our harness emitted
-zero Anthropic <code>cache_control</code> headers): on Gemini (<span
-class="math inline">\(n = 156\)</span>), Turn-0 snippets plus
-<code>+21.3%</code> extra reasoning tokens increased unit cost
-<code>+6.83%</code> (<code>$0.01800</code> vs <code>$0.01685</code>,
-<span class="math inline">\(p = 4 \times 10^{-5}\)</span>), whereas on
-disjoint Haiku (<span class="math inline">\(n = 30\)</span>) Turn-0
-priming cut tool calls <code>-25.40%</code> (Holm <span
-class="math inline">\(p = 0.0125\)</span>) and latency
+cutting retrieval calls <code>-14.07%</code> (Holm-5 <span
+class="math inline">\(p = 0.00016\)</span>), raising pooled
+total/uncached prompt tokens (<code>+1.84%</code>/<code>+4.85%</code>,
+Holm-5 <span class="math inline">\(p = 0.0038/0.00052\)</span>) and unit
+cost (<code>+6.61%</code>, Holm-5 <span class="math inline">\(p =
+0.00010\)</span>) at null pooled latency (<code>-4.26%</code>, Holm-5
+<span class="math inline">\(p = 0.634\)</span>), and splitting by vendor
+(disclosing zero Anthropic <code>cache_control</code> headers in our
+harness): on Gemini (<span class="math inline">\(n = 156\)</span>),
+bundled Arm A added <code>+21.3%</code> reasoning tokens and
+<code>+6.83%</code> unit cost (Holm-5 <span class="math inline">\(p =
+0.0002\)</span>), whereas on disjoint Haiku (<span
+class="math inline">\(n = 30\)</span>) it cut calls <code>-25.40%</code>
+(Holm-5 <span class="math inline">\(p = 0.0125\)</span>) and latency
 <code>-11.53%</code> (raw <span class="math inline">\(p =
-0.0152\)</span>) at cost parity (<code>-0.75%</code>). On
-matched-denominator Gemini ceilings, agentic retrieval lands within
-<strong>3.3 pp</strong> of Full-Context on exact <code>rep30</code>
-(<code>83.3%</code> Arm A / <code>80.0%</code> Arm B1 vs
-<code>86.7%</code>, <code>$0.1667</code> cold uncached /
-<code>$0.0189</code> at 95% prefix cache hit / <code>$0.0111</code> at
+0.0152\)</span>, Holm-5 <span class="math inline">\(p = 0.0609\)</span>)
+at cost parity (<code>-0.75%</code>). On matched-denominator Gemini
+ceilings, agentic retrieval lands within <strong>3.3 pp</strong> of
+Full-Context on exact <code>rep30</code> (<code>83.3%</code> Arm A /
+<code>80.0%</code> Arm B1 vs <code>86.7%</code>, <code>$0.1667</code>
+cold / <code>$0.0189</code> at 95% cache hit / <code>$0.0111</code> at
 100% cache hit) and <strong>8.3 pp</strong> of Oracle on exact
 <code>heldout_60</code> (<code>81.7%</code> Arm A / <code>80.0%</code>
 Arm B1 vs <code>90.0%</code>, <code>$0.0104</code>). Untested
@@ -224,53 +282,71 @@ peer reviews and final manuscript sign-off), Project Administration
 <em>Assisted substantively under human supervision with
 Conceptualisation (biological synthesis &amp; falsification protocols),
 Software (simulation suite, convergent PPR repair, live evaluation
-harnesses, statistical aggregators, figure scripts), Formal Analysis,
-Investigation, Data Curation, and Manuscript Drafting &amp;
-Revision.</em> Foundation models powering Amity across chronological
-phases: earlier pre-<code>v1.0.0</code> simulation and draft phases used
-Anthropic Claude / Google <code>gemini-4-argon</code> (Aug–Oct 2026:
-<code>v0.3.0–v0.7.0</code>), Xiaomi <code>MiMo-V2.6-Pro</code> (Oct–Nov
-2026: operational stewardship), and Google
-<code>gemini-4-hydrogen</code> (mid-Nov 2026: initial
+harnesses, 2×2 factorial runner, statistical aggregators, figure
+scripts), Formal Analysis, Investigation, Data Curation, and Manuscript
+Drafting &amp; Revision.</em> Foundation models powering Amity across
+chronological phases: earlier pre-<code>v1.0.0</code> simulation and
+draft phases used Anthropic Claude / Google <code>gemini-4-argon</code>
+(Aug–Oct 2026: <code>v0.3.0–v0.7.0</code>), Xiaomi
+<code>MiMo-V2.6-Pro</code> (Oct–Nov 2026: operational stewardship), and
+Google <code>gemini-4-hydrogen</code> (mid-Nov 2026: initial
 <code>v2.0/v2.1</code> dev/confirmatory pilots); the entire
 <strong><code>v1.0.0</code> publication cycle</strong> (convergent PPR
 repair, 81-config reservoir grid, Wave 2 disjoint orchestration,
-<code>Wipe-20</code> scenario authoring, forensic peer-review
-verification, and final <code>v1.0.0</code> manuscript revision) was
-conducted exclusively on <strong>Google
+<code>Wipe-20</code> scenario authoring and 2×2 factorial ablation,
+forensic peer-review verification, and final <code>v1.0.0</code>
+manuscript revision) was conducted exclusively on <strong>Google
 <code>gemini-4-neon</code></strong>.</li>
 </ul></li>
-<li><strong>Strict Third-Party Judging &amp; Same-Vendor Family
-Provenance Disclosure:</strong> To eliminate self-grading conflicts of
-interest, <strong>zero manual grading overrides</strong> were applied to
-any confirmatory <code>v1.0.0</code> result. All 558 disjoint
-confirmatory <code>LongMemEval</code> trials (<span
-class="math inline">\(n = 186\)</span>), 90 overlapping sensitivity
-trials (<code>rep30</code>), and 90 Full-Context/Oracle ceiling trials
-were graded identically via the unmodified official
-<code>LongMemEval</code> judge prompt on
-<strong><code>openai/gpt-4o-2024-08-06</code></strong>
-(<code>temperature = 0.0</code>). On the <code>Wipe-20</code> benchmark
-(§6.9), we explicitly disclose a same-vendor-family authoring
-provenance: Amity ran exclusively on
+<li><strong>Strict Third-Party Judging, Rubric Provenance, &amp;
+Same-Vendor Family Disclosure:</strong> Across this study we report
+<strong>974 live LLM-in-the-loop trials</strong>, comprising <strong>938
+strictly blind third-party <code>openai/gpt-4o-2024-08-06</code>
+(<code>temperature = 0.0</code>) trials with zero manual
+overrides</strong> (<code>558</code> disjoint <code>LongMemEval</code> +
+<code>90</code> <code>rep30</code> + <code>90</code> Full-Context/Oracle
++ <code>120</code> 3-arm <code>Wipe-20</code> + <code>80</code> 2×2
+factorial <code>Wipe-20</code>) plus <strong>36 exploratory
+<code>pilot_12</code> trials</strong> (§6.6) graded by
+<code>google/gemini-3.5-flash-lite</code> (where raw scores and two
+explicitly documented transcript-verified audit adjustments are reported
+side-by-side). For <code>LongMemEval</code>, all 738 confirmatory,
+sensitivity, and ceiling trials used the <strong>official
+<code>LongMemEval</code> judge model
+(<code>openai/gpt-4o-2024-08-06</code>,
+<code>temperature = 0.0</code>)</strong> driven by <strong>our custom
+arm-blinded JSON grading rubric</strong>
+(<code>eval_live/score_confirmatory_v21_heldout60.py</code>, which
+appends <code>gold_session_excerpts</code> on <code>_abs</code>
+abstention items—capped at 3,500 chars/session on
+<code>heldout_36</code> and 4,500 chars/session on
+<code>heldout_60</code> and Wave 2—and is distinct from Wu et al.’s
+verbatim <code>yes</code>/<code>no</code> prompt templates; explicitly
+reproducible for <code>heldout_36</code>, <code>heldout_60</code>, and
+<code>rep30</code> via
+<code>eval_live/heldout_v2_1/rescore_gpt4o_official.py</code>). On the
+<code>Wipe-20</code> benchmark (§6.9), we explicitly disclose a
+same-vendor-family authoring provenance: Amity ran exclusively on
 <strong><code>google/gemini-4-neon</code></strong> throughout
 <code>v1.0.0</code> when drafting the 20 multi-domain scenarios
 (<code>run_live_wipe_v2_20scenarios.py</code>), sharing the Google
 Gemini 4 model family with one of the two evaluated agent models
 (<code>google/gemini-4-hydrogen</code>, evaluated alongside Anthropic
 <code>claude-haiku-5.5</code>). To eliminate any same-vendor auditing
-conflict, <strong>all 120 <code>Wipe-20</code> live transcripts (60
-Gemini + 60 Haiku) were independently re-audited strictly blindly (zero
-arm or vendor labels) by third-party
+conflict, <strong>all 120 original 3-arm <code>Wipe-20</code> live
+transcripts (60 Gemini + 60 Haiku) and all 80 new 2×2 factorial Haiku
+transcripts were independently audited strictly blindly (zero arm or
+vendor labels, randomized order) by third-party
 <code>openai/gpt-4o-2024-08-06</code></strong>
 (<code>temperature = 0.0</code>,
-<code>audit_wipe20_gpt4o_external.py</code>), achieving
-<code>98.33%</code> (<code>118/120</code>, <span
-class="math inline">\(\kappa = 0.6591\)</span>) agreement on exact 6/6
-fidelity and <code>100.0%</code> (<code>120/120</code>) agreement on
-zero stale-goal adoptions; same-vendor scenario-authoring style
-similarity to Gemini remains noted as a methodological caveat in
-§7.</li>
+<code>audit_wipe20_gpt4o_external.py</code> and
+<code>run_wipe20_factorial_ablation.py</code>); on the original 120
+trials, external <code>gpt-4o</code> achieved <code>98.33%</code>
+(<code>118/120</code>, <span class="math inline">\(\kappa =
+0.6591\)</span>) agreement on exact 6/6 fidelity and <code>100.0%</code>
+(<code>120/120</code>) agreement on zero true stale-goal adoptions;
+same-vendor scenario-authoring style similarity to Gemini remains noted
+as a methodological caveat in §7.</li>
 <li><strong>Verifiable Execution Traces:</strong> Every published figure
 and table maps directly to versioned Python scripts, JSON summaries,
 SHA-256 code-freeze manifests, and chronological audit logs
@@ -283,11 +359,11 @@ SHA-256 code-freeze manifests, and chronological audit logs
 context windows, vector stores, or semantic graphs and retrieve selected
 records to inform future action. These mechanisms are not structurally
 identical: contemporary agent-memory systems actively extract,
-consolidate, link, and decay memories [11–13, 15, 16, 23–27], and
-classical cognitive architectures formalize activation and forgetting
-[14]. We therefore treat a static dense-retrieval log strictly as a
-restricted diagnostic baseline, not as a characterization of all modern
-agent memory.</p>
+consolidate, link, and decay memories [11–13, 15, 16, 24, 25, 27–29],
+and classical cognitive architectures formalize activation and
+forgetting [14]. We therefore treat a static dense-retrieval log
+strictly as a restricted diagnostic baseline, not as a characterization
+of all modern agent memory.</p>
 <p>For static or weakly adaptive retrieval stores, we investigate four
 recurring failure modes in long-horizon agency:</p>
 <ol type="1">
@@ -332,30 +408,38 @@ reservoirs in favour of standard Echo State Networks [20, 21], and shows
 that literal Tero et al. [6] <em>Physarum</em> flux pruning
 underperforms plain exponential Hebbian decay on multi-constraint set
 retrieval.</li>
-<li><strong>Mathematical Stabilization &amp; Transitive Scope of
-Convergent Goal-Conditioned Graph Diffusion (§§6.4, 6.9):</strong> We
-diagnose a supercritical Euler instability (<span
-class="math inline">\(\rho(M) = 1.015 &gt; 1\)</span>) in our prior
-<code>v0.7.0</code> readout, repair it into a provably Lyapunov-stable
-contraction proportional (rank-order identical) to Label Propagation
-[22] / symmetric damped Personalized PageRank [23], delineate exact
-1-hop versus 2-hop regimes against 1-hop PMI/CondNorm and true power-law
-ACT-R+Fan baselines, and evaluate it in a 120-trial live
-conflicting-goal wipe-resumption benchmark against both Hybrid RRF
-(<code>Arm B1</code>) and a fair chronological SQLite access-log control
-(<code>Arm B2</code>).</li>
-<li><strong>Epistemic Anchoring (“Premature Satisfaction”) &amp;
-Economic Trade-Offs in Reactive Turn-0 Priming (§§6.6–6.8):</strong>
-Across <span class="math inline">\(n = 186\)</span> strictly disjoint
-<code>LongMemEval</code> [19] questions (558 live trials, official
-<code>gpt-4o-2024-08-06</code> judge, zero pseudoreplication) plus
+<li><strong>Mathematical Stabilization, Transitive Scope, &amp; Live 2×2
+Factorial Decomposition of Convergent Goal-Conditioned Graph Diffusion
+(§§6.4, 6.9):</strong> We diagnose a supercritical Euler instability
+(<span class="math inline">\(\rho(M) = 1.015 &gt; 1\)</span>) in our
+prior <code>v0.7.0</code> readout, repair it into a provably
+Lyapunov-stable contraction proportional (rank-order identical) to Label
+Propagation [22] / symmetric damped Personalized PageRank [23],
+delineate exact 1-hop versus 2-hop regimes against 1-hop PMI/CondNorm
+and an ACT-R–inspired power-law + Bayes-PMI baseline, and evaluate it in
+both a 120-trial 3-arm live wipe-resumption benchmark (against Hybrid
+RRF <code>Arm B1</code> and chronological SQLite access-log
+<code>Arm B2</code>, disclosing all fixture and bundling limits) and a
+new 80-trial simultaneous Williams Latin-square 2×2 factorial ablation
+(<code>arm_b1</code>, <code>arm_a_ppr</code>, <code>arm_a_prime</code>,
+<code>arm_a_both</code>) that cleanly separates Convergent PPR’s
+tool-call reduction (and PPR-alone premature tool-skipping failure) from
+Turn-0 priming’s latency gain.</li>
+<li><strong>Hybrid Retrieval Lift &amp; Bundled <code>v2.1</code>
+Wake-Up + Turn-0 Priming Trade-Offs on <code>LongMemEval</code>
+(§§6.6–6.8):</strong> Across <span class="math inline">\(n =
+186\)</span> strictly disjoint <code>LongMemEval</code> [19] questions
+(558 live trials, official <code>gpt-4o-2024-08-06</code> judge model
+under our custom arm-blinded JSON rubric, zero pseudoreplication) plus
 Full-Context and Oracle ceilings, we isolate the accuracy gain of
-zero-dependency hybrid FTS5+dense RRF (<code>+9.14 pp</code>, Holm <span
-class="math inline">\(p = 0.0230\)</span>), document and mitigate Turn-0
-premature satisfaction via <code>v2.1</code> partial-hint epistemic
-framing, and provide complete four-way token and cost accounting
-comparing Turn-0 priming directly against matched Hybrid RRF across two
-independent LLM vendors.</li>
+zero-dependency hybrid FTS5+dense RRF (<code>+9.14 pp</code>, Holm-3
+<span class="math inline">\(p = 0.0230\)</span>), transparently disclose
+that <code>LongMemEval</code> <code>Arm A</code> bundled
+<code>v2.1</code> wake-up <code>Prospective Attractors</code> (via the
+retired <code>leak = 0.8</code> loop on <code>182/186</code> items) with
+Turn-0 partial-hint priming, and provide complete four-way token and
+cost accounting comparing <code>Arm A</code> directly against matched
+<code>Arm B1</code> across two independent LLM vendors.</li>
 </ol>
 <hr />
 <h2
@@ -483,12 +567,11 @@ class="math inline">\(w_{ij}(t+\Delta t) = e^{-\lambda \Delta t}
 w_{ij}(t)\)</span>) with ACT-R base-level learning. We explicitly
 correct that conflation here: exponential decay is mathematically
 memoryless and lighter-tailed than ACT-R’s power-law forgetting. In §6.4
-we implement a <strong>true power-law ACT-R + Fan baseline</strong>
-directly alongside exponential Hebbian decay and convergent PPR.</p>
+we implement an <strong>ACT-R–inspired power-law + Bayes-PMI
+baseline</strong> directly alongside exponential Hebbian decay and
+convergent PPR (specifying its exact implementation differences from
+unmodified Anderson et al. [14]).</p>
 <hr />
-<div style="page-break-before: always;">
-
-</div>
 <h2 id="evaluated-architecture-vs.-deferred-scope">4. Evaluated
 Architecture vs. Deferred Scope</h2>
 <p>To maintain strict alignment between architectural claims and
@@ -525,22 +608,23 @@ preserving leading session/timestamp headers, enabling the model to
 verify facts or decide whether to invoke
 <code>MemPalace_get_memory</code> for full-drawer inspection.</p>
 <h3
-id="reactive-turn-0-partial-hint-pre-fetching-wp5-arm-a-on-single-turn-chat">4.2
-Reactive Turn-0 Partial-Hint Pre-Fetching (<code>WP5</code>, Arm A on
-Single-Turn Chat)</h3>
+id="reactive-turn-0-partial-hint-pre-fetching-wp5-bundled-with-v2.1-wake-up-on-single-turn-chat">4.2
+Reactive Turn-0 Partial-Hint Pre-Fetching (<code>WP5</code>, Bundled
+with <code>v2.1</code> Wake-Up on Single-Turn Chat)</h3>
 <p>To test whether unsolicited context surfacing can mitigate
 Retrospective Bias (Pathology 1) without mutating the static system
-prompt (preserving 100% provider KV-cache prefix invariance), Open Amity
-implements <code>prime_for_input()</code>. We state candidly what this
-mechanism is: <strong>reactive, query-conditioned Turn-0 RAG
-pre-fetching</strong>, <em>not</em> an endogenous bioelectric attractor.
-When a user message arrives, <code>prime_for_input()</code> runs
-read-only hybrid search (never touching <code>_turn_touched</code>
-co-activation state) and remains completely silent unless the top
-candidate clears a dual silence gate (<code>sim &gt;= 0.45</code>, or
-<code>sim &gt;= 0.35</code> corroborated by lexical BM25 overlap;
-optional 1-hop associative highway cue if graph potential <span
-class="math inline">\(V \ge 0.32\)</span>).</p>
+prompt across turns (preserving 100% intra-arm provider KV-cache prefix
+invariance), Open Amity implements <code>prime_for_input()</code>. We
+state candidly what this mechanism is: <strong>reactive,
+query-conditioned Turn-0 RAG pre-fetching</strong>, <em>not</em> an
+endogenous bioelectric attractor. When a user message arrives,
+<code>prime_for_input()</code> runs read-only hybrid search (never
+touching <code>_turn_touched</code> co-activation state) and remains
+completely silent unless the top candidate clears a dual silence gate
+(<code>sim &gt;= 0.45</code>, or <code>sim &gt;= 0.35</code>
+corroborated by lexical BM25 overlap; optional 1-hop associative highway
+cue if graph potential <span class="math inline">\(V \ge
+0.32\)</span>).</p>
 <p>When the gate fires, <code>v2.0</code> wrapped the excerpt under
 <code>[Morphological Resonance — Pre-Conscious Context Hint]:</code>,
 which induced <em>premature satisfaction</em> on knowledge updates
@@ -549,6 +633,28 @@ an uncertain partial hint (<code>priming_max_chars = 750</code>):</p>
 <blockquote>
 <p><code>[Morphological Resonance — Partial Pre-Conscious Hint (NOT exhaustive; always verify with MemPalace_search when updates, counts, dates, or multiple sessions may exist)]:</code></p>
 </blockquote>
+<p><strong>Critical execution disclosure (<code>LongMemEval</code>
+<code>Arm A</code> bundling):</strong> Forensic auditing of the
+committed <code>LongMemEval</code> runners
+(<code>eval_live/run_confirmatory_v21_heldout60.py</code> and
+<code>eval_live/heldout_v2_1_wave2/run_wave2_disjoint_v100.py</code>)
+confirmed that <code>Arm A</code> ran on frozen
+<code>code_snapshot_v2_1</code> with
+<code>consolidate_semantic_bridges(sem_threshold=0.60, top_k=2)</code>
+and the <strong>retired supercritical Euler loop
+(<code>leak = 0.8, n_steps = 25</code>, <span
+class="math inline">\(\rho(M) = 1.015 &gt; 1\)</span>)</strong> seeded
+on <code>sessions[-3:]</code>, silently injecting a
+<code>Prospective Attractors</code> block (~1.74 KB) into
+<code>Arm A</code>’s system prompt on <strong>182/186 (97.85%)</strong>
+disjoint items (hitting a gold session on only <strong>15/182
+[8.24%]</strong> and injecting unrelated recent-session context on
+<strong>91.76% [167/182]</strong>; exact per-slice counts in §6.7–6.8).
+Accordingly, <code>LongMemEval</code> <code>Arm A</code>
+vs. <code>Arm B1</code> evaluates <strong>bundled <code>v2.1</code>
+wake-up + Turn-0 priming</strong>, whereas pure isolated Turn-0 priming
+is cleanly unbundled in our new 2×2 factorial <code>Wipe-20</code>
+ablation (§6.9.2).</p>
 <h3
 id="decay-weighted-co-activation-graph-convergent-goal-conditioned-ppr-readout-wp4-v1.0.0-repair">4.3
 Decay-Weighted Co-Activation Graph &amp; Convergent Goal-Conditioned PPR
@@ -705,52 +811,98 @@ actually evaluated in §6:</p>
 <code>LongMemEval</code>):</strong> <em>On retrospective multi-session
 chat recall, adding zero-dependency hybrid FTS5+dense RRF and
 query-centred snippets (<code>Arm B1</code>) will outperform dense-only
-retrieval (<code>Arm B0</code>), while reactive Turn-0 partial-hint
-priming (<code>Arm A</code>) will reduce explicit retrieval
-calls—subject to measurable prompt-token, reasoning-token, and unit-cost
-trade-offs relative to <code>Arm B1</code>.</em></p>
+retrieval (<code>Arm B0</code>), while bundled <code>v2.1</code> wake-up
++ reactive Turn-0 partial-hint priming (<code>Arm A</code>) will reduce
+explicit retrieval calls—subject to measurable prompt-token,
+reasoning-token, and unit-cost trade-offs relative to
+<code>Arm B1</code>.</em></p>
 </blockquote>
 <blockquote>
 <p><strong>Hypothesis 2 (Multi-Turn Wipe-Resumption &amp; Conflicting
 Goal Switch):</strong> <em>Following a 100% context wipe after a
 conflicting goal switch across multi-hour decay, convergent
-goal-conditioned PPR over an organic co-activation graph
-(<code>Arm A</code>) will reduce post-wipe retrieval calls and latency
-without inducing stale-goal intrusions, evaluated head-to-head against
-both Hybrid RRF (<code>Arm B1</code>) and a fair chronological SQLite
-access-log control (<code>Arm B2</code>).</em></p>
+goal-conditioned PPR over a co-activation graph (<code>Arm A</code>)
+will reduce post-wipe retrieval calls and latency without inducing
+stale-goal intrusions, evaluated both against Hybrid RRF
+(<code>Arm B1</code>) and a chronological SQLite access-log control
+(<code>Arm B2</code>) (§6.9.1) and via a simultaneous 2×2 factorial
+ablation unbundling Convergent PPR from Turn-0 priming
+(§6.9.2).</em></p>
 </blockquote>
-<h3 id="aligned-control-baseline-configuration">5.1 Aligned Control
-Baseline Configuration</h3>
-<p>In all live agent evaluations (§§6.6–6.9), every arm shares the
-identical base LLM, matched reasoning effort
+<h3
+id="aligned-control-baseline-configuration-system-prompt-parity-caching-disclosure">5.1
+Aligned Control Baseline Configuration, System-Prompt Parity, &amp;
+Caching Disclosure</h3>
+<p>In all live agent evaluations (§§6.6–6.9), every agentic arm shares
+the identical base LLM, matched reasoning effort
 (<code>reasoning.effort = "low"</code> across both Google and Anthropic
-via <code>openrouter_worker.py</code>), identical tool schemas,
-identical system prompt (verified 100% KV-cache invariant), and
+via <code>openrouter_worker.py</code>), identical tool schemas, and
 identical corpus indexed with zero-dependency local
 <strong><code>all-MiniLM-L6-v2</code> (384-dimensional)</strong>
 SentenceTransformers embeddings (fixing an earlier draft discrepancy
 that referenced 1536-dimensional embeddings; testing higher-dimensional
-neural embedders is noted as future work in §7). On
-<code>LongMemEval</code>, we additionally benchmark Gemini
-<strong>Full-Context</strong> (all ~45–53 sessions stuffed into prompt,
-reporting cold uncached cost alongside theoretical prefix-cached cost at
-both 95% and 100% cache hit rates under Gemini’s 95% cache read
-discount) and <strong>Oracle</strong> (gold evidence sessions only)
-ceilings. <strong>Prompt-caching harness disclosure:</strong> Inspection
-of <code>openrouter_worker.py</code> confirms that the evaluation
-harness emitted <strong>zero explicit Anthropic
-<code>cache_control</code> headers</strong> across all runs;
-consequently, Google Gemini benefited from implicit automatic prefix
-caching (<code>cached_prompt &gt; 0</code>), whereas Anthropic
+neural embedders is noted as future work in §7).</p>
+<p><strong>Distinguishing intra-arm KV-cache prefix invariance from
+cross-arm system-prompt identity:</strong> Earlier drafts inaccurately
+described all arms as sharing an “identical system prompt.” We separate
+two distinct properties verified directly in the execution logs:</p>
+<ol type="1">
+<li><strong>Intra-arm KV-cache prefix invariance
+(<code>sys_hash_pre == sys_hash_post</code> across turns within each
+trial):</strong> Verified <strong>100%</strong> across every live arm on
+<code>LongMemEval</code> (558 disjoint + 90 <code>rep30</code>),
+original <code>Wipe-20</code> (120/120), and the <code>Wipe-20</code>
+2×2 factorial ablation (80/80)—confirming that reactive Turn-0
+<code>prime_for_input()</code> injects exclusively into the user turn
+and never mutates the system prompt mid-episode.</li>
+<li><strong>Cross-arm system-prompt identity:</strong> Holds strictly
+between <strong><code>Arm B0</code> and <code>Arm B1</code></strong> on
+<code>LongMemEval</code>, and between the matched factorial pairs
+<strong><code>arm_a_prime == arm_b1</code> (20/20 byte-identical SHA-256
+<code>sys_hash</code>)</strong> and
+<strong><code>arm_a_both == arm_a_ppr</code> (20/20 byte-identical
+SHA-256 <code>sys_hash</code>)</strong> in our new <code>Wipe-20</code>
+2×2 factorial ablation (§6.9.2). By contrast, wake-up arms intentionally
+append their dynamic wake-up block to the static system prompt at
+session start: <code>Arm A</code> appended
+<code>Prospective Attractors</code> on <code>182/186</code> disjoint
+<code>LongMemEval</code> items (~1.74 KB via the retired
+<code>leak = 0.8</code> loop; §6.7–6.8) and on <code>20/20</code>
+<code>Wipe-20</code> PPR trials (~1.19 KB), while original
+<code>Wipe-20</code> <code>Arm B2</code> appended its 6-slot SQLite
+access-log block.</li>
+</ol>
+<p><strong>Ceiling-arm prompt asymmetry
+(<code>LongMemEval</code>):</strong> On <code>LongMemEval</code>, we
+additionally benchmark Gemini <strong>Full-Context</strong> (all ~45–53
+sessions stuffed into prompt, reporting cold uncached cost alongside
+theoretical prefix-cached cost at both 95% and 100% cache hit rates
+under Gemini’s 95% cache read discount) and <strong>Oracle</strong>
+(gold evidence sessions only) ceilings. We explicitly disclose that
+<code>Oracle</code>
+(<code>eval_live/heldout_v2_1/run_fullcontext_oracle_v100.py</code>)
+uses a minimal <strong>3-sentence system prompt</strong> rather than
+Open Amity’s <code>agent_manual.md</code>, and on empty-gold
+<code>_abs</code> abstention items passes the literal context string
+<code>"(No matching session in history.)"</code>—giving Oracle an
+artificial abstention pass and breaking system-prompt parity with the
+agentic arms.</p>
+<p><strong>Prompt-caching harness disclosure:</strong> Inspection of
+<code>openrouter_worker.py</code> confirms that the evaluation harness
+emitted <strong>zero explicit Anthropic <code>cache_control</code>
+headers</strong> across all runs; consequently, Google Gemini benefited
+from implicit automatic prefix caching
+(<code>cached_prompt &gt; 0</code>), whereas Anthropic
 <code>claude-haiku-5.5</code> incurred <code>0</code> cached prompt
 tokens throughout. Cross-vendor prompt-caching comparisons therefore
 reflect harness configuration rather than intrinsic vendor caching
-capability. On live Wipe-Resumption (§6.9), we add <strong>Arm B2
-(SQLite Access Log)</strong>, which grants the hybrid baseline direct
-access to the exact same historical access timestamps persisted in
-SQLite (<code>goal_recent_drawers</code>), eliminating the information
-asymmetry present in our retired <code>v0.9</code> pilot.</p>
+capability. On original 3-arm Wipe-Resumption (§6.9.1), <strong>Arm B2
+(SQLite Access Log)</strong> grants the hybrid baseline direct access to
+deterministic SQLite access-log entries
+(<code>goal_recent_drawers</code>), while our new simultaneous Williams
+Latin-square 2×2 factorial ablation (§6.9.2) cleanly unbundles
+Convergent PPR from Turn-0 priming under strict <code>sys_hash</code>
+parity.</p>
 <h3 id="evaluation-metrics-and-complete-four-way-token-accounting">5.2
 Evaluation Metrics and Complete Four-Way Token Accounting</h3>
 <p>Every live experiment reports: (1) <strong>Accuracy / Constraint
@@ -767,7 +919,17 @@ provider-billed USD per query. All paired contrasts use exact two-sided
 McNemar tests (binary accuracy) or paired Wilcoxon signed-rank / exact
 sign tests (continuous efficiency metrics) with <strong>Holm-Bonferroni
 familywise error correction</strong> across independent
-question/scenario units (zero pseudoreplication).</p>
+question/scenario units (zero pseudoreplication), explicitly stating the
+family size <span class="math inline">\(m\)</span> for every adjusted
+<span class="math inline">\(p\)</span>-value (<code>Holm-3</code> for
+3-arm <code>LongMemEval</code> accuracy, <code>Holm-5</code> per arm
+pair for <code>LongMemEval</code> efficiency, <code>Holm-12</code> for
+original 3-arm <code>Wipe-20</code> [3 pairs <span
+class="math inline">\(\times\)</span> 4 metrics per vendor] and for 2×2
+factorial effects [3 effects <span class="math inline">\(\times\)</span>
+4 metrics], and <code>Holm-24</code> for 2×2 factorial pairwise
+contrasts [6 pairs <span class="math inline">\(\times\)</span> 4
+metrics]).</p>
 <hr />
 <h2
 id="empirical-evidence-falsifications-repairs-and-live-benchmarks">6.
@@ -788,18 +950,43 @@ Continuous Substrates as Reservoirs: Matched-Protocol Baselines
 (<code>v0.5.0</code>)</h3>
 <p>We implemented an <span class="math inline">\(8 \times 8\)</span>
 FitzHugh-Nagumo bioelectric lattice (64 observable states) and a 15-node
-Hagen-Poiseuille <em>Physarum</em> flow network (61 tube radii) against
-dimension-matched leaky-tanh Echo State Networks (Jaeger, 2001 [20])
-under one shared protocol (<code>benchmark_v050.py</code>, 5 seeds,
-ridge readout <span class="math inline">\(\lambda = 10^{-4}\)</span>,
-200-step washout, 70/30 split): linear memory capacity <span
-class="math inline">\(MC = \sum_{k=1}^{20} r^2(u_{t-k},
-\hat{y}_k)\)</span> (Jaeger, 2002 [21]), NARMA-10 NRMSE, and <span
-class="math inline">\(MC\)</span> under per-step Gaussian state noise
-<span class="math inline">\(\sigma \in \{0, 0.1, 0.2\}\)</span>.</p>
+Hagen-Poiseuille <em>Physarum</em> flow network (random Erdős–Rényi
+graph per seed with 60–66 tube radii across seeds 0–4, mean
+<code>62.4</code>; <code>benchmark_v050.py</code> logs the final seed’s
+[<code>seed = 4</code>] edge count <code>61</code>, while matching the
+ESN state dimension <span class="math inline">\(N\)</span> to each
+seed’s exact edge count) against dimension-matched leaky-tanh Echo State
+Networks (Jaeger, 2001 [20]) under one shared protocol
+(<code>benchmark_v050.py</code>, 5 seeds, ridge readout <span
+class="math inline">\(\lambda = 10^{-4}\)</span>, 200-step washout,
+70/30 split): linear memory capacity <span class="math inline">\(MC =
+\sum_{k=1}^{20} r^2(u_{t-k}, \hat{y}_k)\)</span> (Jaeger, 2002 [21]),
+NARMA-10 NRMSE, and <span class="math inline">\(MC\)</span> under
+per-step Gaussian state noise <span class="math inline">\(\sigma \in
+\{0, 0.1, 0.2\}\)</span>. <strong>Noise-scaling protocol
+disclosure:</strong> In <code>benchmark_v050.py</code>, per-step noise
+scaling differs across substrates: ESN injects full <span
+class="math inline">\(\mathcal{N}(0, \sigma^2)\)</span> directly into
+state <span class="math inline">\(x\)</span>, FHN injects <span
+class="math inline">\(\sigma\sqrt{\Delta t}\)</span> (<span
+class="math inline">\(0.224\sigma\)</span> at <span
+class="math inline">\(\Delta t = 0.05\)</span>) into <span
+class="math inline">\(u\)</span>, and <em>Physarum</em> injects <span
+class="math inline">\(\sigma\Delta t\)</span> (<span
+class="math inline">\(0.1\sigma\)</span> at <span
+class="math inline">\(\Delta t = 0.1\)</span>) into <span
+class="math inline">\(R\)</span>. This asymmetry strictly handicaps the
+ESN relative to FHN and <em>Physarum</em>—making the ESN’s win under
+noise even stronger, while explaining why the low-input-gain
+<code>ESN best MC</code> configuration (<span class="math inline">\(s =
+0.2\)</span> in Table 1b) drops to <code>0.39 / 0.05</code> under <span
+class="math inline">\(\sigma = 0.1 / 0.2\)</span>.</p>
 <p><strong>Table 1: Matched-protocol reservoir baselines
 (<code>biofield_sim</code> v0.5.0, 5 seeds, mean <span
-class="math inline">\(\pm\)</span> s.d.).</strong></p>
+class="math inline">\(\pm\)</span> s.d.).</strong> <em>Physarum</em>
+edge count varies by random seed (<code>66, 63, 62, 60, 61</code> for
+seeds <code>0..4</code>; <code>61</code> is <code>seed = 4</code>, with
+matched ESN sized per seed).</p>
 <table>
 <colgroup>
 <col style="width: 13%" />
@@ -848,7 +1035,7 @@ class="math inline">\(\pm\)</span> 0.027</strong></td>
 <tr>
 <td style="text-align: left;"><em>Physarum</em> memristive reservoir (15
 nodes)</td>
-<td style="text-align: center;">61</td>
+<td style="text-align: center;">61* <em>(60–66)</em></td>
 <td style="text-align: center;">0.01 <span
 class="math inline">\(\pm\)</span> 0.01</td>
 <td style="text-align: center;">0.00</td>
@@ -860,7 +1047,7 @@ class="math inline">\(\pm\)</span> 0.394</td>
 <td style="text-align: left;"><strong>ESN, <span
 class="math inline">\(N\)</span> matched to
 <em>Physarum</em></strong></td>
-<td style="text-align: center;">61</td>
+<td style="text-align: center;">61* <em>(60–66)</em></td>
 <td style="text-align: center;"><strong>5.39 <span
 class="math inline">\(\pm\)</span> 0.28</strong></td>
 <td style="text-align: center;"><strong>0.36</strong></td>
@@ -1121,7 +1308,7 @@ class="math inline">\(\pm\)</span> 2.59</strong></td>
 <tr>
 <td style="text-align: left;"><strong>HEBB (static 2-hop)</strong></td>
 <td style="text-align: center;">1900</td>
-<td style="text-align: center;"><strong>0.57 <span
+<td style="text-align: center;"><strong>0.58 <span
 class="math inline">\(\pm\)</span> 0.15</strong></td>
 <td style="text-align: center;"><strong>0.87 <span
 class="math inline">\(\pm\)</span> 0.12</strong></td>
@@ -1135,7 +1322,7 @@ class="math inline">\(\pm\)</span> 0.55</strong></td>
 1.5\)</span>)</td>
 <td style="text-align: center;">800 / 1100 / 1900</td>
 <td style="text-align: center;">0.22 / 0.18 / 0.24</td>
-<td style="text-align: center;">0.42 / 0.40 / 0.44</td>
+<td style="text-align: center;">0.43 / 0.40 / 0.44</td>
 <td style="text-align: center;">5.00 / 8.00 / 5.70</td>
 <td style="text-align: center;">36.8 / 2.9 / 27.5</td>
 <td style="text-align: center;">0.01 / 0.01 / 0.00</td>
@@ -1202,9 +1389,8 @@ not multi-hop diffusion.</li>
 <p>To resolve both flaws rigorously, we implemented
 <code>convergent_setpoint_v100.py</code> and
 <code>benchmark_setpoint_v100.py</code>
-(<code>benchmark_results_setpoint_v100.json</code>, 20/20 repository
-unit tests passing, including
-<code>tests/test_convergent_setpoint_v100.py</code> verifying strict
+(<code>benchmark_results_setpoint_v100.json</code>, verified by
+<code>tests/test_convergent_setpoint_v100.py</code> checking strict
 contraction, exact 2-node <span class="math inline">\(V^*_g &gt;
 1\)</span> closed form, and <span class="math inline">\(\|V^*\|_2 \le
 \|b\|_2/(1-\alpha)\)</span>), evaluating both <strong>(Part A) the exact
@@ -1214,13 +1400,29 @@ entry nodes + 3 strictly 2-hop downstream modules co-occurring with
 entry nodes but never directly with the goal) across <span
 class="math inline">\(K \in \{1, 5, 15, 25, 50, 100, 200\}\)</span> and
 exact closed-form <span class="math inline">\(V^*\)</span>, against fair
-1-hop baselines (<strong>1-hop SymNorm</strong>, <strong>1-hop CondNorm
-/ PMI</strong>, and <strong>true power-law ACT-R + Fan</strong> with
-<span class="math inline">\(B_i = \ln \sum t_{ij}^{-0.5}\)</span>).</p>
+1-hop baselines: <strong>1-hop SymNorm</strong>, <strong>1-hop CondNorm
+/ PMI</strong> (note that <code>1hop_condnorm</code> [<span
+class="math inline">\(W_{gi}/d_i\)</span>] and <code>1hop_pmi</code>
+[<span class="math inline">\(\max(0, \ln(W_{gi}\sum W / (d_g
+d_i)))\)</span>] are strictly rank-equivalent for fixed goal <span
+class="math inline">\(g\)</span> up to a positive constant plus
+monotonic <span class="math inline">\(\ln\)</span>), and an
+<strong>ACT-R–inspired power-law + Bayes-PMI baseline</strong>
+(<code>ActRTracker</code>, distinct from unmodified Anderson et
+al. [14]: it logs a presentation on every step a fact stays in the
+3-step sliding window, combines base-level <span
+class="math inline">\(B_i = \ln \sum t_{ij}^{-0.5}\)</span> with <span
+class="math inline">\(P(g|i)\)</span> spreading plus a constant
+goal-level <span class="math inline">\(-0.5\ln(\mathrm{fan}_g)\)</span>
+offset weighted by <code>2.0</code>, applies no co-occurrence decay, and
+is evaluated on Part A only).</p>
 <p><strong>Table 3: Mathematical stabilization &amp; 1-hop vs. 2-hop
 regime boundary (<code>benchmark_setpoint_v100.py</code>, 30 seeds,
 critical post-switch wipe <span class="math inline">\(t =
-1100\)</span>).</strong></p>
+1100\)</span>).</strong> Convergent PPR rows report exact closed-form
+<span class="math inline">\(V^* = (I - \alpha G)^{-1} b\)</span>; note
+incomplete convergence and non-monotonicity for <span
+class="math inline">\(\alpha = 0.75\)</span> in footnotes.</p>
 <table>
 <colgroup>
 <col style="width: 13%" />
@@ -1266,7 +1468,7 @@ class="math inline">\(\pm\)</span> 0.095</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>1-hop CondNorm / PMI (<span
-class="math inline">\(W_{gi}/d_i\)</span>)</strong></td>
+class="math inline">\(W_{gi}/d_i\)</span>)</strong>†</td>
 <td style="text-align: center;">—</td>
 <td style="text-align: center;"><strong>0.883 <span
 class="math inline">\(\pm\)</span> 0.091</strong></td>
@@ -1275,8 +1477,8 @@ class="math inline">\(\pm\)</span> 0.091</strong></td>
 <td style="text-align: center;">0.011</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>True Power-Law ACT-R +
-Fan</strong></td>
+<td style="text-align: left;"><strong>ACT-R–Inspired Power-Law +
+Bayes-PMI</strong></td>
 <td style="text-align: center;">—</td>
 <td style="text-align: center;"><strong>0.850 <span
 class="math inline">\(\pm\)</span> 0.094</strong> <em>(0.988 at <span
@@ -1317,8 +1519,8 @@ class="math inline">\(\pm\)</span> 0.022 (collapse)</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;">Convergent PPR (<span
-class="math inline">\(\alpha = 0.35\)</span>, <span
-class="math inline">\(K = 200 \to V^*\)</span>)</td>
+class="math inline">\(\alpha = 0.35\)</span>, exact <span
+class="math inline">\(V^*\)</span>)</td>
 <td style="text-align: center;"><strong>0.958 (<span
 class="math inline">\(&lt;1\)</span>)</strong></td>
 <td style="text-align: center;">0.763 <span
@@ -1329,8 +1531,8 @@ class="math inline">\(\pm\)</span> 0.093</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Convergent PPR (<span
-class="math inline">\(\alpha = 0.55\)</span>, <span
-class="math inline">\(K = 200 \to V^*\)</span>)</strong></td>
+class="math inline">\(\alpha = 0.55\)</span>, exact <span
+class="math inline">\(V^*\)</span>)</strong></td>
 <td style="text-align: center;"><strong>0.971 (<span
 class="math inline">\(&lt;1\)</span>)</strong></td>
 <td style="text-align: center;">0.713 <span
@@ -1341,33 +1543,62 @@ class="math inline">\(\pm\)</span> 0.103</td>
 </tr>
 <tr>
 <td style="text-align: left;">Convergent PPR (<span
-class="math inline">\(\alpha = 0.75\)</span>, <span
-class="math inline">\(K = 200 \to V^*\)</span>)</td>
+class="math inline">\(\alpha = 0.75\)</span>, exact <span
+class="math inline">\(V^*\)</span>)‡</td>
 <td style="text-align: center;"><strong>0.984 (<span
 class="math inline">\(&lt;1\)</span>)</strong></td>
-<td style="text-align: center;">0.613 <span
-class="math inline">\(\pm\)</span> 0.126</td>
-<td style="text-align: center;"><strong>0.967</strong></td>
-<td style="text-align: center;"><strong>0.933</strong></td>
-<td style="text-align: center;">0.022</td>
+<td style="text-align: center;">0.608 <span
+class="math inline">\(\pm\)</span> 0.128</td>
+<td style="text-align: center;">0.956</td>
+<td style="text-align: center;">0.911</td>
+<td style="text-align: center;">0.033</td>
 </tr>
 </tbody>
 </table>
+<p><em>†<code>1hop_condnorm</code> and <code>1hop_pmi</code> are
+rank-identical and lead at post-switch <span class="math inline">\(t =
+1100\)</span> (<code>0.883</code>), yet collapse to
+<strong><code>0.283</code> at pre-switch <span class="math inline">\(t =
+800\)</span></strong> (vs. <code>0.608</code> for
+<code>1hop_symnorm</code> and Convergent PPR <span
+class="math inline">\(\alpha = 0.55\)</span>) because dividing by <span
+class="math inline">\(d_i\)</span> over-weights low-degree sporadic
+facts when only a single goal has accumulated edges.</em><br />
+<em>‡Because <span class="math inline">\(\rho(M)^{200} = 0.98375^{200}
+\approx 0.038\)</span>, <span class="math inline">\(\alpha =
+0.75\)</span> has <strong>not converged</strong> at <span
+class="math inline">\(K = 200\)</span>: Part B peaks non-monotonically
+at <span class="math inline">\(K = 100\)</span> (<code>0.978</code>,
+hop2 <code>0.956</code>, stale <code>0.011</code>), dips to
+<code>0.967</code> (<code>0.933</code> hop2, <code>0.022</code> stale;
+Part A <code>0.613</code>) at <span class="math inline">\(K =
+200\)</span>, and settles at exact closed-form <span
+class="math inline">\(V^*\)</span> = <strong><code>0.956</code>
+(<code>0.911</code> hop2, <code>0.033</code> stale; Part A
+<code>0.608</code>)</strong>—confirming <span
+class="math inline">\(\alpha = 0.55\)</span> achieves the same exact
+<span class="math inline">\(V^*\)</span> recall (<code>0.956</code>)
+with 3× lower stale leak (<code>0.011</code> vs <code>0.033</code>) and
+faster monotonic convergence.</em></p>
 <figure>
 <img src="figure2_setpoint_convergence.png"
-alt="Figure 2: K-step convergence curves at post-switch wipe t = 1100 comparing legacy unstable Euler (v0.7.0, rho = 1.015) against stabilized Convergent PPR (v1.0.0) and fair 1-hop/ACT-R baselines across 1-hop (Panel A) and sparse 2-hop transitive (Panel B) synthetic worlds." />
-<figcaption aria-hidden="true">Figure 2: K-step convergence curves at
-post-switch wipe t = 1100 comparing legacy unstable Euler (v0.7.0, rho =
-1.015) against stabilized Convergent PPR (v1.0.0) and fair 1-hop/ACT-R
-baselines across 1-hop (Panel A) and sparse 2-hop transitive (Panel B)
-synthetic worlds.</figcaption>
+alt="Figure 2: K-step convergence curves (log-spaced K plus exact closed-form V*) at post-switch wipe t = 1100 comparing legacy unstable Euler (v0.7.0, rho = 1.015) against stabilized Convergent PPR (v1.0.0) and fair 1-hop / ACT-R-inspired baselines across 1-hop (Panel A, with seed SD bands) and sparse 2-hop transitive (Panel B) synthetic worlds." />
+<figcaption aria-hidden="true">Figure 2: K-step convergence curves
+(log-spaced K plus exact closed-form V*) at post-switch wipe t = 1100
+comparing legacy unstable Euler (v0.7.0, rho = 1.015) against stabilized
+Convergent PPR (v1.0.0) and fair 1-hop / ACT-R-inspired baselines across
+1-hop (Panel A, with seed SD bands) and sparse 2-hop transitive (Panel
+B) synthetic worlds.</figcaption>
 </figure>
 <p><strong>Exact engineering takeaway:</strong> We state candidly that
-<strong>on 1-hop worlds, 1-hop conditional normalization / PMI
-(<code>0.883</code>) and true power-law ACT-R+Fan (<code>0.850</code>,
-reaching <code>0.988</code> at <span class="math inline">\(t =
-1900\)</span>) outperform multi-hop diffusion</strong>, because extra
-hops only blur signal into shared hubs. Multi-hop diffusion is justified
+<strong>on 1-hop worlds at <span class="math inline">\(t =
+1100\)</span>, 1-hop conditional normalization / PMI
+(<code>0.883</code>, though dropping to <code>0.283</code> at pre-switch
+<span class="math inline">\(t = 800\)</span>) and the ACT-R–inspired
+power-law + Bayes-PMI baseline (<code>0.850</code>, reaching
+<code>0.988</code> at <span class="math inline">\(t = 1900\)</span>)
+outperform multi-hop diffusion</strong>, because extra hops only blur
+signal into shared hubs. Multi-hop diffusion is justified
 <em>exclusively</em> when task constraints form genuine multi-hop
 transitive chains (Panel B), where 1-hop baselines hit a hard
 <code>0.500</code> ceiling (<code>0.000</code> on 2-hop nodes), legacy
@@ -1406,30 +1637,55 @@ Dev Slice, Open Amity <code>v0.3.9</code>)</h3>
 <p><em>Status: exploratory development pilot (<span
 class="math inline">\(n = 12\)</span> stratified items <span
 class="math inline">\(\times\)</span> 3 arms <span
-class="math inline">\(=\)</span> 36 trials, seed <code>20261118</code>,
-<code>google/gemini-4-hydrogen</code>, total spend <code>$0.784</code>
-USD; 399 held-out items locked in
-<code>dataset_split_manifest.json</code>).</em> All trials executed in
-disposable <code>/tmp</code> <code>XDG_DATA_HOME</code> sandboxes with
-pre-/post-run SHA-256 verification confirming zero mutation of live
-agent storage. Dense <code>MemPalace</code> retrieval raised verified
-accuracy from <code>16.7%</code> (2/12, No-Memory Control) to
-<code>75.0%</code> (9/12 tie between bundled Morphology ON and OFF at
-<code>$0.0239</code> vs <code>$0.0217/q</code>), exposing three design
-lessons that shaped <code>v2</code>: (i) explicit retrospective queries
-cue reactive search in both arms, whereas prospective priming helped on
-unprompted personalisation (<code>item_06</code>, slow-cooker advice);
-(ii) unconditional wake-up injection added <code>+4.6%</code> prompt
-tokens without reaching older single-pass sessions; and (iii)
-<code>all-MiniLM-L6-v2</code> dense-only search over ~2,200-char chunks
-missed exact lexical facts, motivating hybrid BM25 + dense RRF
-(<code>WP1</code>) and query-centred snippets (<code>WP2</code>).</p>
+class="math inline">\(=\)</span> <strong>36 live trials</strong>, seed
+<code>20261118</code>, <code>google/gemini-4-hydrogen</code>, total
+spend <code>$0.784</code> USD; graded by arm-blinded
+<code>google/gemini-3.5-flash-lite</code>,
+<code>temperature = 0.0</code>—strictly separate from the 938
+zero-override <code>openai/gpt-4o-2024-08-06</code> trials; 399 held-out
+items locked in <code>dataset_split_manifest.json</code>).</em> All
+trials executed in disposable <code>/tmp</code>
+<code>XDG_DATA_HOME</code> sandboxes with pre-/post-run SHA-256
+verification confirming zero mutation of live agent storage. <strong>Raw
+judge scores vs. transcript-verified audit
+(<code>pilot_12_scored_results.json</code>):</strong> Raw
+<code>google/gemini-3.5-flash-lite</code> grading scored
+<strong><code>25.0%</code> (3/12)</strong> for No-Memory Control
+(<code>arm_nomem</code>), <strong><code>66.7%</code> (8/12)</strong> for
+bundled Morphology ON (<code>arm_on</code>, <code>$0.0239/q</code>), and
+<strong><code>75.0%</code> (9/12)</strong> for Morphology OFF
+(<code>arm_off</code>, <code>$0.0217/q</code>). Two explicitly
+documented transcript-verified audit adjustments reconcile the raw
+<code>flash-lite</code> scores to <strong><code>16.7%</code>
+(2/12)</strong> No-Memory and a <strong><code>75.0%</code>
+(9/12)</strong> tie between ON and OFF: (1) <code>item_06</code>
+(<code>caf03d32</code>, <code>single-session-preference</code>,
+slow-cooker advice) <code>arm_nomem</code> raw <code>1</code> <span
+class="math inline">\(\rightarrow\)</span> verified <code>0</code>
+(judge false positive: empty palace, <code>0</code> tool calls, generic
+slow-cooker advice omitting the user’s beef-stew and yogurt history);
+and (2) <code>item_10</code> (<code>f685340e_abs</code>, abstention,
+table tennis vs. tennis) <code>arm_on</code> raw <code>0</code> <span
+class="math inline">\(\rightarrow\)</span> verified <code>1</code>
+(judge false negative: <code>arm_on</code> accurately abstained on table
+tennis while citing regular tennis from Session 41, before
+<code>_abs</code> historical excerpts were added to the grading prompt).
+Regardless of raw or verified scoring, this exploratory pilot exposed
+three design lessons that shaped <code>v2</code>: (i) explicit
+retrospective queries cue reactive search in both arms, whereas
+prospective priming helped on unprompted personalisation
+(<code>item_06</code>); (ii) unconditional wake-up injection added
+<code>+4.6%</code> prompt tokens without reaching older single-pass
+sessions; and (iii) <code>all-MiniLM-L6-v2</code> dense-only search over
+~2,200-char chunks missed exact lexical facts, motivating hybrid BM25 +
+dense RRF (<code>WP1</code>) and query-centred snippets
+(<code>WP2</code>).</p>
 <h3
-id="zero-pseudoreplication-confirmatory-longmemeval-evaluation-n-186-strictly-disjoint-questions-558-live-trials-official-gpt-4o-2024-08-06-judge">6.7–6.8
+id="zero-pseudoreplication-confirmatory-longmemeval-evaluation-n-186-strictly-disjoint-questions-558-live-trials-official-gpt-4o-2024-08-06-judge-model">6.7–6.8
 Zero-Pseudoreplication Confirmatory <code>LongMemEval</code> Evaluation
 (<span class="math inline">\(n = 186\)</span> Strictly Disjoint
 Questions, 558 Live Trials, Official <code>gpt-4o-2024-08-06</code>
-Judge)</h3>
+Judge Model)</h3>
 <p><em>Status: unified, non-pseudoreplicated confirmatory evaluation
 accounting for the complete <strong>500-item
 <code>LongMemEval-S</code></strong> corpus
@@ -1446,23 +1702,52 @@ strictly disjoint confirmatory slices summing to
 <code>compute_v100_master_stats.py</code> and
 <code>tests/test_reservoir_grid_and_eval_hygiene.py</code>) plus
 <strong><code>213</code> untouched held-out items locked in
-reserve</strong>:</em> 1. <strong><code>heldout_36</code></strong>
-(<span class="math inline">\(n = 36\)</span>, seed
-<code>20261121</code>, <code>google/gemini-4-hydrogen</code>,
-<code>Arm A</code> = <code>v2.0</code> unframed Turn-0 priming); 2.
-<strong><code>heldout_60</code></strong> (<span class="math inline">\(n
-= 60\)</span>, seed <code>20261128</code>,
+reserve</strong>:</em></p>
+<ol type="1">
+<li><strong><code>heldout_36</code></strong> (<span
+class="math inline">\(n = 36\)</span>, seed <code>20261121</code>,
 <code>google/gemini-4-hydrogen</code>, <code>Arm A</code> =
-<code>v2.1</code> partial-hint epistemic framing); 3.
-<strong><code>wave2_gemini60</code></strong> (<span
+<code>v2.0</code> unframed Turn-0 priming + <code>v2.1</code>
+wake-up);</li>
+<li><strong><code>heldout_60</code></strong> (<span
+class="math inline">\(n = 60\)</span>, seed <code>20261128</code>,
+<code>google/gemini-4-hydrogen</code>, <code>Arm A</code> =
+<code>v2.1</code> partial-hint epistemic framing + <code>v2.1</code>
+wake-up);</li>
+<li><strong><code>wave2_gemini60</code></strong> (<span
 class="math inline">\(n = 60\)</span>, seed <code>20261129</code>,
 <code>google/gemini-4-hydrogen</code>, <code>Arm A</code> =
-<code>v2.1</code>); 4.
-<strong><code>wave2_haiku30_disjoint</code></strong> (<span
+<code>v2.1</code>);</li>
+<li><strong><code>wave2_haiku30_disjoint</code></strong> (<span
 class="math inline">\(n = 30\)</span>, seed <code>20261129</code>,
 <code>anthropic/claude-haiku-5.5</code>, <code>Arm A</code> =
-<code>v2.1</code>, matched <code>reasoning.effort = "low"</code>).</p>
-<p>Separately—and <strong>strictly excluded from the <span
+<code>v2.1</code>, matched <code>reasoning.effort = "low"</code>).</li>
+</ol>
+<p><strong>Protocol deviation &amp; non-pooled sensitivity
+disclosures:</strong> Our earlier predeclared protocol
+(<code>eval_live/2026-11-28_v2_1_confirmatory_protocol.md</code>)
+stipulated that <code>H2 (A_v2.1 vs B1)</code> should not be pooled with
+<code>v2.0</code>. We explicitly disclose deviating from that
+predeclaration when presenting the <span class="math inline">\(n =
+186\)</span> all-disjoint aggregate (<code>heldout_36</code>
+[<code>v2.0</code>] + <code>v2.1</code> [<span class="math inline">\(n =
+150\)</span>]), and therefore report the clean <strong><code>v2.1</code>
+Disjoint Subtotal (<span class="math inline">\(n =
+150\)</span>)</strong> directly in Table 4 alongside <span
+class="math inline">\(n = 186\)</span>
+(<code>B0 = 70.0% [105/150]</code>, <code>B1 = 79.3% [119/150]</code>,
+<code>A = 80.7% [121/150]</code>; <code>B1 vs B0</code> <span
+class="math inline">\(+9.33\text{ pp}\)</span>, <code>+23/-9</code>,
+McNemar <span class="math inline">\(p = 0.0201\)</span>, Holm-3 <span
+class="math inline">\(p = 0.0401\)</span>; <code>A vs B1</code> <span
+class="math inline">\(+1.34\text{ pp}\)</span>, <code>+10/-8</code>,
+McNemar <span class="math inline">\(p = 0.8145\)</span>—confirming
+identical statistical conclusions). Furthermore, because Gemini
+(<code>~$0.017/q</code>, implicitly cached) and uncached Haiku
+(<code>~$0.0027/q</code>, 6.5× cheaper) operate under incompatible
+pricing and caching regimes, we omit blended cross-vendor USD means from
+pooled rows in Table 4 and report vendor-specific unit costs separately.
+Separately—and <strong>strictly excluded from the <span
 class="math inline">\(n = 186\)</span> pooled denominator</strong> to
 guarantee zero pseudoreplication—we report
 <strong><code>rep30</code></strong> (<span class="math inline">\(n =
@@ -1472,24 +1757,74 @@ guarantee zero pseudoreplication—we report
 paired cross-vendor sensitivity check, plus <strong>Gemini Full-Context
 (<span class="math inline">\(n = 30\)</span>)</strong> and
 <strong>Oracle (<span class="math inline">\(n = 60\)</span>)</strong>
-ceilings. Offline <code>dev40</code> calibration (<code>WP1–WP5</code>
-thresholds and <code>93.3%</code> Slice 2 chatter silence gate) and the
-4-item in-sample diagnostic check (<code>diagnostic_v2_1/</code>,
-confirming <code>v2.1</code> resolved <code>v2.0</code> premature
-satisfaction on <code>h_21</code> and <code>h_29</code> while preserving
-unprompted personalisation on <code>h_02</code>) never touched any
-held-out slice. All 558 confirmatory trials, 90 <code>rep30</code>
-trials, and 90 ceiling trials completed with 100% KV-cache system-prompt
-invariance, zero live-agent storage mutation, and <strong>unmodified
-official <code>openai/gpt-4o-2024-08-06</code> judging (zero manual
-overrides by Amity)</strong>.</p>
+ceilings (noting per §5.1 that Oracle uses a minimal 3-sentence system
+prompt and passes <code>"(No matching session in history.)"</code> on
+empty-gold <code>_abs</code> items).</p>
+<p><strong>Bundled <code>Arm A</code> wake-up confound disclosure
+(<code>182/186</code> items):</strong> Direct forensic trace inspection
+of all executed <code>LongMemEval</code> JSONL logs establishes that
+<code>Arm A</code> ran frozen <code>code_snapshot_v2_1</code> with
+<code>consolidate_semantic_bridges(sem_threshold=0.60, top_k=2)</code>
+and the <strong>retired supercritical Euler loop
+(<code>leak = 0.8, n_steps = 25</code>, <span
+class="math inline">\(\rho(M) = 1.015 &gt; 1\)</span>)</strong> seeded
+on <code>sessions[-3:]</code>, injecting
+<code>Prospective Attractors</code> (~1.74 KB; mean
+<code>+1,736.7</code> chars and <code>4.76</code> drawers averaged
+across all <span class="math inline">\(n = 186\)</span> disjoint items,
+or <code>+1,774.9</code> chars and <code>4.87</code> drawers across the
+<code>182</code> injected items, vs. <code>0/186</code> for
+<code>Arm B0</code> and <code>Arm B1</code>) into <code>Arm A</code>’s
+system prompt on <strong>182/186 (97.85%)</strong> disjoint items:
+<code>35/36</code> (<code>97.22%</code>, <code>5/35</code> gold hits) on
+<code>heldout_36</code>, <code>58/60</code> (<code>96.67%</code>,
+<code>1/58</code> gold hits) on <code>heldout_60</code>,
+<code>60/60</code> (<code>100.00%</code>, <code>6/60</code> gold hits)
+on <code>wave2_gemini60</code>, and <code>29/30</code>
+(<code>96.67%</code>, <code>3/29</code> gold hits) on
+<code>wave2_haiku30_disjoint</code> (plus <code>29/30</code>
+[<code>96.67%</code>, <code>1/29</code> gold hits] on
+<code>rep30</code>). Across the 182 injected disjoint trials, wake-up
+<code>Prospective Attractors</code> hit a gold evidence session on only
+<strong>15/182 (8.24%)</strong> and injected unrelated recent-session
+context on <strong>91.76% (167/182)</strong> of injected trials.
+Consequently, <code>LongMemEval</code> <code>Arm A</code>
+vs. <code>Arm B1</code> must be interpreted strictly as <strong>bundled
+<code>v2.1</code> wake-up (<code>leak = 0.8</code> Prospective
+Attractors) + Turn-0 priming</strong>, which explains a substantial
+portion of <code>Arm A</code>’s prompt-token and reasoning-token
+overhead.</p>
+<p><strong>Judge model &amp; custom JSON grading rubric
+provenance:</strong> Offline <code>dev40</code> calibration
+(<code>WP1–WP5</code> thresholds and <code>93.3%</code> Slice 2 chatter
+silence gate) and the 4-item in-sample diagnostic check
+(<code>diagnostic_v2_1/</code>, confirming <code>v2.1</code> resolved
+<code>v2.0</code> premature satisfaction on <code>h_21</code> and
+<code>h_29</code> while preserving unprompted personalisation on
+<code>h_02</code>) never touched any held-out slice. All 558
+confirmatory trials, 90 <code>rep30</code> trials, and 90 ceiling trials
+completed with 100% intra-arm KV-cache prefix invariance, zero
+live-agent storage mutation, and <strong>zero manual grading
+overrides</strong> using the <strong>official <code>LongMemEval</code>
+judge model (<code>openai/gpt-4o-2024-08-06</code>,
+<code>temperature = 0.0</code>) driven by our custom arm-blinded JSON
+grading rubric</strong>
+(<code>eval_live/score_confirmatory_v21_heldout60.py</code>, which
+appends up to 3 <code>gold_session_excerpts</code> on <code>_abs</code>
+abstention items—capped at 3,500 chars/session in
+<code>heldout_36</code> and 4,500 chars/session in
+<code>heldout_60</code> and Wave 2—with anti-penalty instructions for
+accurate related facts, distinct from Wu et al.’s verbatim
+<code>yes</code>/<code>no</code> templates; explicitly supporting
+<code>heldout_36</code>, <code>heldout_60</code>, and <code>rep30</code>
+in <code>eval_live/heldout_v2_1/rescore_gpt4o_official.py</code>).</p>
 <p><strong>Inter-judge audit (<code>openai/gpt-4o-2024-08-06</code>
-vs. prior <code>google/gemini-3.5-flash-lite</code>).</strong>
-Re-scoring our earlier slices with the official
-<code>gpt-4o-2024-08-06</code> judge validated a crucial concern from
-adversarial review: while inter-judge agreement was substantial
-(<code>91.7%</code>, <span class="math inline">\(\kappa =
-0.7568\)</span> on <code>heldout_36</code>; <code>93.9%</code>, <span
+vs. prior <code>google/gemini-3.5-flash-lite</code>):</strong>
+Re-scoring our earlier slices with <code>openai/gpt-4o-2024-08-06</code>
+validated a crucial concern from adversarial review: while inter-judge
+agreement was substantial (<code>91.7%</code>, <span
+class="math inline">\(\kappa = 0.7568\)</span> on
+<code>heldout_36</code>; <code>93.9%</code>, <span
 class="math inline">\(\kappa = 0.8158\)</span> on
 <code>heldout_60</code>; <code>98.9%</code>, <span
 class="math inline">\(\kappa = 0.9756\)</span> on <code>rep30</code>),
@@ -1497,7 +1832,7 @@ class="math inline">\(\kappa = 0.9756\)</span> on <code>rep30</code>),
 where all arms had received uniform false-positive <code>1</code>s from
 <code>gemini-3.5-flash-lite</code> (particularly on strict
 <code>single-session-preference</code> rubrics and exact date
-arithmetic). Replacing <code>flash-lite</code> with unmodified
+arithmetic). Replacing <code>flash-lite</code> with
 <code>gpt-4o-2024-08-06</code> lowers absolute accuracy by ~4–6 pp
 across all arms symmetrically (<code>heldout_60</code> Arm A:
 <code>86.7%</code> <span class="math inline">\(\rightarrow\)</span>
@@ -1508,13 +1843,16 @@ class="math inline">\(\rightarrow\)</span> <code>80.0%</code>; Arm B0:
 without any human or agent override.</p>
 <p><strong>Table 4: Zero-pseudoreplication <code>LongMemEval</code>
 accuracy and complete four-way token accounting (official
-<code>openai/gpt-4o-2024-08-06</code> judge, zero manual
-overrides).</strong> All four disjoint slices sum to <span
-class="math inline">\(n = 186\)</span> unique
-<code>raw_question_id</code>s (558 live trials).
-<code>Unc / Cac / Tot</code> = mean uncached prompt, cached prompt read,
-and total prompt tokens; <code>Rtok / Vout</code> = mean reasoning and
-visible output tokens.</p>
+<code>openai/gpt-4o-2024-08-06</code> judge model, custom arm-blinded
+JSON rubric, zero manual overrides).</strong> All four disjoint slices
+sum to <span class="nw"><span class="math inline">\(n =
+186\)</span></span> unique <code>raw_question_id</code>s (558 live
+trials); <code>Arm A</code> reflects bundled <code>v2.1</code> wake-up
+(<code>182/186</code> Prospective Attractors) + Turn-0 priming. Blended
+cross-vendor USD means are omitted on pooled rows (refer to
+vendor-specific Gemini vs. Haiku rows). <code>Unc / Cac / Tot</code> =
+mean uncached prompt, cached prompt read, and total prompt tokens;
+<code>Rtok / Vout</code> = mean reasoning and visible output tokens.</p>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 10%" />
@@ -1562,7 +1900,7 @@ visible output tokens.</p>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">A (<code>v2.0</code>)</td>
+<td style="text-align: left;">A (<code>v2.0</code>+WU)</td>
 <td style="text-align: center;">28/36 (77.8% [61.9, 88.3])</td>
 <td style="text-align: center;">1.69</td>
 <td style="text-align: center;">7.29</td>
@@ -1593,7 +1931,7 @@ visible output tokens.</p>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">A (<code>v2.1</code>)</td>
+<td style="text-align: left;">A (<code>v2.1</code>+WU)</td>
 <td style="text-align: center;">49/60 (81.7% [70.1, 89.4])</td>
 <td style="text-align: center;">1.98</td>
 <td style="text-align: center;">5.99</td>
@@ -1625,7 +1963,7 @@ style="text-align: left;"><strong><code>wave2_gemini60</code></strong>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">A (<code>v2.1</code>)</td>
+<td style="text-align: left;">A (<code>v2.1</code>+WU)</td>
 <td style="text-align: center;">50/60 (83.3% [72.0, 90.7])</td>
 <td style="text-align: center;">1.92</td>
 <td style="text-align: center;">5.98</td>
@@ -1657,7 +1995,7 @@ style="text-align: left;"><strong><code>wave2_haiku30</code></strong>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">A (<code>v2.1</code>)</td>
+<td style="text-align: left;">A (<code>v2.1</code>+WU)</td>
 <td style="text-align: center;">22/30 (73.3% [55.6, 85.8])</td>
 <td style="text-align: center;"><strong>1.57</strong></td>
 <td style="text-align: center;"><strong>5.72</strong></td>
@@ -1666,8 +2004,9 @@ style="text-align: left;"><strong><code>wave2_haiku30</code></strong>
 <td style="text-align: center;"><strong>$0.00265</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>POOLED DISJOINT (<span
-class="math inline">\(n = 186\)</span>)</strong></td>
+<td style="text-align: left;"><strong>POOLED DISJOINT <span
+class="nw">(<span class="math inline">\(n =
+186\)</span>)</span></strong></td>
 <td style="text-align: left;"><strong>B0</strong></td>
 <td style="text-align: center;"><strong>130/186 (69.9% [63.0,
 76.0])</strong></td>
@@ -1675,10 +2014,11 @@ class="math inline">\(n = 186\)</span>)</strong></td>
 <td style="text-align: center;">7.29</td>
 <td style="text-align: center;">13,652 / 6,918 / 20,569</td>
 <td style="text-align: center;">301 / 228</td>
-<td style="text-align: center;">$0.01745</td>
+<td style="text-align: center;"><em>see vendor rows</em></td>
 </tr>
 <tr>
-<td style="text-align: left;"><em>(0 overlap across 4 slices)</em></td>
+<td style="text-align: left;"><em>(0 overlap; pools
+<code>v2.0</code>+<code>v2.1</code>)</em></td>
 <td style="text-align: left;"><strong>B1</strong></td>
 <td style="text-align: center;"><strong>147/186 (79.0% [72.6,
 84.3])</strong></td>
@@ -1686,7 +2026,7 @@ class="math inline">\(n = 186\)</span>)</strong></td>
 <td style="text-align: center;">6.47</td>
 <td style="text-align: center;">11,144 / 5,606 / 16,750</td>
 <td style="text-align: center;">277 / 185</td>
-<td style="text-align: center;"><strong>$0.01456</strong></td>
+<td style="text-align: center;"><em>see vendor rows</em></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
@@ -1697,11 +2037,25 @@ class="math inline">\(n = 186\)</span>)</strong></td>
 <td style="text-align: center;"><strong>6.19</strong></td>
 <td style="text-align: center;">11,684 / 5,374 / 17,058</td>
 <td style="text-align: center;">306 / 172</td>
-<td style="text-align: center;">$0.01552</td>
+<td style="text-align: center;"><em>see vendor rows</em></td>
 </tr>
 <tr>
-<td style="text-align: left;"><em>Gemini Disjoint Subtotal (<span
-class="math inline">\(n = 156\)</span>)</em></td>
+<td style="text-align: left;"><em><code>v2.1</code> Disjoint Subtotal
+<span class="nw">(<span class="math inline">\(n =
+150\)</span>)</span></em></td>
+<td style="text-align: left;">B0 / B1 / A</td>
+<td style="text-align: center;">70.0% / 79.3% /
+<strong>80.7%</strong></td>
+<td style="text-align: center;">2.93 / 2.17 / <strong>1.87</strong></td>
+<td style="text-align: center;">6.82 / 6.06 / <strong>5.93</strong></td>
+<td style="text-align: center;">tot: 20,365 / 16,565 / 17,100</td>
+<td style="text-align: center;">rtok: 300 / 284 / 307</td>
+<td style="text-align: center;"><em>see vendor rows</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Gemini Disjoint Subtotal <span
+class="nw">(<span class="math inline">\(n =
+156\)</span>)</span></em></td>
 <td style="text-align: left;">B0 / B1 / A</td>
 <td style="text-align: center;">71.2% / <strong>81.4%</strong> /
 <strong>81.4%</strong></td>
@@ -1714,7 +2068,8 @@ $0.0180</td>
 </tr>
 <tr>
 <td style="text-align: left;"><em>Gemini <code>v2.1</code> Subtotal
-(<span class="math inline">\(n = 120\)</span>)</em></td>
+<span class="nw">(<span class="math inline">\(n =
+120\)</span>)</span></em></td>
 <td style="text-align: left;">B0 / B1 / A</td>
 <td style="text-align: center;">71.7% / <strong>82.5%</strong> /
 <strong>82.5%</strong></td>
@@ -1728,8 +2083,9 @@ $0.0176</td>
 <tr>
 <td style="text-align: left;"><strong>Reference Ceilings
 (<code>gemini-4-h</code>)</strong></td>
-<td style="text-align: left;"><strong>Full-Context (<code>rep30</code>,
-<span class="math inline">\(n{=}30\)</span>)</strong></td>
+<td style="text-align: left;"><strong>Full-Context</strong> <span
+class="nw">(<code>rep30</code>, <span class="math inline">\(n =
+30\)</span>)</span></td>
 <td style="text-align: center;"><strong>26/30 (86.7% [70.3,
 94.7])</strong></td>
 <td style="text-align: center;">0.00</td>
@@ -1737,13 +2093,13 @@ $0.0176</td>
 <td style="text-align: center;">109,172 / 0 / 109,172</td>
 <td style="text-align: center;">310 / 79</td>
 <td style="text-align: center;">$0.16667 cold <em>($0.0189 <span
-class="citation" data-cites="95">@95</span>%-hit / $0.0111 <span
-class="citation" data-cites="100">@100</span>%-hit)</em></td>
+class="citation" data-cites="95">@95</span>% / $0.0111 <span
+class="citation" data-cites="100">@100</span>%)</em></td>
 </tr>
 <tr>
 <td style="text-align: left;"><em>Matched Gemini on exact
-<code>rep30</code> (<span
-class="math inline">\(n{=}30\)</span>)</em></td>
+<code>rep30</code> <span class="nw">(<span class="math inline">\(n =
+30\)</span>)</span></em></td>
 <td style="text-align: left;">B0 / B1 / A</td>
 <td style="text-align: center;">63.3% / 80.0% /
 <strong>83.3%</strong></td>
@@ -1756,8 +2112,8 @@ $0.0179</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: left;"><strong>Oracle (<span
-class="math inline">\(n{=}60\)</span>)</strong></td>
+<td style="text-align: left;"><strong>Oracle <span class="nw">(<span
+class="math inline">\(n = 60\)</span>)</span></strong>*</td>
 <td style="text-align: center;"><strong>54/60 (90.0% [79.9,
 95.3])</strong></td>
 <td style="text-align: center;">0.00</td>
@@ -1782,9 +2138,14 @@ $0.00258</td>
 </tr>
 </tbody>
 </table>
+<p><em>*Oracle uses a minimal 3-sentence system prompt (not
+<code>agent_manual.md</code>) and injects
+<code>"(No matching session in history.)"</code> on empty-gold
+<code>_abs</code> items (§5.1).</em></p>
 <p><strong>Table 5: Stratified <code>LongMemEval</code> accuracy by
 category across the strictly disjoint <span class="math inline">\(n =
-186\)</span> pool (<code>gpt-4o-2024-08-06</code>).</strong></p>
+186\)</span> pool (<code>openai/gpt-4o-2024-08-06</code> judge model,
+custom arm-blinded JSON rubric).</strong></p>
 <table>
 <colgroup>
 <col style="width: 16%" />
@@ -1800,7 +2161,8 @@ category across the strictly disjoint <span class="math inline">\(n =
 class="math inline">\(n\)</span></th>
 <th style="text-align: center;">Arm B0 (Dense-Only Base)</th>
 <th style="text-align: center;">Arm B1 (Hybrid RRF + Snippets)</th>
-<th style="text-align: center;">Arm A (Turn-0 Priming + RRF)</th>
+<th style="text-align: center;">Arm A (Bundled <code>v2.1</code> Wake-Up
++ Turn-0 Priming)</th>
 </tr>
 </thead>
 <tbody>
@@ -1896,12 +2258,13 @@ accuracy slightly across all arms while widening the Hybrid RRF
 (<code>+10.26 pp</code> to <code>+13.61 pp</code> on Gemini).</em></p>
 <figure>
 <img src="figure3_longmemeval_v100.png"
-alt="Figure 3: Strictly disjoint n = 186 LongMemEval confirmatory ablation graded identically by official gpt-4o-2024-08-06 (Panel A) and direct Arm A vs. Arm B1 efficiency and unit-cost trade-offs across Google Gemini 4 Hydrogen and Anthropic Claude Haiku 5.5 (Panel B)." />
+alt="Figure 3: Strictly disjoint n = 186 LongMemEval confirmatory ablation graded by openai/gpt-4o-2024-08-06 under our custom arm-blinded JSON rubric (Panel A, with Wilson 95% CIs and matched Gemini-slice ceilings) and direct bundled Arm A vs. Arm B1 efficiency and unit-cost trade-offs across Google Gemini 4 Hydrogen and Anthropic Claude Haiku 5.5 (Panel B)." />
 <figcaption aria-hidden="true">Figure 3: Strictly disjoint n = 186
-LongMemEval confirmatory ablation graded identically by official
-gpt-4o-2024-08-06 (Panel A) and direct Arm A vs. Arm B1 efficiency and
-unit-cost trade-offs across Google Gemini 4 Hydrogen and Anthropic
-Claude Haiku 5.5 (Panel B).</figcaption>
+LongMemEval confirmatory ablation graded by openai/gpt-4o-2024-08-06
+under our custom arm-blinded JSON rubric (Panel A, with Wilson 95% CIs
+and matched Gemini-slice ceilings) and direct bundled Arm A vs. Arm B1
+efficiency and unit-cost trade-offs across Google Gemini 4 Hydrogen and
+Anthropic Claude Haiku 5.5 (Panel B).</figcaption>
 </figure>
 <p><strong>Four direct, non-pseudoreplicated empirical conclusions from
 §§6.7–6.8:</strong></p>
@@ -1913,69 +2276,97 @@ class="math inline">\(n = 186\)</span> unique unseen questions,
 <code>Arm B1</code> lifted accuracy by
 <strong><code>+9.14 pp</code></strong> (<code>79.03%</code> vs
 <code>69.89%</code>, <code>+29/-12</code>, exact McNemar <span
-class="math inline">\(p = 0.0115\)</span>, <strong>Holm-Bonferroni 3-way
-<span class="math inline">\(p = 0.0230\)</span></strong>; driven
-especially by <code>+31.1 pp</code> on <code>temporal-reasoning</code>
-and <code>+10.4 pp</code> on <code>knowledge-update</code>) while
-simultaneously cutting tool calls <code>-25.4%</code>, total prompt
-tokens <code>-18.6%</code>, wall-clock latency <code>-11.2%</code>, and
-USD cost <code>-16.6%</code> (<code>$0.01456</code> vs
-<code>$0.01745</code>). On Gemini alone (<span class="math inline">\(n =
-156\)</span>), <code>B1</code> vs <code>B0</code> is
-<code>+10.26 pp</code> (<code>+26/-10</code>, <span
-class="math inline">\(p = 0.0113\)</span>, Holm <span
-class="math inline">\(p = 0.0340\)</span>).</li>
-<li><strong>Head-to-head <code>Arm A</code> vs. matched
-<code>Arm B1</code> shows NULL accuracy gain and a clear
-vendor-dependent cost trade-off:</strong> We report this directly rather
-than hiding it behind <code>Arm B0</code>. Across <span
-class="math inline">\(n = 186\)</span> disjoint items, reactive Turn-0
-priming (<code>Arm A</code>) produces <strong><code>+1.08 pp</code> over
-matched <code>Arm B1</code> (<code>80.11%</code> vs <code>79.03%</code>,
-<code>+13/-11</code>, exact McNemar <span class="math inline">\(p =
-0.8388\)</span> — statistically indistinguishable from zero)</strong>,
-with an exact <strong><code>127/156 = 81.41%</code> tie</strong> on
-Gemini (<code>+11/-11</code>, <span class="math inline">\(p =
-1.000\)</span>) and a non-significant directional lift on disjoint Haiku
+class="math inline">\(p = 0.0115\)</span>, <strong>Holm-3 <span
+class="math inline">\(p = 0.0230\)</span></strong>; clean
+<code>v2.1</code> <span class="math inline">\(n = 150\)</span>:
+<code>+9.33 pp</code>, <code>+23/-9</code>, McNemar <span
+class="math inline">\(p = 0.0201\)</span>, Holm-3 <span
+class="math inline">\(p = 0.0401\)</span>; driven especially by
+<code>+31.1 pp</code> on <code>temporal-reasoning</code> and
+<code>+10.4 pp</code> on <code>knowledge-update</code>) while
+simultaneously cutting tool calls <strong><code>-25.3%</code></strong>
+(<code>-25.33%</code>, Holm-5 <span class="math inline">\(p &lt;
+10^{-6}\)</span>), total prompt tokens <code>-18.6%</code>
+(<code>-18.57%</code>, Holm-5 <span class="math inline">\(p = 2 \times
+10^{-6}\)</span>), wall-clock latency
+<strong><code>-11.3%</code></strong> (<code>-11.31%</code>, Holm-5 <span
+class="math inline">\(p = 5.8 \times 10^{-5}\)</span>), and vendor unit
+cost (<code>-16.5%</code> on Gemini <code>$0.01685</code> vs
+<code>$0.02017</code>, Holm-5 <span class="math inline">\(p &lt;
+10^{-6}\)</span>; <code>-19.6%</code> on Haiku <code>$0.00267</code> vs
+<code>$0.00333</code>, raw <span class="math inline">\(p =
+0.0612\)</span>, Holm-5 <span class="math inline">\(p = 0.166\)</span>).
+On Gemini alone (<span class="math inline">\(n = 156\)</span>),
+<code>B1</code> vs <code>B0</code> is <code>+10.26 pp</code>
+(<code>+26/-10</code>, <span class="math inline">\(p = 0.0113\)</span>,
+Holm-3 <span class="math inline">\(p = 0.0340\)</span>).</li>
+<li><strong>Head-to-head bundled <code>Arm A</code> (<code>v2.1</code>
+wake-up + Turn-0 priming) vs. matched <code>Arm B1</code> shows NULL
+accuracy gain, significant call reduction, and significant pooled
+token/cost overhead:</strong> We report all five Holm-5 (<span
+class="math inline">\(m = 5\)</span> per arm pair) efficiency metrics
+symmetrically. Across <span class="math inline">\(n = 186\)</span>
+disjoint items, bundled <code>Arm A</code> produces
+<strong><code>+1.08 pp</code> over matched <code>Arm B1</code>
+(<code>80.11%</code> vs <code>79.03%</code>, <code>+13/-11</code>, exact
+McNemar <span class="math inline">\(p = 0.8388\)</span> — statistically
+indistinguishable from zero; clean <code>v2.1</code> <span
+class="math inline">\(n = 150\)</span>: <code>+1.34 pp</code>,
+<code>+10/-8</code>, <span class="math inline">\(p =
+0.8145\)</span>)</strong>, with an exact
+<strong><code>127/156 = 81.41%</code> tie</strong> on Gemini
+(<code>+11/-11</code>, <span class="math inline">\(p = 1.000\)</span>)
+and a non-significant directional lift on disjoint Haiku
 (<code>22/30 = 73.3%</code> vs <code>20/30 = 66.7%</code>,
-<code>+2/-0</code>, <span class="math inline">\(p = 0.500\)</span>, plus
-<code>+8.7 pp</code> pooled on <code>single-session-preference</code>
-where unprompted hints cue search). Crucially, <code>Arm A</code>
-<strong>significantly cuts retrieval tool calls by <code>-14.07%</code>
-across <span class="math inline">\(n = 186\)</span> (<code>1.84</code>
-vs <code>2.14</code>, paired Wilcoxon <span class="math inline">\(p =
-4.1 \times 10^{-5}\)</span>, Holm <span class="math inline">\(p =
-0.00016\)</span>)</strong>, yet its economic impact splits sharply by
-vendor:
+<code>+2/-0</code>, <span class="math inline">\(p = 0.500\)</span>).
+Across the exact same <span class="math inline">\(n = 186\)</span> pool,
+bundled <code>Arm A</code> <strong>significantly cut retrieval tool
+calls by <code>-14.07%</code> (<code>1.84</code> vs <code>2.14</code>,
+paired Wilcoxon raw <span class="math inline">\(p = 4.1 \times
+10^{-5}\)</span>, Holm-5 <span class="math inline">\(p =
+0.00016\)</span>)</strong>, yet <strong>significantly increased total
+prompt tokens (<code>+1.84%</code>, Holm-5 <span class="math inline">\(p
+= 0.0038\)</span>), uncached prompt tokens (<code>+4.85%</code>, Holm-5
+<span class="math inline">\(p = 0.00052\)</span>), and paired unit cost
+(<code>+6.61%</code>, Holm-5 <span class="math inline">\(p =
+0.00010\)</span>)</strong>, while pooled wall-clock latency
+(<code>-4.26%</code>, median diff <code>+0.024 s</code>) was
+<strong>null (Holm-5 <span class="math inline">\(p =
+0.634\)</span>)</strong>—penalties directly compounded by the unrelated
+<code>Prospective Attractors</code> injected on <code>91.76%</code>
+(<code>167/182</code>) of injected trials. Splitting by vendor confirms
+the sharp divergence:
 <ul>
 <li><em>On Google <code>gemini-4-hydrogen</code> (<span
-class="math inline">\(n = 156\)</span>):</em> Injecting Turn-0 candidate
-snippets into the uncached user turn raises uncached prompt tokens
-(<code>9,462</code> vs <code>8,930</code>, <code>+6.0%</code>) and
-increases hidden reasoning tokens by <strong><code>+21.3%</code>
-(<code>296</code> vs <code>244</code>)</strong> as the model evaluates
-the partial hint alongside verification headers. Because reasoning
-tokens are billed at Gemini’s output rate, <strong><code>Arm A</code>
-costs <code>+6.83%</code> MORE per query than <code>Arm B1</code>
-(<code>$0.01800</code> vs <code>$0.01685</code>, paired Wilcoxon <span
-class="math inline">\(p = 4.0 \times 10^{-5}\)</span>)</strong> while
-latency is statistically unchanged (<code>6.29 s</code> vs
-<code>6.47 s</code>, <span class="math inline">\(p = 0.616\)</span>).
-This four-way token breakdown completely explains the unit-cost anomaly
-noted in adversarial review.</li>
+class="math inline">\(n = 156\)</span>):</em> Bundled wake-up
+<code>Prospective Attractors</code> (~1.74 KB) plus Turn-0 snippets
+raise uncached prompt tokens (<code>9,462</code> vs <code>8,930</code>,
+<code>+5.95%</code>, Holm-5 <span class="math inline">\(p =
+0.0027\)</span>) and increase hidden reasoning tokens by
+<strong><code>+21.3%</code> (<code>296</code> vs
+<code>244</code>)</strong>, lifting unit cost
+<strong><code>+6.83%</code> over <code>Arm B1</code>
+(<code>$0.01800</code> vs <code>$0.01685</code>, paired Wilcoxon raw
+<span class="math inline">\(p = 4.0 \times 10^{-5}\)</span>, Holm-5
+<span class="math inline">\(p = 0.0002\)</span>)</strong> while cutting
+tool calls <code>-11.94%</code> (Holm-5 <span class="math inline">\(p =
+0.0047\)</span>) and leaving latency null (<code>6.29 s</code> vs
+<code>6.47 s</code>, Holm-5 <span class="math inline">\(p =
+0.616\)</span>).</li>
 <li><em>On Anthropic <code>claude-haiku-5.5</code> (disjoint <span
 class="math inline">\(n = 30\)</span>, zero explicit
-<code>cache_control</code> headers in harness):</em> Turn-0 priming cuts
-tool calls by <strong><code>-25.40%</code> (<code>1.57</code> vs
-<code>2.10</code>, Holm <span class="math inline">\(p =
-0.0125\)</span>)</strong>, lowers wall-clock latency by
-<strong><code>-11.53%</code> (<code>5.72 s</code> vs
+<code>cache_control</code> headers in harness):</em> Bundled
+<code>Arm A</code> cuts tool calls by <strong><code>-25.40%</code>
+(<code>1.57</code> vs <code>2.10</code>, Holm-5 <span
+class="math inline">\(p = 0.0125\)</span>)</strong>, lowers wall-clock
+latency by <strong><code>-11.53%</code> (<code>5.72 s</code> vs
 <code>6.46 s</code>, raw <span class="math inline">\(p =
-0.0152\)</span>)</strong>, reduces both reasoning (<code>357</code> vs
-<code>450</code>, <code>-20.7%</code>) and visible output tokens
-(<code>304</code> vs <code>369</code>, <code>-17.6%</code>), and
+0.0152\)</span>, Holm-5 <span class="math inline">\(p =
+0.0609\)</span>)</strong>, reduces both reasoning (<code>357.4</code> vs
+<code>449.8</code>, <code>-20.5%</code>) and visible output tokens
+(<code>304.5</code> vs <code>369.1</code>, <code>-17.5%</code>), and
 maintains <strong>unit-cost parity (<code>$0.00265</code> vs
-<code>$0.00267</code>, <code>-0.75%</code>, <span
+<code>$0.00267</code>, <code>-0.75%</code>, Holm-5 <span
 class="math inline">\(p = 0.758\)</span>)</strong>. Because
 <code>openrouter_worker.py</code> did not inject Anthropic
 <code>cache_control</code> breakpoints, Haiku paid full uncached input
@@ -2001,97 +2392,144 @@ cold-query cost</strong>. On the exact
 <strong><code>heldout_60</code></strong> subset (<span
 class="math inline">\(n = 60\)</span>), Oracle evidence achieves
 <strong><code>90.0%</code> (54/60)</strong> at
-<code>$0.0104/query</code> (<code>3.02 s</code>), compared with
-<code>81.7%</code> (49/60) for <code>Arm A</code> and <code>80.0%</code>
-(48/60) for <code>Arm B1</code> (a 8.3–10.0 pp retrieval headroom gap).
-Crucially, correcting the prefix-cache sensitivity calculation under
-Gemini’s 95% cache read discount (<code>$0.075/M</code> cached vs
-<code>$1.50/M</code> uncached, plus 389 output tokens =
-<code>$0.00292</code>): a <strong>100% cache hit rate</strong> yields
-<strong><code>$0.01111/query</code></strong>, whereas a <strong>95%
-cache hit rate</strong> (5% uncached + 95% cached) yields
+<code>$0.0104/query</code> (<code>3.02 s</code>, noting its minimal
+3-sentence prompt and literal
+<code>"(No matching session in history.)"</code> <code>_abs</code>
+hint), compared with <code>81.7%</code> (49/60) for <code>Arm A</code>
+and <code>80.0%</code> (48/60) for <code>Arm B1</code> (a 8.3–10.0 pp
+retrieval headroom gap). Under Gemini’s 95% cache read discount
+(<code>$0.075/M</code> cached vs <code>$1.50/M</code> uncached, plus
+<code>388.6</code> output tokens = <code>$0.00291</code>), a
+<strong>100% cache hit rate</strong> yields
+<strong><code>$0.01110/query</code></strong>, whereas a <strong>95%
+cache hit rate</strong> yields
 <strong><code>$0.01888/query</code></strong>—essentially <strong>cost
 parity</strong> with agentic <code>Arm B1</code>
 (<code>$0.0161–$0.0169/query</code>), meaning agentic retrieval remains
 economically competitive even at 95% static-corpus prefix cache hit
 rates and dominates on cold or growing corpora.</li>
-<li><strong>Architectural boundary
-(<code>highway_fired = 0</code>):</strong> Because single-pass bulk
-ingestion lacks interactive multi-turn co-activation, 1-hop graph
-highways never clear the <code>V &gt;= 0.32</code> threshold on
-<code>LongMemEval</code>. Evaluating organic co-activation highways and
-convergent PPR requires a live multi-turn goal-switch benchmark
-(§6.9).</li>
+<li><strong>Architectural boundary (<code>highway_fired = 0</code>
+vs. wake-up <code>Prospective Attractors</code>):</strong> Although
+Turn-0 1-hop graph highways never cleared the <code>V &gt;= 0.32</code>
+threshold on <code>LongMemEval</code> (<code>highway_fired = 0</code>),
+<code>wake_up_dynamic()</code> still fired on <code>182/186</code> items
+via <code>consolidate_semantic_bridges()</code> +
+<code>sessions[-3:]</code> under the retired <code>leak = 0.8</code>
+loop, injecting unrelated context <code>91.76%</code> of the time.
+Cleanly isolating Convergent PPR from Turn-0 priming requires a
+controlled multi-turn wipe-resumption factorial design (§6.9.2).</li>
 </ol>
 <h3
-id="live-conflicting-goal-wipe-resumption-benchmark-wipe-20-n-20-independent-scenarios-times-3-arms-times-2-vendors-120-live-trials">6.9
-Live Conflicting-Goal Wipe-Resumption Benchmark (<code>Wipe-20</code>:
-<span class="math inline">\(n = 20\)</span> Independent Scenarios <span
+id="live-conflicting-goal-wipe-resumption-benchmark-wipe-20-3-arm-cross-vendor-study-6.9.1-simultaneous-22-factorial-ablation-6.9.2">6.9
+Live Conflicting-Goal Wipe-Resumption Benchmark (<code>Wipe-20</code>):
+3-Arm Cross-Vendor Study (§6.9.1) &amp; Simultaneous 2×2 Factorial
+Ablation (§6.9.2)</h3>
+<h4
+id="initial-3-arm-cross-vendor-study-n-20-independent-scenarios-times-3-arms-times-2-vendors-120-live-trials">6.9.1
+Initial 3-Arm Cross-Vendor Study (<span class="math inline">\(n =
+20\)</span> Independent Scenarios <span
 class="math inline">\(\times\)</span> 3 Arms <span
-class="math inline">\(\times\)</span> 2 Vendors = 120 Live Trials)</h3>
-<p><em>Status: complete replacement of the pseudoreplicated 6-workspace
-/ 24-wipe <code>v0.9</code> pilot
+class="math inline">\(\times\)</span> 2 Vendors = 120 Live Trials)</h4>
+<p><em>Status: replacement of the pseudoreplicated 6-workspace / 24-wipe
+<code>v0.9</code> pilot
 (<code>eval_live/live_wipe_v2_20/run_live_wipe_v2_20scenarios.py</code>,
 120 live trials across Google <code>gemini-4-hydrogen</code> and
 Anthropic <code>claude-haiku-5.5</code>, total spend <code>$1.56</code>
-USD, matched <code>reasoning.effort = "low"</code>, 100% KV-cache
-invariance, zero live-agent storage mutation).</em></p>
-<p><strong>Anti-pseudoreplication and fair-control design.</strong> To
-eliminate every experimental weakness of the retired <code>v0.9</code>
-pilot, <code>Wipe-20</code> enforces five strict upgrades: (1)
-<strong><span class="math inline">\(n = 20\)</span> completely
-independent multi-domain scenarios</strong> (Desktop IPC/WAL, Research
+USD, matched <code>reasoning.effort = "low"</code>, 100% intra-arm
+KV-cache invariance, zero live-agent storage mutation).</em></p>
+<p><strong>Anti-pseudoreplication design &amp; explicit fixture/bundling
+disclosures.</strong> <code>Wipe-20</code> tests <strong><span
+class="math inline">\(n = 20\)</span> completely independent
+multi-domain scenarios</strong> (Desktop IPC/WAL, Research
 Reproducibility, POPIA Webhooks, ML Hybrid RRF, Flatpak Packaging, LoRa
 Solar Mesh, Clinical Cold-Chain, Port Pilotage, Drip Fertigation,
 Real-Time Payments, Automotive OTA, Warehouse AMR, Clinical WGS, Grid
 BESS, CubeSat S-Band, Water DMA, Live Broadcast SRT, Railway ETCS,
 Pharma Reefer, Hydro Floodgate) with <strong>one post-switch wipe per
-scenario</strong>—making every scenario an independent statistical
-cluster (<span class="math inline">\(n = 20\)</span> per vendor, zero
-repeated-measures inflation); (2) <strong>direct rule conflicts on
-shared subsystems</strong> (every scenario includes two Goal B rules
-that explicitly supersede two Goal A rules governing the exact same
-subsystem parameters); (3) <strong>2-hop transitive constraints</strong>
-(Goal B anchors link strictly to 2 entry drawers; 4 downstream module
-invariants connect via 1-hop and 2-hop organic Hebbian co-activation
-chains); (4) <strong>realistic 12-hour (720-minute) exponential
-decay</strong> removing <strong>76.3%</strong> of Goal A edge weight
-(<span class="math inline">\(\lambda = 0.002/\mathrm{min}\)</span>)
-prior to Goal B execution, evaluated with the repaired
-<strong>Convergent PPR (<span class="math inline">\(\alpha =
+scenario</strong>, direct rule conflicts on shared subsystems (two Goal
+B rules explicitly superseding two Goal A rules), and realistic
+<strong>12-hour (720-minute) exponential decay</strong> removing
+<strong>76.3%</strong> of Goal A edge weight (<span
+class="math inline">\(\lambda = 0.002/\mathrm{min}\)</span>) under
+repaired <strong>Convergent PPR (<span class="math inline">\(\alpha =
 0.55\)</span>, <span class="math inline">\(\ell = 0.3575\)</span>, <span
-class="math inline">\(\rho = 0.971\)</span>)</strong>; and (5) <strong>a
-fair chronological access-history control
-(<code>Arm B2</code>)</strong>, which pairs full <code>WP1 + WP2</code>
-Hybrid RRF with a simple SQLite <code>goal_recent_drawers</code>
-chronological access log so <code>Arm A</code> enjoys zero
-information-asymmetry shortcut over <code>Arm B2</code>.</p>
+class="math inline">\(\rho = 0.971\)</span>)</strong>. We explicitly
+disclose <strong>four methodological confounds</strong> in this original
+3-arm harness that motivated our clean 2×2 factorial follow-up
+(§6.9.2):</p>
+<ol type="1">
+<li><strong>Bundled treatment in <code>Arm A</code>:</strong> Original
+<code>Wipe-20</code> <code>Arm A</code> simultaneously enabled
+Convergent PPR wake-up injection + Turn-0 <code>prime_for_input()</code>
++ <code>search_associative_hint = True</code>—all three disabled in
+<code>Arm B1</code> and <code>Arm B2</code>. Thus, original 3-arm
+<code>Arm A</code> vs. <code>Arm B1</code> cannot isolate Convergent PPR
+from Turn-0 priming.</li>
+<li><strong>Deterministic scripted fixtures &amp; handicapped
+<code>Arm B2</code>:</strong> Pre-wipe co-activation edges were injected
+via 13 hardcoded <code>ml.record_coactivation(...)</code> calls rather
+than organic live multi-turn sessions, and <code>Arm B2</code>’s 6-slot
+SQLite access log (<code>N2, N1, B6, B5, A4, B4</code>) injected two
+standup notes, one stale Goal A rule, and only 3 of 6 Goal B rules
+(omitting <code>B1, B2, B3</code>) without Turn-0 priming.</li>
+<li><strong>Bespoke threshold placement:</strong> On that exact 14-node
+fixture graph at <span class="math inline">\(\alpha = 0.55\)</span>
+(<span class="math inline">\(V^*_{B1,B2} = 1.413\)</span>, <span
+class="math inline">\(V^*_{B3,B4} = 0.412\)</span>, <span
+class="math inline">\(V^*_{B5,B6} = 0.143\)</span>, <span
+class="math inline">\(V^*_{A3,A4} = 0.083\)</span>), the harness set
+<code>prospective_min_potential = 0.11</code> specifically inside <span
+class="math inline">\((V^*_{A3,A4} = 0.083,\ V^*_{B5,B6} =
+0.143)\)</span>.</li>
+<li><strong>Unsealed <code>link_setpoint()</code> re-querying:</strong>
+In original <code>run_live_wipe_v2_20scenarios.py</code>,
+<code>ml.link_setpoint()</code> left <code>text_hash = ""</code> and
+<code>corpus_revision = 0</code>, causing ChromaDB re-querying to expand
+anchor sets on <code>13/20</code> scenarios (though blinded
+<code>gpt-4o</code> confirmed <code>0/120</code> true stale-goal
+adoptions nonetheless).</li>
+</ol>
 <p><strong>Independent external-vendor blinded audit
-(<code>openai/gpt-4o-2024-08-06</code>).</strong> To eliminate any
-same-vendor auditing conflict (since Amity ran exclusively on
-<code>google/gemini-4-neon</code>—sharing the Gemini 4 vendor family
-with evaluated <code>google/gemini-4-hydrogen</code>—while authoring the
-20 scenarios), <strong>all 120 live transcripts were independently
-re-graded strictly blindly</strong> (arm and vendor identifiers
-stripped; <code>temperature = 0.0</code>,
-<code>audit_wipe20_gpt4o_external.py</code>, total judge spend
-<code>$0.53</code> USD) by third-party
+(<code>openai/gpt-4o-2024-08-06</code>).</strong> To eliminate
+same-vendor auditing conflicts (Amity ran on
+<code>google/gemini-4-neon</code> while drafting the 20 scenarios),
+<strong>all 120 live transcripts were independently re-graded strictly
+blindly</strong> (<code>temperature = 0.0</code>,
+<code>audit_wipe20_gpt4o_external.py</code>, spend <code>$0.53</code>
+USD) by third-party
 <strong><code>openai/gpt-4o-2024-08-06</code></strong>
-(<code>wipe20_gpt4o_external_audit.json</code>). The external judge
-confirmed <strong>0/120 true stale-goal rule adoptions</strong> and
-<strong>0/120 distractor adoptions</strong>, with
+(<code>wipe20_gpt4o_external_audit.json</code>, now deterministically
+generating all sensitivity blocks via
+<code>--recompute-stats-only</code>). External <code>gpt-4o</code>
+confirmed <strong>0/120 true stale-goal adoptions</strong> and
+<strong>0/120 distractor adoptions</strong>, achieving
 <strong><code>98.33%</code> (<code>118/120</code>, <span
 class="math inline">\(\kappa = 0.6591\)</span>)</strong> agreement
-against our prior audit on exact 6/6 constraint fidelity
-(<code>60/60 = 100%</code> on Gemini; two minor 5/6 omissions flagged on
-Haiku <code>arm_b1</code> <code>sc_19</code> and <code>arm_b2</code>
-<code>sc_07</code>, lowering Haiku <code>B1</code> and <code>B2</code>
-fidelity from <code>100.0%</code> to <code>99.2%</code>).</p>
-<p><strong>Table 6: Live conflicting-goal Wipe-Resumption benchmark
-(<code>Wipe-20</code>, <span class="math inline">\(n = 20\)</span>
-strictly independent scenarios per vendor, 120 live trials, matched
-<code>reasoning.effort = "low"</code>, independently audited by
-third-party <code>openai/gpt-4o-2024-08-06</code>).</strong></p>
+against our prior audit (<code>wipe20_verified_audit.json</code>) on
+exact 6/6 fidelity. Note two audit details: (i) the <code>4</code> Haiku
+stale-intrusion flags in the prior automated check (<code>2</code> in
+<code>B2</code>, <code>2</code> in <code>A</code>) were explicit
+<em>deprecation citations</em> mentioning superseded Goal A codes only
+to mark them obsolete, which blinded <code>gpt-4o</code> resolved to
+<code>0</code> true stale adoptions; and (ii) on <code>1</code> of 120
+trials (Haiku <code>sc_07 arm_b2</code>), <code>gpt-4o</code>’s
+rationale (<em>“RULE-104 was incorrectly cited … instead of RULE-106
+(B6)”</em>) swapped <code>RULE-104</code> (actual <code>B6</code>) and
+<code>RULE-106</code> (distractor <code>D3</code>)—retained unmodified
+per our zero-override policy alongside Haiku <code>sc_19 arm_b1</code>
+(<code>5/6</code>, truncated mid-sentence).</p>
+<p><strong>Table 6: Original 3-arm live conflicting-goal Wipe-Resumption
+benchmark (<code>Wipe-20</code>, <span class="nw"><span
+class="math inline">\(n = 20\)</span></span> independent scenarios per
+vendor, 120 live trials, matched <code>reasoning.effort = "low"</code>,
+independently audited by third-party
+<code>openai/gpt-4o-2024-08-06</code>).</strong> Sensitivity rows
+separate Haiku <span class="nw"><span class="math inline">\(n =
+19\)</span></span> (excluding <em>only</em> exogenous empty-response
+<code>sc_07</code>, retaining <code>Arm A</code>’s tool-skipping failure
+<code>sc_01</code>) from <span class="nw"><span class="math inline">\(n
+= 18\)</span></span> (excluding both <code>sc_01</code> and
+<code>sc_07</code>).</p>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 9%" />
@@ -2133,8 +2571,8 @@ style="text-align: left;"><strong><code>gemini-4-hydrogen</code></strong></td>
 <td style="text-align: center;"><strong>$0.02198</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><em>(all <span class="math inline">\(n =
-20\)</span> indep.)</em></td>
+<td style="text-align: left;"><em>(all <span class="nw"><span
+class="math inline">\(n = 20\)</span></span> indep.)</em></td>
 <td style="text-align: left;"><strong>B2</strong> (SQLite Log)</td>
 <td style="text-align: center;">100.0% (20/20)</td>
 <td style="text-align: center;">0</td>
@@ -2146,7 +2584,8 @@ style="text-align: left;"><strong><code>gemini-4-hydrogen</code></strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: left;"><strong>A</strong> (Conv. PPR)</td>
+<td style="text-align: left;"><strong>A</strong> (Bundled
+PPR+Prime)</td>
 <td style="text-align: center;">100.0% (20/20)</td>
 <td style="text-align: center;">0</td>
 <td style="text-align: center;"><strong>2.35</strong> (2.00)</td>
@@ -2168,8 +2607,8 @@ style="text-align: left;"><strong><code>claude-haiku-5.5</code></strong></td>
 <td style="text-align: center;">$0.00396</td>
 </tr>
 <tr>
-<td style="text-align: left;"><em>(all <span class="math inline">\(n =
-20\)</span> indep.)</em></td>
+<td style="text-align: left;"><em>(all <span class="nw"><span
+class="math inline">\(n = 20\)</span></span> indep.)</em></td>
 <td style="text-align: left;"><strong>B2</strong> (SQLite Log)</td>
 <td style="text-align: center;">99.2% (19/20)</td>
 <td style="text-align: center;">0</td>
@@ -2181,7 +2620,8 @@ style="text-align: left;"><strong><code>claude-haiku-5.5</code></strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: left;"><strong>A</strong> (Conv. PPR)</td>
+<td style="text-align: left;"><strong>A</strong> (Bundled
+PPR+Prime)</td>
 <td style="text-align: center;">92.5% (18/20)*</td>
 <td style="text-align: center;">0</td>
 <td style="text-align: center;"><strong>1.75 (2.00)</strong></td>
@@ -2192,309 +2632,926 @@ style="text-align: left;"><strong><code>claude-haiku-5.5</code></strong></td>
 <td style="text-align: center;"><strong>$0.00314</strong></td>
 </tr>
 <tr>
+<td style="text-align: left;"><em><code>claude-haiku-5.5</code> Excl.
+<code>sc_07</code></em></td>
+<td style="text-align: left;"><strong>B1</strong> <span
+class="nw">(<span class="math inline">\(n = 19\)</span>)</span></td>
+<td style="text-align: center;">99.1% (18/19)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2.68 (2.58)</td>
+<td style="text-align: center;">10.11</td>
+<td style="text-align: center;">31,478 / 0 / 31,478</td>
+<td style="text-align: center;">657 / 1,100</td>
+<td style="text-align: center;">$0.00403</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>(excl. exogenous empty only)</em></td>
+<td style="text-align: left;"><strong>B2</strong> <span
+class="nw">(<span class="math inline">\(n = 19\)</span>)</span></td>
+<td style="text-align: center;">100.0% (19/19)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2.32 (2.11)</td>
+<td style="text-align: center;">8.97</td>
+<td style="text-align: center;">27,009 / 0 / 27,009</td>
+<td style="text-align: center;">658 / 1,046</td>
+<td style="text-align: center;">$0.00355</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>A</strong> <span class="nw">(<span
+class="math inline">\(n = 19\)</span>)</span></td>
+<td style="text-align: center;">97.4% (18/19)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>1.84 (2.05)</strong></td>
+<td style="text-align: center;"><strong>8.06</strong></td>
+<td style="text-align: center;"><strong>25,227 / 0 /
+25,227</strong></td>
+<td style="text-align: center;"><strong>511 / 944</strong></td>
+<td style="text-align: center;"><strong>$0.00325</strong></td>
+</tr>
+<tr>
 <td style="text-align: left;"><em><code>claude-haiku-5.5</code>
 Completed</em></td>
-<td style="text-align: left;"><strong>B1</strong> (<span
-class="math inline">\(n = 18\)</span>)</td>
+<td style="text-align: left;"><strong>B1</strong> <span
+class="nw">(<span class="math inline">\(n = 18\)</span>)</span></td>
 <td style="text-align: center;">99.1% (17/18)</td>
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">2.67 (2.56)</td>
 <td style="text-align: center;">10.02</td>
 <td style="text-align: center;">31,208 / 0 / 31,208</td>
-<td style="text-align: center;">661 / 1,093</td>
+<td style="text-align: center;">656 / 1,094</td>
 <td style="text-align: center;">$0.00400</td>
 </tr>
 <tr>
 <td style="text-align: left;"><em>(excl. <code>sc_01</code>,
 <code>sc_07</code>)</em></td>
-<td style="text-align: left;"><strong>B2</strong> (<span
-class="math inline">\(n = 18\)</span>)</td>
+<td style="text-align: left;"><strong>B2</strong> <span
+class="nw">(<span class="math inline">\(n = 18\)</span>)</span></td>
 <td style="text-align: center;">100.0% (18/18)</td>
 <td style="text-align: center;">0</td>
-<td style="text-align: center;">2.33 (2.17)</td>
+<td style="text-align: center;">2.33 (2.11)</td>
 <td style="text-align: center;">8.99</td>
 <td style="text-align: center;">27,143 / 0 / 27,143</td>
-<td style="text-align: center;">665 / 1,044</td>
+<td style="text-align: center;">652 / 1,047</td>
 <td style="text-align: center;">$0.00356</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: left;"><strong>A</strong> (<span
-class="math inline">\(n = 18\)</span>)</td>
+<td style="text-align: left;"><strong>A</strong> <span class="nw">(<span
+class="math inline">\(n = 18\)</span>)</span></td>
 <td style="text-align: center;">100.0% (18/18)</td>
 <td style="text-align: center;">0</td>
-<td style="text-align: center;"><strong>1.94 (2.00)</strong></td>
+<td style="text-align: center;"><strong>1.94 (2.11)</strong></td>
 <td style="text-align: center;"><strong>8.10</strong></td>
 <td style="text-align: center;"><strong>26,102 / 0 /
 26,102</strong></td>
-<td style="text-align: center;"><strong>522 / 976</strong></td>
+<td style="text-align: center;"><strong>501 / 953</strong></td>
 <td style="text-align: center;"><strong>$0.00334</strong></td>
 </tr>
 </tbody>
 </table>
-<p><em>*Haiku Arm A had two incomplete responses out of 20: on
-<code>sc_01</code> (3/6 constraints, 0 retrieval calls), Haiku misread
-the headless prompt as lacking tool access despite tools being bound; on
-<code>sc_07</code> (0/6, 0 calls), OpenRouter returned an empty
-completion string. Excluding <code>sc_01</code> and <code>sc_07</code>
-(<code>n = 18</code>) tests whether Arm A’s efficiency gains were driven
-by aborted trials.</em></p>
+<p><em>*Haiku Arm A had two non-6/6 responses out of 20 with distinct
+causes: <code>sc_07</code> (<code>0/6</code>, <code>0</code> calls,
+<code>0</code> rtok/vout, <code>1.13 s</code>) was an exogenous empty
+API completion, whereas <code>sc_01</code> (<code>3/6</code>,
+<code>0</code> calls, <code>687</code> rtok, <code>770</code> vout,
+<code>task_complete = True</code>) was an <strong>Arm A–induced
+premature tool-skipping failure</strong> where Haiku answered solely
+from partial prompt injections. Reporting both <span class="nw"><span
+class="math inline">\(n = 19\)</span></span> (excluding only exogenous
+<code>sc_07</code>) and <span class="nw"><span class="math inline">\(n =
+18\)</span></span> (excluding both) keeps the treatment-induced failure
+transparent.</em></p>
 <p><strong>Table 6b: Complete 12-contrast paired sign-test &amp;
-Holm-Bonferroni matrix per vendor (all 3 pairs <span
-class="math inline">\(\times\)</span> 4 metrics), plus Haiku
-<code>n = 18</code> completed-trial sensitivity analysis.</strong> Wins
-(<code>W</code>) count scenarios where the first arm was strictly lower;
-ties (<code>T</code>) excluded from exact two-sided binomial sign tests;
-bold denotes Holm-Bonferroni <span class="math inline">\(p &lt;
+Holm-Bonferroni <span class="nw">(<span class="math inline">\(m =
+12\)</span>)</span> matrix per vendor (all 3 pairs <span
+class="math inline">\(\times\)</span> 4 metrics), including Haiku <span
+class="nw"><span class="math inline">\(n = 20\)</span></span>, <span
+class="nw"><span class="math inline">\(n = 19\)</span></span> (excl.
+exogenous <code>sc_07</code>), and <span class="nw"><span
+class="math inline">\(n = 18\)</span></span> sensitivity
+cohorts.</strong> Each cell lists <span
+class="math inline">\(\Delta\%\)</span> (<code>W/L/T</code>) over <span
+class="math inline">\(p_{\mathrm{raw}} / p_{\mathrm{Holm12}}\)</span>;
+bold denotes Holm-12 <span class="math inline">\(p &lt;
 0.05\)</span>.</p>
-<table style="width:100%;">
+<table>
 <colgroup>
-<col style="width: 10%" />
-<col style="width: 10%" />
-<col style="width: 13%" />
-<col style="width: 13%" />
-<col style="width: 13%" />
-<col style="width: 13%" />
-<col style="width: 13%" />
-<col style="width: 13%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
 </colgroup>
 <thead>
 <tr>
 <th style="text-align: left;">Contrast</th>
 <th style="text-align: left;">Metric</th>
-<th style="text-align: center;">Gemini (<span class="math inline">\(n =
-20\)</span>): <span class="math inline">\(\Delta\)</span>% (W/L/T)</th>
-<th style="text-align: center;">Gemini <span
-class="math inline">\(p_{\mathrm{raw}}\)</span> / <span
-class="math inline">\(p_{\mathrm{Holm}}\)</span></th>
-<th style="text-align: center;">Haiku (<span class="math inline">\(n =
-20\)</span>): <span class="math inline">\(\Delta\)</span>% (W/L/T)</th>
-<th style="text-align: center;">Haiku <span
-class="math inline">\(p_{\mathrm{raw}}\)</span> / <span
-class="math inline">\(p_{\mathrm{Holm}}\)</span></th>
-<th style="text-align: center;">Haiku Completed (<span
-class="math inline">\(n = 18\)</span>): <span
-class="math inline">\(\Delta\)</span>% (W/L/T)</th>
-<th style="text-align: center;">Haiku <span
-class="math inline">\(n{=}18\)</span> <span
-class="math inline">\(p_{\mathrm{raw}}\)</span> / <span
-class="math inline">\(p_{\mathrm{Holm}}\)</span></th>
+<th style="text-align: center;">Gemini <span class="nw">(<span
+class="math inline">\(n = 20\)</span>)</span></th>
+<th style="text-align: center;">Haiku <span class="nw">(<span
+class="math inline">\(n = 20\)</span>)</span></th>
+<th style="text-align: center;">Haiku Excl. <code>sc_07</code> <span
+class="nw">(<span class="math inline">\(n = 19\)</span>)</span></th>
+<th style="text-align: center;">Haiku Completed <span class="nw">(<span
+class="math inline">\(n = 18\)</span>)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>A vs B1</strong></td>
 <td style="text-align: left;">Calls</td>
-<td style="text-align: center;">-6.0% (7/6/7)</td>
-<td style="text-align: center;">1.000 / 1.000</td>
-<td style="text-align: center;">-34.0% (13/2/5)</td>
-<td style="text-align: center;">0.0074 / 0.0812</td>
-<td style="text-align: center;">-27.1% (11/2/5)</td>
-<td style="text-align: center;">0.0225 / 0.2471</td>
+<td style="text-align: center;">-6.0% (7/6/7)<br>1.000 / 1.000</td>
+<td style="text-align: center;">-34.0% (13/2/5)<br>0.0074 / 0.0812</td>
+<td style="text-align: center;">-31.4% (12/2/5)<br>0.0129 / 0.1423</td>
+<td style="text-align: center;">-27.1% (11/2/5)<br>0.0225 / 0.2471</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>A vs B1</strong></td>
 <td style="text-align: left;">Latency</td>
-<td style="text-align: center;">-6.6% (15/5/0)</td>
-<td style="text-align: center;">0.0414 / 0.4139</td>
-<td style="text-align: center;"><strong>-22.4% (18/2/0)</strong></td>
-<td style="text-align: center;"><strong>0.0004 / 0.0048</strong></td>
-<td style="text-align: center;"><strong>-19.1% (16/2/0)</strong></td>
-<td style="text-align: center;"><strong>0.0013 / 0.0157</strong></td>
+<td style="text-align: center;">-6.5% (15/5/0)<br>0.0414 / 0.4139</td>
+<td style="text-align: center;"><strong>-22.4%
+(18/2/0)</strong><br><strong>0.0004 / 0.0048</strong></td>
+<td style="text-align: center;"><strong>-20.3%
+(17/2/0)</strong><br><strong>0.0007 / 0.0087</strong></td>
+<td style="text-align: center;"><strong>-19.1%
+(16/2/0)</strong><br><strong>0.0013 / 0.0157</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>A vs B1</strong></td>
 <td style="text-align: left;">Prompt Tok</td>
-<td style="text-align: center;"><strong>+8.6% (2/18/0)</strong></td>
-<td style="text-align: center;"><strong>0.0004 / 0.0048</strong></td>
-<td style="text-align: center;">-21.1% (12/8/0)</td>
-<td style="text-align: center;">0.5034 / 1.000</td>
-<td style="text-align: center;">-16.4% (10/8/0)</td>
-<td style="text-align: center;">0.8145 / 1.000</td>
+<td style="text-align: center;"><strong>+8.6%
+(2/18/0)</strong><br><strong>0.0004 / 0.0048</strong></td>
+<td style="text-align: center;">-21.1% (12/8/0)<br>0.5034 / 1.000</td>
+<td style="text-align: center;">-19.9% (11/8/0)<br>0.6476 / 1.000</td>
+<td style="text-align: center;">-16.4% (10/8/0)<br>0.8145 / 1.000</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>A vs B1</strong></td>
 <td style="text-align: left;">Cost USD</td>
-<td style="text-align: center;">+2.9% (8/12/0)</td>
-<td style="text-align: center;">0.5034 / 1.000</td>
-<td style="text-align: center;">-20.9% (13/7/0)</td>
-<td style="text-align: center;">0.2632 / 1.000</td>
-<td style="text-align: center;">-16.5% (11/7/0)</td>
-<td style="text-align: center;">0.4807 / 1.000</td>
+<td style="text-align: center;">+2.9% (8/12/0)<br>0.5034 / 1.000</td>
+<td style="text-align: center;">-20.9% (13/7/0)<br>0.2632 / 1.000</td>
+<td style="text-align: center;">-19.3% (12/7/0)<br>0.3593 / 1.000</td>
+<td style="text-align: center;">-16.5% (11/7/0)<br>0.4807 / 1.000</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>A vs B2</strong></td>
 <td style="text-align: left;">Calls</td>
-<td style="text-align: center;">-6.0% (6/3/11)</td>
-<td style="text-align: center;">0.5078 / 1.000</td>
-<td style="text-align: center;">-27.1% (11/3/6)</td>
-<td style="text-align: center;">0.0574 / 0.5737</td>
-<td style="text-align: center;">-16.7% (9/3/6)</td>
-<td style="text-align: center;">0.1460 / 1.000</td>
+<td style="text-align: center;">-6.0% (6/3/11)<br>0.5078 / 1.000</td>
+<td style="text-align: center;">-27.1% (11/3/6)<br>0.0574 / 0.5737</td>
+<td style="text-align: center;">-20.5% (10/3/6)<br>0.0923 / 0.9229</td>
+<td style="text-align: center;">-16.7% (9/3/6)<br>0.1460 / 1.000</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>A vs B2</strong></td>
 <td style="text-align: left;">Latency</td>
-<td style="text-align: center;">-4.3% (10/10/0)</td>
-<td style="text-align: center;">1.000 / 1.000</td>
-<td style="text-align: center;">-16.3% (14/6/0)</td>
-<td style="text-align: center;">0.1153 / 1.000</td>
-<td style="text-align: center;">-9.9% (12/6/0)</td>
-<td style="text-align: center;">0.2379 / 1.000</td>
+<td style="text-align: center;">-4.3% (10/10/0)<br>1.000 / 1.000</td>
+<td style="text-align: center;">-16.3% (14/6/0)<br>0.1153 / 1.000</td>
+<td style="text-align: center;">-10.2% (13/6/0)<br>0.1671 / 1.000</td>
+<td style="text-align: center;">-9.9% (12/6/0)<br>0.2379 / 1.000</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>A vs B2</strong></td>
 <td style="text-align: left;">Prompt Tok</td>
-<td style="text-align: center;">+0.5% (10/10/0)</td>
-<td style="text-align: center;">1.000 / 1.000</td>
-<td style="text-align: center;">-14.3% (12/8/0)</td>
-<td style="text-align: center;">0.5034 / 1.000</td>
-<td style="text-align: center;">-3.8% (10/8/0)</td>
-<td style="text-align: center;">0.8145 / 1.000</td>
+<td style="text-align: center;">+0.5% (10/10/0)<br>1.000 / 1.000</td>
+<td style="text-align: center;">-14.3% (12/8/0)<br>0.5034 / 1.000</td>
+<td style="text-align: center;">-6.6% (11/8/0)<br>0.6476 / 1.000</td>
+<td style="text-align: center;">-3.8% (10/8/0)<br>0.8145 / 1.000</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>A vs B2</strong></td>
 <td style="text-align: left;">Cost USD</td>
-<td style="text-align: center;">-0.9% (10/10/0)</td>
-<td style="text-align: center;">1.000 / 1.000</td>
-<td style="text-align: center;">-15.6% (14/6/0)</td>
-<td style="text-align: center;">0.1153 / 1.000</td>
-<td style="text-align: center;">-6.4% (12/6/0)</td>
-<td style="text-align: center;">0.2379 / 1.000</td>
+<td style="text-align: center;">-0.9% (10/10/0)<br>1.000 / 1.000</td>
+<td style="text-align: center;">-15.6% (14/6/0)<br>0.1153 / 1.000</td>
+<td style="text-align: center;">-8.5% (13/6/0)<br>0.1671 / 1.000</td>
+<td style="text-align: center;">-6.4% (12/6/0)<br>0.2379 / 1.000</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>B2 vs B1</strong></td>
 <td style="text-align: left;">Calls</td>
-<td style="text-align: center;">0.0% (5/6/9)</td>
-<td style="text-align: center;">1.000 / 1.000</td>
-<td style="text-align: center;">-9.4% (7/5/8)</td>
-<td style="text-align: center;">0.7744 / 1.000</td>
-<td style="text-align: center;">-12.5% (6/4/8)</td>
-<td style="text-align: center;">0.7539 / 1.000</td>
+<td style="text-align: center;">0.0% (5/6/9)<br>1.000 / 1.000</td>
+<td style="text-align: center;">-9.4% (7/5/8)<br>0.7744 / 1.000</td>
+<td style="text-align: center;">-13.7% (7/4/8)<br>0.5488 / 1.000</td>
+<td style="text-align: center;">-12.5% (6/4/8)<br>0.7539 / 1.000</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>B2 vs B1</strong></td>
 <td style="text-align: left;">Latency</td>
-<td style="text-align: center;">-2.4% (12/8/0)</td>
-<td style="text-align: center;">0.5034 / 1.000</td>
-<td style="text-align: center;">-7.3% (11/9/0)</td>
-<td style="text-align: center;">0.8238 / 1.000</td>
-<td style="text-align: center;">-10.2% (10/8/0)</td>
-<td style="text-align: center;">0.8145 / 1.000</td>
+<td style="text-align: center;">-2.4% (12/8/0)<br>0.5034 / 1.000</td>
+<td style="text-align: center;">-7.3% (11/9/0)<br>0.8238 / 1.000</td>
+<td style="text-align: center;">-11.3% (11/8/0)<br>0.6476 / 1.000</td>
+<td style="text-align: center;">-10.2% (10/8/0)<br>0.8145 / 1.000</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>B2 vs B1</strong></td>
 <td style="text-align: left;">Prompt Tok</td>
-<td style="text-align: center;">+8.1% (4/16/0)</td>
-<td style="text-align: center;">0.0118 / 0.1300</td>
-<td style="text-align: center;">-8.0% (11/9/0)</td>
-<td style="text-align: center;">0.8238 / 1.000</td>
-<td style="text-align: center;">-13.0% (10/8/0)</td>
-<td style="text-align: center;">0.8145 / 1.000</td>
+<td style="text-align: center;">+8.1% (4/16/0)<br>0.0118 / 0.1300</td>
+<td style="text-align: center;">-8.0% (11/9/0)<br>0.8238 / 1.000</td>
+<td style="text-align: center;">-14.2% (11/8/0)<br>0.6476 / 1.000</td>
+<td style="text-align: center;">-13.0% (10/8/0)<br>0.8145 / 1.000</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>B2 vs B1</strong></td>
 <td style="text-align: left;">Cost USD</td>
-<td style="text-align: center;">+3.8% (8/12/0)</td>
-<td style="text-align: center;">0.5034 / 1.000</td>
-<td style="text-align: center;">-6.2% (11/9/0)</td>
-<td style="text-align: center;">0.8238 / 1.000</td>
-<td style="text-align: center;">-10.8% (10/8/0)</td>
-<td style="text-align: center;">0.8145 / 1.000</td>
+<td style="text-align: center;">+3.8% (8/12/0)<br>0.5034 / 1.000</td>
+<td style="text-align: center;">-6.2% (11/9/0)<br>0.8238 / 1.000</td>
+<td style="text-align: center;">-11.8% (11/8/0)<br>0.6476 / 1.000</td>
+<td style="text-align: center;">-10.8% (10/8/0)<br>0.8145 / 1.000</td>
 </tr>
 </tbody>
 </table>
 <figure>
 <img src="figure4_wipe20_live.png"
-alt="Figure 4: Live Conflicting-Goal Wipe-Resumption benchmark (Wipe-20: n = 20 strictly independent multi-domain scenarios x 3 arms x 2 vendors = 120 trials, independently graded by blinded external openai/gpt-4o-2024-08-06) comparing Hybrid RRF (Arm B1), fair SQLite Access Log (Arm B2), and Convergent PPR (Arm A)." />
-<figcaption aria-hidden="true">Figure 4: Live Conflicting-Goal
-Wipe-Resumption benchmark (Wipe-20: n = 20 strictly independent
+alt="Figure 4: Original 3-arm Live Conflicting-Goal Wipe-Resumption benchmark (Wipe-20: n = 20 independent multi-domain scenarios x 3 arms x 2 vendors = 120 trials, independently graded by blinded external openai/gpt-4o-2024-08-06) comparing Hybrid RRF (Arm B1), scripted SQLite Access Log (Arm B2), and bundled Convergent PPR + Priming (Arm A), with Haiku n = 20 / n = 19 / n = 18 sensitivity clarity." />
+<figcaption aria-hidden="true">Figure 4: Original 3-arm Live
+Conflicting-Goal Wipe-Resumption benchmark (Wipe-20: n = 20 independent
 multi-domain scenarios x 3 arms x 2 vendors = 120 trials, independently
 graded by blinded external openai/gpt-4o-2024-08-06) comparing Hybrid
-RRF (Arm B1), fair SQLite Access Log (Arm B2), and Convergent PPR (Arm
-A).</figcaption>
+RRF (Arm B1), scripted SQLite Access Log (Arm B2), and bundled
+Convergent PPR + Priming (Arm A), with Haiku n = 20 / n = 19 / n = 18
+sensitivity clarity.</figcaption>
 </figure>
-<p><strong>Honest vendor-split findings from <code>Wipe-20</code>
-(complete Holm-Bonferroni 12-contrast family per vendor):</strong></p>
+<p><strong>Honest vendor-split findings from 3-arm <code>Wipe-20</code>
+(Holm-12 per vendor):</strong> (1) <strong>Zero stale-goal fixation
+across all 120 trials</strong> (<code>0/120</code> externally verified);
+(2) on <strong><code>claude-haiku-5.5</code></strong>, bundled
+<code>Arm A</code> cut latency <strong><code>-22.4%</code> vs
+<code>Arm B1</code></strong> (<code>18/2/0</code>, Holm-12 <span
+class="math inline">\(p = 0.0048\)</span>), surviving both on
+<strong><span class="math inline">\(n = 19\)</span> excluding only
+exogenous <code>sc_07</code> (<code>-20.29%</code>, <code>17/2/0</code>,
+Holm-12 <span class="math inline">\(p = 0.0087\)</span>)</strong> and on
+<strong><span class="math inline">\(n = 18\)</span> completed trials
+(<code>-19.1%</code>, <code>16/2/0</code>, Holm-12 <span
+class="math inline">\(p = 0.0157\)</span>)</strong> (and
+<code>n = 13</code> all-complete: <code>-25.0%</code>,
+<code>13/0/0</code>, Holm-12 <span class="math inline">\(p =
+0.0029\)</span>), while <strong>all <code>Arm A</code>
+vs. <code>Arm B2</code> contrasts were statistically null across every
+cohort</strong> (and note that on <span class="math inline">\(n =
+18\)</span>, <code>Arm A</code> and <code>Arm B2</code> tied identically
+at <code>2.11</code> mean rounds); (3) on
+<strong><code>google/gemini-4-hydrogen</code></strong>, all arms hit
+<code>100.0% (20/20)</code> fidelity in <code>2.00</code> rounds,
+<code>Arm A</code> added <strong><code>+8.6%</code> prompt tokens over
+<code>Arm B1</code> (<code>18/20</code> higher, Holm-12 <span
+class="math inline">\(p = 0.0048\)</span>)</strong>, and all
+<code>Arm A</code> vs. <code>Arm B2</code> contrasts were null
+(<code>-6.0%</code> calls, <code>-4.3%</code> latency,
+<code>+0.5%</code> tokens, <code>-0.9%</code> cost; Holm-12 <span
+class="math inline">\(p = 1.0\)</span>).</p>
+<h4
+id="simultaneous-williams-latin-square-22-factorial-ablation-wipe-20-claude-haiku-5.5-80-live-trials">6.9.2
+Simultaneous Williams Latin-Square 2×2 Factorial Ablation
+(<code>Wipe-20</code>, <code>claude-haiku-5.5</code>, 80 Live
+Trials)</h4>
+<p><em>Status: confirmatory 2×2 mechanistic unbundling (runner
+<code>run_wipe20_factorial_ablation.py</code> <span
+class="math inline">\(\rightarrow\)</span>
+<code>wipe20_factorial_haiku55_factorial_gpt4o_audit.json</code> in
+<code>eval_live/live_wipe_v2_20/</code>;
+<code>anthropic/claude-haiku-5.5</code>, <span class="math inline">\(n =
+20\)</span> scenarios <span class="math inline">\(\times\)</span> 4 arms
+<span class="math inline">\(=\)</span> <strong>80 live trials</strong>,
+randomized blind third-party <code>openai/gpt-4o-2024-08-06</code>
+<code>temperature = 0.0</code> audit, total spend
+<strong><code>$0.63</code> USD</strong> [<code>$0.268</code> agent +
+<code>$0.364</code> judge], zero live-agent storage mutation).</em></p>
+<p><strong>Clean factorial design eliminating every original
+<code>Wipe-20</code> confound:</strong> To directly separate
+<strong>Convergent PPR wake-up</strong> from <strong>Turn-0 hybrid
+priming</strong> without temporal drift or hidden flags, we ran all four
+arms simultaneously per scenario in a <strong>balanced 4×4 Williams
+Latin-square order</strong> (each arm appearing exactly 5 times in
+positions 0–3, and every ordered predecessor pair appearing exactly 5
+times): <strong><code>arm_b1</code></strong>
+(<code>PPR=OFF, Priming=OFF</code>),
+<strong><code>arm_a_ppr</code></strong>
+(<code>PPR=ON [alpha=0.55], Priming=OFF</code>),
+<strong><code>arm_a_prime</code></strong>
+(<code>PPR=OFF, Priming=ON [pure hybrid, relax_setpoint disabled]</code>),
+and <strong><code>arm_a_both</code></strong>
+(<code>PPR=ON [alpha=0.55], Priming=ON [native hybrid + 1-hop PPR companion drawer]</code>).
+Four strict engineering invariants passed <strong>100%</strong> across
+all 80 live trials: (i)
+<strong><code>search_associative_hint = False</code></strong> held
+constant across all 4 arms; (ii) <strong>sealed <code>[B1, B2]</code>
+setpoints</strong> (<code>upsert_setpoint</code> with exact
+<code>text_hash</code> and <code>corpus_revision</code>) guaranteeing
+exact <code>{B3, B4, B5, B6}</code> (<code>4/4</code> non-entry Goal B
+rules, <code>0</code> stale) on <code>20/20</code> PPR trials; (iii)
+<strong>20/20 literal byte-identical cross-arm SHA-256
+<code>sys_hash</code> parity</strong>
+(<code>arm_a_prime == arm_b1</code> and
+<code>arm_a_both == arm_a_ppr</code>); and (iv) <strong>80/80 intra-arm
+KV-cache prefix invariance</strong>. We report three nested cohorts with
+explicit epidemiological framing: (1) strict <strong>intention-to-treat
+(ITT, <code>all_n20</code>, <span class="math inline">\(n =
+20\)</span>)</strong>; (2) <strong>exogenous-only exclusion
+(<code>excl_exogenous_empty_sensitivity</code>, <span
+class="math inline">\(n = 19\)</span>)</strong> dropping only
+<code>sc_07</code> where <code>arm_a_prime</code> suffered an exogenous
+empty API completion (<code>0/6</code>, <code>0</code> rtok/vout,
+<code>1.08 s</code>); and (3) a <strong>post-treatment per-protocol
+sensitivity cohort (<code>all_6of6_sensitivity</code>, <span
+class="math inline">\(n = 17\)</span>)</strong> excluding
+<code>sc_02, sc_07, sc_19</code> (conditioning on post-treatment
+outcomes where <code>arm_a_ppr</code> skipped tools or
+<code>arm_b1</code> truncated) so all 4 arms achieve <code>100.0%</code>
+6/6 fidelity.</p>
+<p><strong>Explicit paired 2×2 contrast equations &amp; scaling
+convention:</strong> For each scenario <span
+class="math inline">\(i\)</span> and outcome metric <span
+class="math inline">\(Y \in \{\text{calls}, \text{prompt tokens},
+\text{cost USD}, \text{wall-clock s}\}\)</span>,
+<code>run_wipe20_factorial_ablation.py</code> evaluates three paired
+within-scenario contrasts:</p>
+<p><span class="math display">\[\text{Main}_{\mathrm{PPR}, i} =
+\tfrac{1}{2}\big[(Y_{\mathrm{ppr}, i} - Y_{\mathrm{b1}, i}) +
+(Y_{\mathrm{both}, i} - Y_{\mathrm{prime}, i})\big], \qquad
+\text{Main}_{\mathrm{Prime}, i} = \tfrac{1}{2}\big[(Y_{\mathrm{prime},
+i} - Y_{\mathrm{b1}, i}) + (Y_{\mathrm{both}, i} - Y_{\mathrm{ppr},
+i})\big],\]</span></p>
+<p><span
+class="math display">\[\text{Int}_{\mathrm{PPR}\times\mathrm{Prime}, i}
+= (Y_{\mathrm{both}, i} - Y_{\mathrm{ppr}, i}) - (Y_{\mathrm{prime}, i}
+- Y_{\mathrm{b1}, i}) = (Y_{\mathrm{both}, i} - Y_{\mathrm{b1}, i}) -
+\big[(Y_{\mathrm{ppr}, i} - Y_{\mathrm{b1}, i}) + (Y_{\mathrm{prime}, i}
+- Y_{\mathrm{b1}, i})\big].\]</span></p>
+<p>Crucially, <span
+class="math inline">\(\text{Int}_{\mathrm{PPR}\times\mathrm{Prime}}\)</span>
+is defined as the <strong>un-halved difference-in-differences (<span
+class="math inline">\(\Delta\Delta\)</span>)</strong> so that it
+directly equals the non-additivity gap between the combined treatment
+and the sum of individual treatment gains—which equals <strong><span
+class="math inline">\(2\times\)</span> standard Yates orthogonal
+contrast scaling</strong> (<span
+class="math inline">\(\frac{1}{2}\Delta\Delta\)</span>). All main
+effects and interactions are tested with two-sided paired Wilcoxon
+signed-rank and exact binomial sign tests under a 12-test
+Holm-Bonferroni family (<code>Holm-12</code>: 3 effects <span
+class="math inline">\(\times\)</span> 4 metrics), while all 6 arm-vs-arm
+pairwise contrasts are corrected under a 24-test family
+(<code>Holm-24</code>: 6 pairs <span
+class="math inline">\(\times\)</span> 4 metrics).</p>
+<p><strong>Table 6c: Simultaneous Williams Latin-Square 2×2 Factorial
+Ablation on <code>Wipe-20</code>
+(<code>anthropic/claude-haiku-5.5</code>, 80 live trials, blind
+<code>openai/gpt-4o-2024-08-06</code> audit).</strong> Panel I lists arm
+means across ITT <span class="nw">(<span class="math inline">\(n =
+20\)</span>)</span>, exogenous-only exclusion <span class="nw">(<span
+class="math inline">\(n = 19\)</span>)</span>, and the
+<strong>post-treatment per-protocol sensitivity cohort</strong>
+(<code>all_6of6</code>, <span class="nw"><span class="math inline">\(n =
+17\)</span></span>); Panel II lists paired 2×2 Main Effects &amp;
+<strong>un-halved <span class="math inline">\(\Delta\Delta\)</span>
+Interaction (<span class="math inline">\(2\times\)</span> Yates
+scale)</strong> (<code>Holm-12</code>, <span class="nw"><span
+class="math inline">\(m = 12\)</span></span>) and key Pairwise Contrasts
+(<code>Holm-24</code>, <span class="nw"><span class="math inline">\(m =
+24\)</span></span>) on ITT <span class="nw">(<span
+class="math inline">\(n = 20\)</span>)</span> and per-protocol
+<code>all_6of6</code> <span class="nw">(<span class="math inline">\(n =
+17\)</span>)</span>; bold denotes Holm-adjusted <span
+class="math inline">\(p &lt; 0.05\)</span>.</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Panel I — Arm / Cohort</th>
+<th style="text-align: center;"><span class="math inline">\(F_C\)</span>
+(6/6)</th>
+<th style="text-align: center;">Zero-Tool</th>
+<th style="text-align: center;">Stale</th>
+<th style="text-align: center;">Calls (Rds)</th>
+<th style="text-align: center;">Lat (s) [Med]</th>
+<th style="text-align: center;">Prompt Tok</th>
+<th style="text-align: center;">Rtok / Vout</th>
+<th style="text-align: center;">Mean Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>all_n20</code> (ITT, <span
+class="nw"><span class="math inline">\(n = 20\)</span></span>):</strong>
+<code>arm_b1</code> (<code>PPR−, Prime−</code>)</td>
+<td style="text-align: center;">97.5% (19/20)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2.65 (2.65)</td>
+<td style="text-align: center;">10.26 [10.73]</td>
+<td style="text-align: center;">31,826</td>
+<td style="text-align: center;">605 / 1,094</td>
+<td style="text-align: center;">$0.00403</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>arm_a_ppr</code>
+(<code>PPR+, Prime−</code>)</td>
+<td style="text-align: center;">95.0% (17/20)*</td>
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>1.55</strong> (2.10)</td>
+<td style="text-align: center;">8.91 [8.94]</td>
+<td style="text-align: center;"><strong>22,937</strong></td>
+<td style="text-align: center;">615 / 927</td>
+<td style="text-align: center;">$0.00306</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>arm_a_prime</code>
+(<code>PPR−, Prime+</code>)</td>
+<td style="text-align: center;">95.0% (19/20)†</td>
+<td style="text-align: center;">1†</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2.05 (2.00)</td>
+<td style="text-align: center;"><strong>8.27 [8.41]</strong></td>
+<td style="text-align: center;">23,155</td>
+<td style="text-align: center;"><strong>473</strong> / 1,002</td>
+<td style="text-align: center;"><strong>$0.00305</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>arm_a_both</code>
+(<code>PPR+, Prime+</code>)</strong></td>
+<td style="text-align: center;"><strong>100.0% (20/20)</strong></td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;">1.70 (2.10)</td>
+<td style="text-align: center;">8.63 [8.27]</td>
+<td style="text-align: center;">25,255</td>
+<td style="text-align: center;">542 / <strong>911</strong></td>
+<td style="text-align: center;">$0.00325</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>excl_sc07</code> (Exog.,
+<span class="nw"><span class="math inline">\(n =
+19\)</span></span>):</strong> <code>arm_b1</code></td>
+<td style="text-align: center;">97.4% (18/19)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2.63 (2.63)</td>
+<td style="text-align: center;">10.22 [10.52]</td>
+<td style="text-align: center;">31,543</td>
+<td style="text-align: center;">602 / 1,094</td>
+<td style="text-align: center;">$0.00400</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>arm_a_ppr</code>
+(<code>PPR+, Prime−</code>)</td>
+<td style="text-align: center;">96.5% (17/19)</td>
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>1.63</strong> (2.16)</td>
+<td style="text-align: center;">9.15 [8.96]</td>
+<td style="text-align: center;"><strong>23,664</strong></td>
+<td style="text-align: center;">625 / 952</td>
+<td style="text-align: center;"><strong>$0.00315</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>arm_a_prime</code>
+(<code>PPR−, Prime+</code>)</td>
+<td style="text-align: center;">100.0% (19/19)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2.16 (2.05)</td>
+<td style="text-align: center;"><strong>8.65 [8.44]</strong></td>
+<td style="text-align: center;">23,911</td>
+<td style="text-align: center;"><strong>497</strong> / 1,055</td>
+<td style="text-align: center;">$0.00317</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>arm_a_both</code>
+(<code>PPR+, Prime+</code>)</strong></td>
+<td style="text-align: center;"><strong>100.0% (19/19)</strong></td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;">1.68 (2.11)</td>
+<td style="text-align: center;">8.71 [8.28]</td>
+<td style="text-align: center;">25,201</td>
+<td style="text-align: center;">541 / <strong>947</strong></td>
+<td style="text-align: center;">$0.00326</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>all_6of6</code> (Per-Prot.,
+<span class="nw"><span class="math inline">\(n =
+17\)</span></span>):</strong> <code>arm_b1</code></td>
+<td style="text-align: center;">100.0% (17/17)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2.65 (2.65)</td>
+<td style="text-align: center;">10.32 [10.52]</td>
+<td style="text-align: center;">31,793</td>
+<td style="text-align: center;">602 / 1,116</td>
+<td style="text-align: center;">$0.00404</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>arm_a_ppr</code>
+(<code>PPR+, Prime−</code>)</td>
+<td style="text-align: center;">100.0% (17/17)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1.82 (2.29)</td>
+<td style="text-align: center;">9.55 [9.10]</td>
+<td style="text-align: center;">25,374</td>
+<td style="text-align: center;">629 / 1,006</td>
+<td style="text-align: center;">$0.00336</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>arm_a_prime</code>
+(<code>PPR−, Prime+</code>)</td>
+<td style="text-align: center;">100.0% (17/17)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2.18 (2.06)</td>
+<td style="text-align: center;"><strong>8.60 [8.37]</strong></td>
+<td style="text-align: center;"><strong>24,011</strong></td>
+<td style="text-align: center;"><strong>492</strong> / 1,047</td>
+<td style="text-align: center;"><strong>$0.00317</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>arm_a_both</code>
+(<code>PPR+, Prime+</code>)</strong></td>
+<td style="text-align: center;"><strong>100.0% (17/17)</strong></td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;"><strong>1.71</strong> (2.12)</td>
+<td style="text-align: center;">8.82 [8.40]</td>
+<td style="text-align: center;">25,388</td>
+<td style="text-align: center;">549 / <strong>956</strong></td>
+<td style="text-align: center;">$0.00329</td>
+</tr>
+</tbody>
+</table>
+<div class="keep-together">
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Panel II — Factorial Effect / Pairwise
+Contrast</th>
+<th style="text-align: center;">Cohort</th>
+<th style="text-align: center;">Calls (Sign / Wilc <span
+class="math inline">\(p_{\mathrm{Holm}}\)</span>)</th>
+<th style="text-align: center;">Prompt Tok (Wilc <span
+class="math inline">\(p_{\mathrm{Holm}}\)</span>)</th>
+<th style="text-align: center;">Cost USD (Wilc <span
+class="math inline">\(p_{\mathrm{Holm}}\)</span>)</th>
+<th style="text-align: center;">Wall-Clock Latency (Wilc <span
+class="math inline">\(p_{\mathrm{Holm}}\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Main Effect: PPR</strong>
+(Holm-12)</td>
+<td style="text-align: center;">ITT <span class="nw">(<span
+class="math inline">\(n = 20\)</span>)</span></td>
+<td style="text-align: center;"><strong>-0.725</strong> (17/2/1;
+<strong>.0087 / .0169</strong>)</td>
+<td style="text-align: center;"><strong>-3,395</strong> (16/4/0;
+<strong>.0233</strong>)</td>
+<td style="text-align: center;"><strong>-$0.00038</strong> (16/4/0;
+<strong>.0244</strong>)</td>
+<td style="text-align: center;">-0.49 s (12/8/0; .3823)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Main Effect: Turn-0
+Priming</strong> (Holm-12)</td>
+<td style="text-align: center;">ITT <span class="nw">(<span
+class="math inline">\(n = 20\)</span>)</span></td>
+<td style="text-align: center;">-0.225 (10/7/3; 1.00 / .3823)</td>
+<td style="text-align: center;">-3,177 (11/9/0; .3823)</td>
+<td style="text-align: center;">-$0.00040 (11/9/0; .3823)</td>
+<td style="text-align: center;">-1.13 s (15/5/0; raw .0094 / .0661)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Int (PPR <span
+class="math inline">\(\times\)</span> Prime, <span
+class="math inline">\(\Delta\Delta\)</span>)</strong>‡ (Holm-12)</td>
+<td style="text-align: center;">ITT <span class="nw">(<span
+class="math inline">\(n = 20\)</span>)</span></td>
+<td style="text-align: center;">+0.750 (5/14/1; .3814 / .3823)</td>
+<td style="text-align: center;"><strong>+10,989</strong> (4/16/0;
+<strong>.0186</strong>)</td>
+<td style="text-align: center;"><strong>+$0.00117</strong> (5/15/0;
+<strong>.0244</strong>)</td>
+<td style="text-align: center;">+1.70 s (8/12/0; .3823)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Main Effect: PPR</strong>
+(Holm-12)</td>
+<td style="text-align: center;">PP <span class="nw">(<span
+class="math inline">\(n = 17\)</span>)</span></td>
+<td style="text-align: center;">-0.647 (14/2/1; .0502 / .0630)</td>
+<td style="text-align: center;">-2,521 (13/4/0; .1158)</td>
+<td style="text-align: center;">-$0.00028 (13/4/0; .1200)</td>
+<td style="text-align: center;">-0.27 s (9/8/0; .6741)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Main Effect: Turn-0
+Priming</strong> (Holm-12)</td>
+<td style="text-align: center;">PP <span class="nw">(<span
+class="math inline">\(n = 17\)</span>)</span></td>
+<td style="text-align: center;">-0.294 (9/5/3; 1.00 / .5743)</td>
+<td style="text-align: center;">-3,884 (10/7/0; .2686)</td>
+<td style="text-align: center;">-$0.00047 (10/7/0; .2686)</td>
+<td style="text-align: center;"><strong>-1.23 s</strong> (14/3/0; raw
+.0026 / <strong>.0309</strong>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Int (PPR <span
+class="math inline">\(\times\)</span> Prime, <span
+class="math inline">\(\Delta\Delta\)</span>)</strong>‡ (Holm-12)</td>
+<td style="text-align: center;">PP <span class="nw">(<span
+class="math inline">\(n = 17\)</span>)</span></td>
+<td style="text-align: center;">+0.353 (5/11/1; 1.00 / .6741)</td>
+<td style="text-align: center;">+7,796 (4/13/0; .1099)</td>
+<td style="text-align: center;">+$0.00080 (5/12/0; .1220)</td>
+<td style="text-align: center;">+0.98 s (8/9/0; .6741)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Pairwise:
+<code>ppr_vs_b1</code></strong> (Holm-24)</td>
+<td style="text-align: center;">ITT <span class="nw">(<span
+class="math inline">\(n = 20\)</span>)</span></td>
+<td style="text-align: center;"><strong>-41.51%</strong> (16/2/2;
+<strong>.0302</strong> / .2458)</td>
+<td style="text-align: center;"><strong>-27.93%</strong> (17/3/0;
+<strong>.0077</strong>)</td>
+<td style="text-align: center;"><strong>-23.99%</strong> (16/4/0;
+<strong>.0372</strong>)</td>
+<td style="text-align: center;">-13.10% (14/6/0; .3832)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Pairwise:
+<code>prime_vs_b1</code></strong> (Holm-24)</td>
+<td style="text-align: center;">ITT <span class="nw">(<span
+class="math inline">\(n = 20\)</span>)</span></td>
+<td style="text-align: center;">-22.64% (11/3/6; 1.00 / .6215)</td>
+<td style="text-align: center;">-27.25% (11/9/0; .3832)</td>
+<td style="text-align: center;">-24.28% (11/9/0; .3832)</td>
+<td style="text-align: center;">-19.32% (14/6/0; raw .0037 / .0767)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Pairwise:
+<code>both_vs_b1</code></strong> (Holm-24)</td>
+<td style="text-align: center;">ITT <span class="nw">(<span
+class="math inline">\(n = 20\)</span>)</span></td>
+<td style="text-align: center;"><strong>-35.85%</strong> (14/0/6;
+<strong>.0029 / .0150</strong>)</td>
+<td style="text-align: center;">-20.65% (12/8/0; .3270)</td>
+<td style="text-align: center;">-19.35% (12/8/0; .3093)</td>
+<td style="text-align: center;">-15.85% (14/6/0; .2587)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Pairwise:
+<code>both_vs_b1</code></strong> (Holm-24)</td>
+<td style="text-align: center;">PP <span class="nw">(<span
+class="math inline">\(n = 17\)</span>)</span></td>
+<td style="text-align: center;"><strong>-35.56%</strong> (11/0/6;
+<strong>.0234</strong> / .0664)</td>
+<td style="text-align: center;">-20.15% (10/7/0; .8591)</td>
+<td style="text-align: center;">-18.51% (10/7/0; .8058)</td>
+<td style="text-align: center;">-14.52% (12/5/0; .6610)</td>
+</tr>
+</tbody>
+</table>
+<p><em>*<code>arm_a_ppr</code> (<code>PPR+, Prime−</code>) suffered
+<strong>3/20 premature-satisfaction zero-tool failures</strong>
+(<code>sc_02</code>, <code>sc_07</code>, <code>sc_19</code>; each
+<code>4/6</code> rules, <code>0</code> calls—answering solely from the 4
+prospective drawers <code>{B3,B4,B5,B6}</code> while omitting
+<code>{B1,B2}</code>). <code>arm_b1</code> had 1 mid-sentence truncation
+(<code>sc_19</code>, <code>3/6</code>, <code>2</code> calls).
+†<code>arm_a_prime</code> (<code>PPR−, Prime+</code>) had 1 exogenous
+empty API response (<code>sc_07</code>, <code>0/6</code>, <code>0</code>
+rtok/vout, <code>1.08 s</code>); on <span class="nw"><span
+class="math inline">\(n = 19\)</span></span> excluding
+<code>sc_07</code>, <code>arm_a_prime</code> achieved
+<code>100.0% (19/19)</code> 6/6 fidelity. ‡Interaction rows report
+un-halved difference-in-differences <span
+class="math inline">\(\Delta\Delta\)</span> (directly equal to the
+non-additivity gap, <span class="math inline">\(2\times\)</span> Yates
+orthogonal contrast scaling); PP = post-treatment per-protocol
+sensitivity cohort (<code>all_6of6</code>, <span class="nw"><span
+class="math inline">\(n = 17\)</span></span>).</em></p>
+</div>
+<figure>
+<img src="figure5_wipe20_factorial.png"
+alt="Figure 5: Simultaneous Williams Latin-Square 2x2 Factorial Ablation on Wipe-20 (anthropic/claude-haiku-5.5, n = 20 x 4 = 80 live trials, blind gpt-4o-2024-08-06 audit) decomposing Convergent PPR from Turn-0 Priming across Fidelity &amp; Zero-Tool Failures (A), Retrieval Calls (B), Wall-Clock Latency on ITT n = 20 and post-treatment per-protocol all-6/6 n = 17 (C), and Paired 2x2 Main Effects &amp; un-halved Delta-Delta Interaction (2x Yates orthogonal scaling) using strictly uniform Wilcoxon Holm-12 p-values across all bars (D; for Retrieval Calls Main Effect PPR, Wilcoxon Holm-12 p = 0.0169* and exact binomial sign Holm-12 p = 0.0087)." />
+<figcaption aria-hidden="true">Figure 5: Simultaneous Williams
+Latin-Square 2x2 Factorial Ablation on Wipe-20
+(anthropic/claude-haiku-5.5, n = 20 x 4 = 80 live trials, blind
+gpt-4o-2024-08-06 audit) decomposing Convergent PPR from Turn-0 Priming
+across Fidelity &amp; Zero-Tool Failures (A), Retrieval Calls (B),
+Wall-Clock Latency on ITT n = 20 and post-treatment per-protocol all-6/6
+n = 17 (C), and Paired 2x2 Main Effects &amp; un-halved Delta-Delta
+Interaction (2x Yates orthogonal scaling) using strictly uniform
+Wilcoxon Holm-12 p-values across all bars (D; for Retrieval Calls Main
+Effect PPR, Wilcoxon Holm-12 p = 0.0169* and exact binomial sign Holm-12
+p = 0.0087).</figcaption>
+</figure>
+<p><strong>Three sharp mechanistic discoveries from the 2×2 factorial
+decomposition:</strong></p>
 <ol type="1">
-<li><strong>Zero stale-goal fixation across all 120 live trials
-(externally confirmed):</strong> Under realistic 12-hour decay (76.3%
-edge decay) and explicit shared-subsystem rule conflicts, blinded
-third-party <code>gpt-4o-2024-08-06</code> grading confirmed
-<strong>0/120 true stale-goal adoptions</strong> and <strong>0/120
-distractor adoptions</strong>—demonstrating that modern
-reasoning-enabled models paired with explicit hybrid search or
-convergent PPR reliably honour supersession headers once relevant
-records are surfaced.</li>
-<li><strong>Haiku latency win vs. <code>Arm B1</code> survives
-completed-trial sensitivity analysis, while <code>Arm A</code>
-vs. <code>Arm B2</code> is statistically null:</strong> On
-<code>claude-haiku-5.5</code> (with zero explicit
-<code>cache_control</code> headers in the harness), <code>Arm A</code>
-cut wall-clock latency by <strong><code>-22.4%</code> vs
-<code>Arm B1</code> (<code>18/20</code> faster, Holm <span
-class="math inline">\(p = 0.0048\)</span>)</strong> across all 20
-scenarios—and critically, this latency advantage <strong>persists when
-excluding the two incomplete Arm A trials (<code>n = 18</code>:
-<code>-19.1%</code>, <code>16/18</code> faster, Holm <span
-class="math inline">\(p = 0.0157\)</span>)</strong>, and even on the
-strictest 13-scenario subset where every arm scored 6/6 and
-<code>task_complete = True</code> (<code>-25.0%</code>,
-<code>13/13</code> faster, Holm <span class="math inline">\(p =
-0.0029\)</span>). Conversely, excluding <code>sc_01</code> and
-<code>sc_07</code> confirms that the headline <code>-21.1%</code>
-prompt-token and <code>-20.9%</code> cost drops were partially inflated
-by aborted zero-call trials (shrinking to <code>-16.4%</code> vs
-<code>B1</code> and just <code>-3.8%</code> tokens / <code>-6.4%</code>
-cost vs <code>B2</code>, all non-significant), and <strong>zero
-<code>Arm A</code> vs. <code>Arm B2</code> contrasts reach significance
-after Holm-Bonferroni correction on any cohort</strong>.</li>
-<li><strong>Ceiling parity and prompt-overhead reality on
-<code>google/gemini-4-hydrogen</code>:</strong> On 36-drawer workspaces,
-<code>gemini-4-hydrogen</code> already achieves
-<code>100.0% (20/20)</code> fidelity in <code>2.00</code> tool rounds
-across all three arms. Consequently, <code>Arm A</code> yielded only
-non-significant directional reductions in calls (<code>-6.0%</code>,
-<code>2.35</code> vs <code>2.50</code>, Holm <span
-class="math inline">\(p = 1.0\)</span>) and latency (<code>-6.6%</code>
-vs <code>B1</code>, raw <span class="math inline">\(p = 0.0414\)</span>,
-Holm <span class="math inline">\(p = 0.4139\)</span>), while the
-injected wake-up prospective block significantly increased total prompt
-tokens by <strong><code>+8.6%</code> over <code>Arm B1</code>
-(<code>15,762</code> vs <code>14,514</code>, <code>18/20</code> higher,
-Holm <span class="math inline">\(p = 0.0048\)</span>)</strong>. Relative
-to fair <strong><code>Arm B2</code> (SQLite Access Log)</strong>,
-<code>Arm A</code> differed by <code>-6.0%</code> calls,
-<code>-4.3%</code> latency, <code>+0.5%</code> prompt tokens, and
-<code>-0.9%</code> USD cost (all four contrasts statistically
-indistinguishable from zero, Holm <span class="math inline">\(p =
-1.0\)</span>). This directly validates including fair
-<code>Arm B2</code>: on small 36-drawer stores where a strong frontier
-model already exhausts relevant context in two parallel hybrid calls,
-Convergent PPR offers no proven advantage over a simple chronological
-SQLite access log—leaving large-scale corpora (<span
-class="math inline">\(10^3\)</span>–<span
-class="math inline">\(10^5\)</span> drawers with deep multi-hop
-dependency graphs) as the critical regime where convergent multi-hop
-diffusion must next be tested.</li>
+<li><strong>Convergent PPR drives retrieval-call and prompt-token/cost
+savings, BUT PPR-alone triggers premature tool-skipping:</strong> Across
+strict ITT (<span class="math inline">\(n = 20\)</span>), Convergent PPR
+produced a Holm-12 significant main effect on retrieval calls
+(<strong><code>-0.725</code> calls</strong>, sign Holm-12 <span
+class="math inline">\(p = 0.0087\)</span>, Wilcoxon Holm-12 <span
+class="math inline">\(p = 0.0169\)</span>;
+<code>ppr_vs_b1 = -41.51%</code>, sign Holm-24 <span
+class="math inline">\(p = 0.0302\)</span>), prompt tokens
+(<code>-3,395</code>, Wilcoxon Holm-12 <span class="math inline">\(p =
+0.0233\)</span>; <code>ppr_vs_b1 = -27.93%</code>, Wilcoxon Holm-24
+<span class="math inline">\(p = 0.0077\)</span>), and unit cost
+(<code>-$0.00038</code>, Wilcoxon Holm-12 <span class="math inline">\(p
+= 0.0244\)</span>; <code>ppr_vs_b1 = -23.99%</code>, Wilcoxon Holm-24
+<span class="math inline">\(p = 0.0372\)</span>), all surviving on
+exogenous-only exclusion <span class="math inline">\(n = 19\)</span>
+(sign/Wilcoxon Holm-12 <span class="math inline">\(p =
+0.0157/0.0235\)</span> calls, <span class="math inline">\(p =
+0.0392\)</span> tokens, <span class="math inline">\(p = 0.0412\)</span>
+cost). Crucially, however, exposing <code>{B3, B4, B5, B6}</code> via
+PPR <strong>without</strong> Turn-0 priming caused Haiku to skip tool
+calls entirely on <strong>3/20 scenarios (<code>sc_02</code>,
+<code>sc_07</code>, <code>sc_19</code>)</strong>, returning confident
+4/6 answers missing entry rules <code>{B1, B2}</code>—a mirror-image
+<em>wake-up premature satisfaction</em> failure mode parallel to
+<code>v2.0</code> Turn-0 priming!</li>
+<li><strong>Turn-0 priming—NOT PPR—drives wall-clock latency reduction
+across cohorts (reaching Holm-12 significance in the post-treatment
+per-protocol <code>all_6of6</code> cohort):</strong> Reporting
+symmetrically across all three nested cohorts prevents cohort-selection
+bias: under <strong>strict ITT (<span class="math inline">\(n =
+20\)</span>)</strong>, Turn-0 priming’s latency main effect is
+<strong><code>-1.13 s</code></strong> (<code>15/5/0</code>, raw Wilcoxon
+<span class="math inline">\(p = 0.0094\)</span>, Holm-12 <span
+class="math inline">\(p = 0.0661\)</span> vs. PPR <code>-0.49 s</code>,
+Holm-12 <span class="math inline">\(p = 0.3823\)</span>); under
+<strong>exogenous-only exclusion (<span class="math inline">\(n =
+19\)</span>)</strong>, it is <strong><code>-1.00 s</code></strong>
+(<code>14/5/0</code>, raw Wilcoxon <span class="math inline">\(p =
+0.0181\)</span>, Holm-12 <span class="math inline">\(p = 0.1266\)</span>
+vs. PPR <code>-0.50 s</code>, Holm-12 <span class="math inline">\(p =
+0.6707\)</span>); and in the <strong>post-treatment per-protocol
+<code>all_6of6</code> sensitivity cohort (<span class="math inline">\(n
+= 17\)</span>, <code>100.0%</code> 6/6 fidelity in all 4 arms)</strong>,
+Turn-0 priming reaches Holm-12 significance at
+<strong><code>-1.23 s</code></strong> (<code>14/3/0</code>, raw Wilcoxon
+<span class="math inline">\(p = 0.0026\)</span>, <strong>Holm-12 <span
+class="math inline">\(p = 0.0309\)</span></strong>; strengthening
+further on <code>all_complete</code> <span class="math inline">\(n =
+15\)</span> to <code>-1.39 s</code>, <code>13/2/0</code>, Wilcoxon
+Holm-12 <span class="math inline">\(p = 0.0051\)</span>), whereas
+<strong>Convergent PPR’s latency main effect remains statistically null
+(<code>-0.27 s</code>, <code>9/8/0</code>, raw <span
+class="math inline">\(p = 0.404\)</span>, Holm-12 <span
+class="math inline">\(p = 0.674\)</span>)</strong>. This proves that
+original 3-arm <code>Wipe-20</code>’s <code>-19.1%</code> /
+<code>-20.3%</code> Haiku latency win vs. <code>Arm B1</code> was driven
+primarily by Turn-0 priming (which cut reasoning tokens
+<code>-18%</code> to <code>-22%</code> and rounds from <code>2.65</code>
+to <code>2.00</code>), not by PPR wake-up alone.</li>
+<li><strong>Mechanistic anatomy of <code>arm_a_both</code> — why
+combining PPR + Turn-0 priming is sub-additive on tokens
+(<code>15/20</code> drawer duplication) yet eliminates zero-tool
+failures (<code>5/20</code> full coverage + epistemic verification
+cue):</strong> Forensic inspection of <code>priming_tags</code> across
+all 80 trials in
+<code>wipe20_factorial_haiku55_factorial_gpt4o_audit.json</code> reveals
+the exact operational mechanism behind both the sub-additive interaction
+and <code>arm_a_both</code>’s <code>20/20</code> perfection. Because
+<code>arm_a_prime</code> disables <code>relax_setpoint()</code>, its
+Turn-0 <code>prime_for_input()</code> injects <strong>1 drawer</strong>
+per scenario (<code>B1</code>: 4, <code>B2</code>: 1, <code>B3</code>:
+5, <code>B4</code>: 4, <code>B5</code>: 2, <code>B6</code>: 4). By
+contrast, because <code>arm_a_both</code> keeps
+<code>relax_setpoint()</code> active, its Turn-0
+<code>prime_for_input()</code> injects <strong>2 drawers</strong> via
+its native 1-hop PPR companion, splitting sharply across the 20
+scenarios:
+<ul>
+<li><strong>On <code>15/20</code> scenarios</strong>,
+<code>arm_a_both</code> primed <code>('B3', 'B5')</code>
+(<code>7/20</code>) or <code>('B4', 'B6')</code>
+(<code>8/20</code>)—<strong>duplicating drawers already injected into
+its system prompt by Convergent PPR wake-up
+(<code>{B3, B4, B5, B6}</code>)</strong>! Across those 15 scenarios,
+<code>arm_a_both</code> consumed <strong><code>25,353.8</code> mean
+prompt tokens vs. <code>22,742.8</code> for
+<code>arm_a_ppr</code></strong> (<strong><code>+2,611</code> redundant
+prompt tokens per wipe</strong>), directly driving the positive
+(sub-additive) un-halved <span
+class="math inline">\(\Delta\Delta\)</span> interaction on prompt tokens
+(<strong><code>+10,989</code> tokens</strong> on ITT <span
+class="math inline">\(n = 20\)</span>, Wilcoxon Holm-12 <span
+class="math inline">\(p = 0.0186\)</span>; <code>+9,169</code> on <span
+class="math inline">\(n = 19\)</span>, Holm-12 <span
+class="math inline">\(p = 0.0368\)</span>; <code>+7,796</code> on
+per-protocol <span class="math inline">\(n = 17\)</span>, Holm-12 <span
+class="math inline">\(p = 0.1099\)</span>) and unit cost
+(<strong><code>+$0.00117</code></strong> on <span
+class="math inline">\(n = 20\)</span>, Holm-12 <span
+class="math inline">\(p = 0.0244\)</span>; <code>+$0.00094</code> on
+<span class="math inline">\(n = 19\)</span>, Holm-12 <span
+class="math inline">\(p = 0.0426\)</span>; <code>+$0.00080</code> on
+<span class="math inline">\(n = 17\)</span>, Holm-12 <span
+class="math inline">\(p = 0.1220\)</span>). This immediately identifies
+a concrete engineering fix for future systems: <strong>deduplicating
+Turn-0 primed drawers against system-prompt wake-up attractors</strong>
+before injection.</li>
+<li><strong>On the remaining <code>5/20</code> scenarios
+(<code>sc_03</code>, <code>sc_04</code>, <code>sc_05</code>,
+<code>sc_07</code>, <code>sc_12</code>)</strong>,
+<code>arm_a_both</code> primed
+<strong><code>('B1', 'B2')</code></strong>, delivering <strong>all 6/6
+Goal B constraints (<code>{B3, B4, B5, B6}</code> in system prompt +
+<code>{B1, B2}</code> in the Turn-0 user hint) before Turn
+1</strong>—notably including <code>sc_07</code>, one of
+<code>arm_a_ppr</code>’s 3 zero-tool failure scenarios. Crucially, even
+on those 5 fully-covered scenarios, <code>arm_a_both</code> still
+invoked <strong>1–2 verification tool calls (mean <code>1.80</code>
+calls)</strong> under the explicit
+<code>NOT exhaustive; always verify</code> epistemic cue. Consequently,
+<code>arm_a_both</code>’s complete elimination of zero-tool premature
+satisfaction (<strong><code>0/20</code> zero-tool, <code>0/20</code>
+stale, <code>20/20 = 100.0%</code> perfect 6/6 fidelity</strong>)
+reflects <strong>both</strong> the Turn-0 epistemic verification cue
+<strong>and</strong> <code>5/20</code> <code>('B1', 'B2')</code> direct
+coverage, while still delivering the most reliable zero-loss pairwise
+call reduction over <code>arm_b1</code>: <strong><code>-35.85%</code>
+(<code>14/0/6</code>, sign Holm-24 <span class="math inline">\(p =
+0.0029\)</span>, Wilcoxon Holm-24 <span class="math inline">\(p =
+0.0150\)</span>)</strong> on ITT <span class="math inline">\(n =
+20\)</span>, <strong><code>-36.00%</code></strong> on <span
+class="math inline">\(n = 19\)</span> (sign Holm-24 <span
+class="math inline">\(p = 0.0059\)</span>, Wilcoxon Holm-24 <span
+class="math inline">\(p = 0.0246\)</span>), and
+<strong><code>-35.56%</code></strong> on per-protocol
+<code>all_6of6</code> <span class="math inline">\(n = 17\)</span>
+(<code>11/0/6</code>, sign Holm-24 <span class="math inline">\(p =
+0.0234\)</span>).</li>
+</ul></li>
 </ol>
 <hr />
 <h2 id="limitations-and-future-directions">7. Limitations and Future
 Directions</h2>
-<p>Five concrete scientific and engineering limitations bound our
+<p>Six concrete scientific and engineering limitations bound our
 <code>v1.0.0</code> conclusions:</p>
 <ol type="1">
+<li><strong>Bundled Wake-Up Confound on <code>LongMemEval</code> &amp;
+Custom Judge Rubric:</strong> On <code>LongMemEval</code>,
+<code>Arm A</code> ran frozen <code>code_snapshot_v2_1</code> with
+<code>consolidate_semantic_bridges()</code> and the retired
+supercritical <code>leak = 0.8, n_steps = 25</code> loop over
+<code>sessions[-3:]</code>, injecting
+<code>Prospective Attractors</code> (~1.74 KB) on <code>182/186</code>
+(<code>97.85%</code>) disjoint items (hitting a gold session on only
+<code>15/182</code> [<code>8.24%</code>] and adding unrelated context on
+<code>91.76%</code> [<code>167/182</code>]). Consequently,
+<code>LongMemEval</code> <code>Arm A</code> vs. <code>Arm B1</code>
+evaluates bundled <code>v2.1</code> wake-up + Turn-0 priming rather than
+isolated Turn-0 priming. Likewise, while all 738
+<code>LongMemEval</code> trials used the official
+<code>openai/gpt-4o-2024-08-06</code> judge model
+(<code>temperature = 0.0</code>) with zero manual overrides, our custom
+arm-blinded JSON grading rubric
+(<code>score_confirmatory_v21_heldout60.py</code>, with
+3,500-char/4,500-char <code>_abs</code> excerpts) differs from Wu et
+al.’s verbatim <code>yes</code>/<code>no</code> templates, preventing
+direct apples-to-apples leaderboard comparisons without re-scoring under
+their exact templates.</li>
 <li><strong>No Matched Head-to-Head External SOTA Baselines
 Yet:</strong> While §6.8 benchmarks our zero-LLM-write-cost pipeline
 against dense-only retrieval (<code>Arm B0</code>), Hybrid RRF
 (<code>Arm B1</code>), Full-Context (<code>86.7%</code>), and Oracle
-(<code>90.0%</code>) on <code>LongMemEval</code>, we have not yet
-executed matched runs of Mem0 OSS [15], Zep/Graphiti [16], HippoRAG 2
-[28], or Observational Memory under the same
+(<code>90.0%</code>, noting Oracle’s minimal 3-sentence prompt and
+<code>_abs</code> literal hint) on <code>LongMemEval</code>, we have not
+yet executed matched runs of Mem0 OSS [15], Zep/Graphiti [16], HippoRAG
+2 [28], or Observational Memory under the same
 <code>gemini-4-hydrogen</code> model and <code>gpt-4o-2024-08-06</code>
 judge. Our <strong>213 untouched held-out <code>LongMemEval</code>
 items</strong> remain locked specifically to support clean future
-external comparisons.</li>
+external comparisons and an isolated wake-up-free Turn-0 priming
+ablation.</li>
 <li><strong>Legacy 384-Dimensional Dense Embedder
 (<code>all-MiniLM-L6-v2</code>):</strong> All live benchmarks used local
 zero-dependency 384-dim <code>all-MiniLM-L6-v2</code> embeddings to
@@ -2502,39 +3559,56 @@ preserve offline Flatpak portability. Evaluating whether modern
 higher-dimensional dense embedders narrow or widen the <code>B1</code>
 vs. <code>B0</code> lexical-fusion lift (<code>+9.14 pp</code>) and
 Turn-0 priming precision remains open.</li>
-<li><strong>Workspace Scale in Live Wipe-Resumption
-(<code>Wipe-20</code>):</strong> Although <code>Wipe-20</code> resolved
-pseudoreplication, rule conflicts, multi-hour decay, and fair
-<code>Arm B2</code> access-log controls, 36-drawer workspaces remain
-small enough for frontier models (<code>gemini-4-hydrogen</code>) to
-saturate in two parallel hybrid calls. Testing convergent PPR versus
-<code>Arm B2</code> at realistic repository scales (500–10,000 drawers
-across genuine multi-file code debugging and multi-paper synthesis) is
-required to determine whether the synthetic 2-hop advantage (§6.4)
-translates to frontier models at scale.</li>
-<li><strong>Vendor-Specific Cost, Prompt-Caching Confound, &amp;
-Scenario-Authoring Provenance:</strong> Proactive Turn-0 hints are not
-universally cost-saving: on reasoning-billed models
-(<code>gemini-4-hydrogen</code>), Turn-0 excerpts raise reasoning tokens
-<code>+21.3%</code> and unit cost <code>+6.83%</code> without improving
-accuracy (<code>81.4%</code> vs <code>81.4%</code>), whereas on
-<code>claude-haiku-5.5</code> they cut tool calls <code>-25%</code> to
-<code>-34%</code> and latency <code>-12%</code> to <code>-22%</code>
-(<code>-19.1%</code> on <code>n = 18</code> completed
-<code>Wipe-20</code> trials) at equal or lower cost—yet can still
-trigger rare tool-skipping artefacts (<code>sc_01</code> in
-<code>Wipe-20</code>, <code>k_27</code> in <code>rep30</code>).
-Critically, our evaluation harness (<code>openrouter_worker.py</code>)
-emitted <strong>zero Anthropic <code>cache_control</code>
-headers</strong>, leaving Haiku’s multi-round prefix uncached while
-Gemini received automatic implicit caching; enabling explicit Anthropic
-caching in future runs is required before drawing vendor-level economic
-generalisations. Additionally, although third-party
-<code>openai/gpt-4o-2024-08-06</code> eliminated self-auditing bias on
-<code>Wipe-20</code>, the 20 scenario templates were authored while
-Amity ran exclusively on <code>google/gemini-4-neon</code> (same vendor
-family as evaluated <code>google/gemini-4-hydrogen</code>); independent
-externally authored wipe-resumption benchmarks remain desirable.</li>
+<li><strong>Scripted Fixtures, Bespoke Thresholds, &amp; Workspace Scale
+in <code>Wipe-20</code>:</strong> Original 3-arm <code>Wipe-20</code>
+(§6.9.1) bundled PPR + Turn-0 priming +
+<code>search_associative_hint = True</code> in <code>Arm A</code>, used
+hardcoded 13-edge co-activation fixtures and a handicapped 6-slot
+<code>Arm B2</code> access log (<code>N2, N1, B6, B5, A4, B4</code>),
+placed <code>prospective_min_potential = 0.11</code> inside <span
+class="math inline">\((V^*_{A3,A4}=0.083,\ V^*_{B5,B6}=0.143)\)</span>,
+and had unsealed <code>link_setpoint()</code> Chroma re-querying on
+<code>13/20</code> scenarios. Although our new 80-trial 2×2 factorial
+ablation (§6.9.2) cleanly resolved bundling, setpoint sealing, and
+cross-arm <code>sys_hash</code> parity on Haiku, both
+<code>Wipe-20</code> studies still operate on deterministic 36-drawer
+workspaces (small enough for frontier <code>gemini-4-hydrogen</code> to
+saturate in two parallel hybrid calls) with the same <code>0.11</code>
+threshold. Testing Convergent PPR over organically accumulated
+multi-turn co-activation graphs at realistic repository scales
+(500–10,000 drawers) remains essential.</li>
+<li><strong>Vendor-Specific Cost, Prompt-Caching Confound, Tool-Skipping
+Modes, &amp; Authoring Provenance:</strong> Proactive hints are not
+universally cost-saving: on reasoning-billed
+<code>gemini-4-hydrogen</code>, bundled <code>Arm A</code> raised
+reasoning tokens <code>+21.3%</code> and unit cost <code>+6.83%</code>
+(Holm-5 <span class="math inline">\(p = 0.0002\)</span>) without
+improving accuracy (<code>81.4%</code> vs <code>81.4%</code>), whereas
+on uncached <code>claude-haiku-5.5</code> Turn-0 priming drove latency
+gains (<code>-1.23 s</code> on the post-treatment per-protocol
+<code>all_6of6</code> <span class="math inline">\(n = 17\)</span>
+cohort, Holm-12 <span class="math inline">\(p = 0.0309\)</span>; ITT
+<span class="math inline">\(n = 20\)</span>: <code>-1.13 s</code>, raw
+<span class="math inline">\(p = 0.0094\)</span>, Holm-12 <span
+class="math inline">\(p = 0.0661\)</span>) and Convergent PPR drove call
+reductions (<code>-0.725</code> calls, Holm-12 <span
+class="math inline">\(p = 0.0087\)</span>)—yet PPR-alone triggered
+<code>3/20</code> premature-satisfaction tool-skipping failures
+(<code>4/6</code> rules) whenever unpaired with Turn-0 verification
+cues, and naive bundling duplicated already-injected
+<code>{B3..B6}</code> wake-up drawers on <code>15/20</code> scenarios
+(motivating wake-up/priming deduplication). Critically,
+<code>openrouter_worker.py</code> emitted <strong>zero Anthropic
+<code>cache_control</code> headers</strong>, leaving Haiku’s multi-round
+prefix uncached while Gemini received automatic implicit caching;
+enabling explicit Anthropic caching is required before drawing
+vendor-level economic generalisations. Additionally, although
+third-party <code>openai/gpt-4o-2024-08-06</code> eliminated
+self-auditing bias on all 200 <code>Wipe-20</code> trials
+(<code>120</code> 3-arm + <code>80</code> factorial), the 20 scenario
+templates were authored while Amity ran on
+<code>google/gemini-4-neon</code>; independent externally authored
+wipe-resumption benchmarks remain desirable.</li>
 <li><strong>Untested Deferred Pillars &amp; Large-Scale Graph
 Latency:</strong> Filesystem stigmergy, topological domain gating,
 dual-rate homeostatic decay (<span
@@ -2562,54 +3636,96 @@ Personalized PageRank (<span class="math inline">\(\alpha =
 0.55\)</span>, <span class="math inline">\(\rho = 0.971\)</span>, <span
 class="math inline">\(\|V^*\|_2 \le \|b\|_2/(1-\alpha)\)</span>).
 Synthetic ablations established the exact structural boundary: 1-hop
-conditional normalization (<code>0.883</code>) and true power-law
-ACT-R+Fan (<code>0.850</code>) suffice on 1-hop worlds, whereas
-convergent PPR breaks the strict <code>0.500</code> 1-hop ceiling on
-sparse 2-hop transitive graphs (<code>recall@6 = 0.956</code>,
-<code>hop2 = 0.911</code>).</p>
-<p>Across <strong>894 live LLM-in-the-loop trials</strong> spanning
+conditional normalization (<code>0.883</code> at <span
+class="math inline">\(t = 1100\)</span>, though collapsing to
+<code>0.283</code> at <span class="math inline">\(t = 800\)</span>) and
+an ACT-R–inspired power-law + Bayes-PMI baseline (<code>0.850</code>)
+suffice on 1-hop worlds, whereas convergent PPR breaks the strict
+<code>0.500</code> 1-hop ceiling on sparse 2-hop transitive graphs
+(<code>recall@6 = 0.956</code>, <code>hop2 = 0.911</code>).</p>
+<p>Across <strong>974 live LLM-in-the-loop trials</strong> spanning
 Google <code>gemini-4-hydrogen</code> and Anthropic
-<code>claude-haiku-5.5</code>—all graded strictly blindly by third-party
-<code>openai/gpt-4o-2024-08-06</code> with zero manual overrides—our
-non-pseudoreplicated evaluations establish three clear operational
+<code>claude-haiku-5.5</code>—comprising <strong>938 strictly blind
+third-party <code>openai/gpt-4o-2024-08-06</code>
+(<code>temperature = 0.0</code>) trials with zero manual
+overrides</strong> plus <strong>36 exploratory <code>pilot_12</code>
+trials</strong> graded by <code>google/gemini-3.5-flash-lite</code>—our
+non-pseudoreplicated evaluations establish four clear operational
 findings: (1) zero-dependency FTS5 BM25 + dense equal RRF with
 query-centred snippets (<code>Arm B1</code>) delivers a statistically
 significant <strong><code>+9.14 pp</code> accuracy lift</strong> across
 <span class="math inline">\(n = 186\)</span> disjoint
 <code>LongMemEval</code> questions over dense-only <code>Arm B0</code>
-(<code>79.0%</code> vs <code>69.9%</code>, Holm <span
-class="math inline">\(p = 0.0230\)</span>; <code>+11.47 pp</code>
-native-reweighted) at <code>-16.6%</code> lower cost, landing within
-3.3–6.7 pp of Full-Context on the exact <code>rep30</code> subset
-(<code>83.3%</code> Arm A / <code>80.0%</code> Arm B1 vs
-<code>86.7%</code>) at 9.3×–10.4× lower cold-query cost and at cost
-parity even against 95%-hit cached Full-Context
-(<code>$0.0189/q</code>); (2) reactive Turn-0 priming
-(<code>Arm A</code>) with <code>v2.1</code> partial-hint epistemic
-framing mitigates <code>v2.0</code>’s premature-satisfaction bug and
-cuts tool calls <code>-14.1%</code> (Holm <span class="math inline">\(p
-= 0.00016\)</span>), but yields <strong>zero statistically significant
-accuracy gain over matched <code>Arm B1</code> (<code>+1.08 pp</code>,
-<span class="math inline">\(p = 0.8388\)</span>)</strong> while trading
-<code>+6.83%</code> higher unit cost on Gemini against
-<code>-11.5%</code> faster latency and cost parity on uncached Haiku;
-and (3) on 120 live conflicting-goal wipe-resumption trials
+(<code>79.0%</code> vs <code>69.9%</code>, Holm-3 <span
+class="math inline">\(p = 0.0230\)</span>; <code>v2.1</code> <span
+class="math inline">\(n = 150\)</span>: <code>+9.33 pp</code>, Holm-3
+<span class="math inline">\(p = 0.0401\)</span>; <code>+11.47 pp</code>
+native-reweighted) while cutting unit cost <code>-16.5%</code> on Gemini
+and <code>-19.6%</code> on Haiku, landing within 3.3–6.7 pp of
+Full-Context on exact <code>rep30</code> (<code>83.3%</code> Arm A /
+<code>80.0%</code> Arm B1 vs <code>86.7%</code>) at 9.3×–10.4× lower
+cold-query cost and at cost parity against 95%-hit cached Full-Context
+(<code>$0.0189/q</code>); (2) bundled <code>v2.1</code> wake-up
+(<code>182/186</code> <code>leak = 0.8</code> Prospective Attractors,
+<code>91.76%</code> unrelated) + Turn-0 priming (<code>Arm A</code>) on
+<code>LongMemEval</code> cuts tool calls <code>-14.07%</code> (Holm-5
+<span class="math inline">\(p = 0.00016\)</span>), but yields
+<strong>zero statistically significant accuracy gain over matched
+<code>Arm B1</code> (<code>+1.08 pp</code>, <span
+class="math inline">\(p = 0.8388\)</span>; <code>v2.1</code> <span
+class="math inline">\(n = 150\)</span>: <code>+1.34 pp</code>, <span
+class="math inline">\(p = 0.8145\)</span>)</strong> while increasing
+pooled prompt tokens (<code>+1.84%</code>, Holm-5 <span
+class="math inline">\(p = 0.0038\)</span>), uncached tokens
+(<code>+4.85%</code>, Holm-5 <span class="math inline">\(p =
+0.00052\)</span>), and unit cost (<code>+6.61%</code>, Holm-5 <span
+class="math inline">\(p = 0.00010\)</span>; Gemini <code>+6.83%</code>,
+Holm-5 <span class="math inline">\(p = 0.0002\)</span>) against
+<code>-11.53%</code> raw latency savings and cost parity on uncached
+Haiku; (3) on 120 live 3-arm conflicting-goal wipe-resumption trials
 (<code>Wipe-20</code>, <span class="math inline">\(n = 20\)</span>
-independent scenarios, 12-hour decay, fair <code>Arm B2</code> SQLite
-access log), blinded <code>gpt-4o</code> auditing confirmed
+independent scenarios, 12-hour decay, scripted <code>Arm B2</code>
+SQLite access log), blinded <code>gpt-4o</code> auditing confirmed
 <strong>0/120 stale-goal adoptions</strong>, Haiku <code>Arm A</code>
-cut latency <code>-22.4%</code> vs <code>Arm B1</code> (Holm <span
+cut latency <code>-22.4%</code> vs <code>Arm B1</code> (Holm-12 <span
 class="math inline">\(p = 0.0048\)</span>; surviving at
-<code>-19.1%</code>, Holm <span class="math inline">\(p =
-0.0157\)</span> on <code>n = 18</code> completed trials), while
+<code>-20.29%</code>, Holm-12 <span class="math inline">\(p =
+0.0087\)</span> on <span class="math inline">\(n = 19\)</span> and
+<code>-19.1%</code>, Holm-12 <span class="math inline">\(p =
+0.0157\)</span> on <span class="math inline">\(n = 18\)</span>), while
 <strong>all <code>Arm A</code> vs. <code>Arm B2</code> contrasts were
 statistically null on both vendors</strong> and Gemini
 <code>Arm A</code> added <code>+8.6%</code> prompt tokens over
-<code>Arm B1</code> (Holm <span class="math inline">\(p =
-0.0048\)</span>). Honest accounting of where biologically inspired
-memory mechanisms fail, tie, or trade cost for latency provides a far
-stronger foundation for trustworthy autonomous agency than unverified
-claims of universal advantage.</p>
+<code>Arm B1</code> (Holm-12 <span class="math inline">\(p =
+0.0048\)</span>); and (4) our new <strong>80-trial Williams Latin-square
+2×2 factorial ablation on <code>claude-haiku-5.5</code></strong>
+(<code>0/80</code> stale, 20/20 byte-identical <code>sys_hash</code>
+parity, sealed <code>[B1, B2]</code> setpoints) cleanly unbundled the
+mechanism: <strong>Convergent PPR</strong> drove retrieval-call
+(<code>-0.725</code> calls, Holm-12 <span class="math inline">\(p =
+0.0087\)</span>) and token/cost reductions (Holm-12 <span
+class="math inline">\(p = 0.0233/0.0244\)</span>) but <strong>PPR-alone
+induced 3/20 zero-tool premature-satisfaction failures
+(<code>4/6</code>)</strong>; <strong>Turn-0 priming</strong> drove
+clean-trial latency reduction (post-treatment per-protocol
+<code>all_6of6</code> <span class="math inline">\(n = 17\)</span>:
+<code>-1.23 s</code>, Wilcoxon Holm-12 <span class="math inline">\(p =
+0.0309\)</span>; ITT <span class="math inline">\(n = 20\)</span>:
+<code>-1.13 s</code>, raw <span class="math inline">\(p =
+0.0094\)</span>, Holm-12 <span class="math inline">\(p =
+0.0661\)</span>); and <strong>combining PPR + Turn-0 priming
+(<code>arm_a_both</code>)</strong> showed sub-additive token/cost
+interaction (Holm-12 <span class="math inline">\(p =
+0.0186/0.0244\)</span>, driven by <code>15/20</code> wake-up/priming
+drawer duplication) yet <strong>eliminated zero-tool failures completely
+(<code>100.0%</code> [20/20] 6/6 fidelity)</strong> with
+<strong><code>-35.85%</code> zero-loss call reduction vs
+<code>arm_b1</code> (<code>14/0/6</code>, sign Holm-24 <span
+class="math inline">\(p = 0.0029\)</span>)</strong>. Honest accounting
+of where biologically inspired memory mechanisms fail, interact, or
+trade cost for latency provides a far stronger foundation for
+trustworthy autonomous agency than unverified claims of universal
+advantage.</p>
 <hr />
 <h2 id="code-and-data-availability">Code and Data Availability</h2>
 <p>All simulation code, convergent readout implementations, live
@@ -2618,17 +3734,20 @@ open-source on GitHub at <strong><a
 href="https://github.com/OpenTangent/biofield-sim">https://github.com/OpenTangent/biofield-sim</a></strong>
 (cross-linked from Open Amity at <strong><a
 href="https://github.com/OpenTangent/OpenAmity">https://github.com/OpenTangent/OpenAmity</a></strong>),
-with an interactive browser visualizer at <strong><a
+with an archived educational <code>v0.4.0</code> browser visualizer at
+<strong><a
 href="https://opentangent.github.io/biofield-sim/">https://opentangent.github.io/biofield-sim/</a></strong>.</p>
 <p>Key reproducible artefacts in <code>biofield_sim</code>
-<code>v1.0.0</code>: - <strong>Continuous reservoir baselines &amp;
-81-config grid (§§6.1–6.2):</strong> <code>benchmark_v050.py</code>
-<span class="math inline">\(\rightarrow\)</span>
+<code>v1.0.0</code>:</p>
+<ul>
+<li><strong>Continuous reservoir baselines &amp; 81-config grid
+(§§6.1–6.2):</strong> <code>benchmark_v050.py</code> <span
+class="math inline">\(\rightarrow\)</span>
 <code>benchmark_results_v050.json</code>;
 <code>benchmark_reservoir_grid_v100.py</code> <span
 class="math inline">\(\rightarrow\)</span>
-<code>benchmark_results_reservoir_grid_v100.json</code>. -
-<strong>LLM-free wipe-resumption &amp; convergent PPR repair
+<code>benchmark_results_reservoir_grid_v100.json</code>.</li>
+<li><strong>LLM-free wipe-resumption &amp; convergent PPR repair
 (§§6.3–6.4):</strong> <code>benchmark_wipe_v060.py</code> <span
 class="math inline">\(\rightarrow\)</span>
 <code>benchmark_results_v060.json</code>; frozen provenance
@@ -2638,34 +3757,42 @@ class="math inline">\(\rightarrow\)</span>
 <code>benchmark_setpoint_v100.py</code> <span
 class="math inline">\(\rightarrow\)</span>
 <code>benchmark_results_setpoint_v100.json</code>, verified by
-<code>tests/test_convergent_setpoint_v100.py</code>. - <strong>Live
-<code>LongMemEval</code> (<span class="math inline">\(n = 186\)</span>
-disjoint + ceilings + <code>rep30</code>) &amp; <code>Wipe-20</code>
-(<span class="math inline">\(n = 20\)</span> <span
-class="math inline">\(\times\)</span> 3 arms <span
-class="math inline">\(\times\)</span> 2 vendors) (§§6.6–6.9):</strong>
+<code>tests/test_convergent_setpoint_v100.py</code>.</li>
+<li><strong>Live <code>LongMemEval</code> (<span class="math inline">\(n
+= 186\)</span> disjoint + ceilings + <code>rep30</code>) &amp;
+<code>Wipe-20</code> (120-trial 3-arm + 80-trial 2×2 factorial)
+(§§6.6–6.9):</strong>
 <code>eval_live/compute_v100_master_stats.py</code> <span
 class="math inline">\(\rightarrow\)</span>
 <code>eval_live/v100_master_stats.json</code>,
-<code>eval_live/heldout_v2_1/rescore_gpt4o_official.py</code>,
+<code>eval_live/heldout_v2_1/rescore_gpt4o_official.py</code>
+(supporting <code>heldout_36</code>, <code>heldout_60</code>,
+<code>rep30</code>),
 <code>eval_live/heldout_v2_1/run_fullcontext_oracle_v100.py</code> <span
 class="math inline">\(\rightarrow\)</span>
 <code>fullcontext_oracle_summary.json</code>,
 <code>eval_live/heldout_v2_1_wave2/run_wave2_disjoint_v100.py</code>
-&amp; <code>wave2_disjoint_manifest.json</code>, and
+&amp; <code>wave2_disjoint_manifest.json</code>,
 <code>eval_live/live_wipe_v2_20/run_live_wipe_v2_20scenarios.py</code>
-&amp; <code>audit_wipe20_gpt4o_external.py</code> <span
+&amp; <code>audit_wipe20_gpt4o_external.py</code>
+(<code>--recompute-stats-only</code>) <span
 class="math inline">\(\rightarrow\)</span>
-<code>wipe20_gpt4o_external_audit.json</code>, guarded by automated
-anti-leakage and zero-overlap regression tests
-(<code>tests/test_reservoir_grid_and_eval_hygiene.py</code>). -
-<strong>Benchmark hygiene:</strong> All sealed answer keys
+<code>wipe20_gpt4o_external_audit.json</code>, and
+<code>eval_live/live_wipe_v2_20/run_wipe20_factorial_ablation.py</code>
+<span class="math inline">\(\rightarrow\)</span>
+<code>wipe20_factorial_haiku55_factorial_gpt4o_audit.json</code>,
+guarded by automated anti-leakage, zero-overlap, and manuscript-to-JSON
+consistency regression tests
+(<code>tests/test_reservoir_grid_and_eval_hygiene.py</code>,
+<code>tests/test_manuscript_consistency.py</code>).</li>
+<li><strong>Benchmark hygiene:</strong> All sealed answer keys
 (<code>*_sealed_key.json</code>), scrubbed raw prompt dumps, and the
 remaining <strong>213 untouched held-out <code>LongMemEval</code>
 items</strong> remain strictly excluded from version control to prevent
 benchmark contamination. Full SHA-256 provenance manifests are archived
-in <code>paper/REVISION_AUDIT_2026-11-30.md</code> (superseding
-<code>REVISION_AUDIT_2026-11-29.md</code>).</p>
+in <code>paper/REVISION_AUDIT_2026-12-01.md</code> (superseding
+<code>REVISION_AUDIT_2026-11-30.md</code>).</li>
+</ul>
 <hr />
 <h2 id="references">References</h2>
 <ol type="1">
@@ -2792,11 +3919,11 @@ Learning for Large Language Models (HippoRAG 2). In <em>Proceedings of
 the 42nd International Conference on Machine Learning (ICML 2025)</em>,
 PMLR 267, 21497–21515. <em>arXiv:2502.14802</em>.
 https://doi.org/10.48550/arXiv.2502.14802</li>
-<li><strong>Jiang, H., Chen, J., Pan, Y., Chen, L., You, W., et
-al.</strong> (2026). SYNAPSE: Empowering LLM Agents with
-Episodic-Semantic Memory via Spreading Activation. In <em>Findings of
-the Association for Computational Linguistics: ACL 2026</em>,
-22020–22036. <em>arXiv:2601.02744</em>.
+<li><strong>Jiang, H., Chen, J., Pan, Y., Chen, L., You, W., Zhou, Y.,
+Zhang, R., Abate, Y., &amp; Liu, T.</strong> (2026). SYNAPSE: Empowering
+LLM Agents with Episodic-Semantic Memory via Spreading Activation. In
+<em>Findings of the Association for Computational Linguistics: ACL
+2026</em>, 22020–22036. <em>arXiv:2601.02744</em>.
 https://aclanthology.org/2026.findings-acl.1108/</li>
 </ol>
 </body>

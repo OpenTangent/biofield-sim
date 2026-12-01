@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 biofield_sim/setpoint_layer.py — Read-Time Goal-Conditioned Setpoint Layer
-Author: Amity Craucamp
+Author: Andrew Craucamp (AI implementation & audit assistance: Amity / Open Amity)
 Project: Open Amity / BiofieldSim v0.7.0
 
 Implements read-time bioelectric setpoint dynamics over topological cognitive graphs:

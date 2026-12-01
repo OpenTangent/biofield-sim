@@ -1,21 +1,77 @@
 #!/usr/bin/env python3
 """
-Sub-task 4B: Re-score ALL 180 heldout_60 (Gemini) + 90 rep30 (Haiku) trials with the official
-LongMemEval judge `openai/gpt-4o-2024-08-06` (temp=0.0, strictly arm-blinded, zero manual overrides).
+Sub-task 4B: Re-score heldout_36 (Gemini), heldout_60 (Gemini), and rep30 (Haiku) trials using
+the official LongMemEval judge model `openai/gpt-4o-2024-08-06` (temp=0.0, strictly arm-blinded,
+zero manual overrides) with the custom JSON grading rubric in `score_confirmatory_v21_heldout60.py`
+(up to 3 x 4,500-char `gold_session_excerpts` on `_abs` items; note that `heldout_36_sealed_key.json`
+stores 3,500-char excerpts per gold session, so `heldout_36` effectively passes 3,500 chars/excerpt).
+
 Computes exact inter-judge agreement & Cohen's kappa against prior `google/gemini-3.5-flash-lite`
-scores across ALL 270 trials (including every concordant item).
+scores across all trials (including every concordant item).
+
+Author: Andrew Craucamp (AI implementation & audit assistance: Amity / Open Amity)
 """
-import json, math, sys
+from __future__ import annotations
+import argparse
+import json
+import os
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from openai import OpenAI
 
-EVAL_ROOT = Path.home() / "Documents/Amity/Research/Morphological_Memory_Evaluation"
-sys.path.insert(0, str(EVAL_ROOT))
+SCRIPT_DIR = Path(__file__).resolve().parent
+DEFAULT_EVAL_ROOT = Path(
+    os.environ.get(
+        "BIOFIELD_EVAL_ROOT",
+        str(Path.home() / "Documents/Amity/Research/Morphological_Memory_Evaluation"),
+    )
+)
+DEFAULT_AGENT_DIR = Path(
+    os.environ.get(
+        "OPENAMITY_AGENT_DIR",
+        str(
+            Path(
+                os.environ.get(
+                    "OPENAMITY_DATA_DIR",
+                    str(Path.home() / ".var/app/com.openamity.OpenAmity/data"),
+                )
+            )
+            / "agents/fff58493-a52b-4fa4-afbc-151164308b05"
+        ),
+    )
+)
+
+for _cand in (SCRIPT_DIR.parent, DEFAULT_EVAL_ROOT):
+    if _cand.exists() and str(_cand) not in sys.path:
+        sys.path.insert(0, str(_cand))
 import score_confirmatory_v21_heldout60 as s60
 
 JUDGE_MODEL = "openai/gpt-4o-2024-08-06"
-client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=s60.read_key())
+_CLIENT = None
+
+
+def read_api_key(agent_dir: Path | None = None) -> str:
+    env_key = os.environ.get("OPENROUTER_API_KEY", "").strip().strip('"').strip("'")
+    if env_key:
+        return env_key
+    target_dir = agent_dir if agent_dir is not None else DEFAULT_AGENT_DIR
+    env_file = target_dir / ".env"
+    if env_file.exists():
+        for line in env_file.read_text(encoding="utf-8").splitlines():
+            s = line.strip()
+            if s.startswith("OPENROUTER_API_KEY="):
+                val = s.split("=", 1)[1].strip().strip('"').strip("'")
+                if val:
+                    return val
+    return s60.read_key()
+
+
+def get_client(agent_dir: Path | None = None):
+    global _CLIENT
+    if _CLIENT is None:
+        from openai import OpenAI
+        _CLIENT = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=read_api_key(agent_dir))
+    return _CLIENT
 
 
 def cohens_kappa(y1: list[int], y2: list[int]) -> float:
@@ -29,9 +85,10 @@ def cohens_kappa(y1: list[int], y2: list[int]) -> float:
     return 1.0 if abs(1 - pe) < 1e-12 else (po - pe) / (1 - pe)
 
 
-def grade_one(gold: dict, pred: str) -> tuple[int, str, float]:
+def grade_one(gold: dict, pred: str, client=None) -> tuple[int, str, float]:
+    cli = client if client is not None else get_client()
     prompt = s60.build_judge_prompt(gold, pred)
-    resp = client.chat.completions.create(
+    resp = cli.chat.completions.create(
         model=JUDGE_MODEL,
         temperature=0.0,
         response_format={"type": "json_object"},
@@ -51,23 +108,68 @@ def grade_one(gold: dict, pred: str) -> tuple[int, str, float]:
     return sc, reason, cost
 
 
-def run_slice(name: str, traces_path: Path, sealed_path: Path, prior_scored_path: Path, out_path: Path):
-    sealed = {x["eval_item_id"]: x for x in json.loads(sealed_path.read_text())}
-    prior = {x["eval_item_id"]: x["scores"] for x in json.loads(prior_scored_path.read_text())["items"]}
+def slice_registry(eval_root: Path) -> dict[str, tuple[str, Path, Path, Path, Path]]:
+    return {
+        "heldout_36": (
+            "heldout_36_gemini",
+            eval_root / "heldout_v2/heldout_36_raw_traces.jsonl",
+            eval_root / "heldout_v2/heldout_36_sealed_key.json",
+            eval_root / "heldout_v2/heldout_36_scored_results.json",
+            eval_root / "heldout_v2/heldout_36_scored_gpt4o.json",
+        ),
+        "heldout_60": (
+            "heldout_60_gemini",
+            eval_root / "heldout_v2_1/heldout_60_raw_traces.jsonl",
+            eval_root / "heldout_v2_1/heldout_60_sealed_key.json",
+            eval_root / "heldout_v2_1/heldout_60_scored_results.json",
+            eval_root / "heldout_v2_1/heldout_60_scored_gpt4o.json",
+        ),
+        "rep30": (
+            "rep30_haiku55",
+            eval_root / "replication_haiku55/rep30_raw_traces.jsonl",
+            eval_root / "heldout_v2_1/heldout_60_sealed_key.json",
+            eval_root / "replication_haiku55/rep30_scored_results.json",
+            eval_root / "replication_haiku55/rep30_scored_gpt4o.json",
+        ),
+    }
+
+
+def run_slice(
+    name: str,
+    traces_path: Path,
+    sealed_path: Path,
+    prior_scored_path: Path,
+    out_path: Path,
+    client=None,
+    dry_run: bool = False,
+):
+    sealed = {x["eval_item_id"]: x for x in json.loads(sealed_path.read_text(encoding="utf-8"))}
+    prior = {x["eval_item_id"]: x["scores"] for x in json.loads(prior_scored_path.read_text(encoding="utf-8"))["items"]}
     # Load latest ok trace per (eval_item_id, arm)
     traces = {}
-    for line in traces_path.read_text().splitlines():
+    for line in traces_path.read_text(encoding="utf-8").splitlines():
         if line.strip():
             r = json.loads(line)
             if r.get("status") == "ok":
                 traces[(r["eval_item_id"], r["arm"])] = r
 
     jobs = sorted(traces.keys())
+    if dry_run:
+        abs_items = [sealed[eid] for eid in sorted({e for e, _ in jobs}) if sealed[eid].get("is_abstention")]
+        max_ex_len = max((len(ex.get("text", "")) for it in abs_items for ex in (it.get("gold_session_excerpts") or [])), default=0)
+        print(
+            f"[DRY-RUN {name}] trials={len(jobs)}, items={len({e for e, _ in jobs})}, "
+            f"abs_items={len(abs_items)}, stored_abs_excerpt_max_chars={max_ex_len}, "
+            f"prompt_cap=4500 -> effective_abs_excerpt_cap={min(max_ex_len, 4500)} | out={out_path}"
+        )
+        return
+
+    cli = client if client is not None else get_client()
     print(f"[{name}] Grading {len(jobs)} trials with {JUDGE_MODEL}...", flush=True)
 
     def _work(key):
         eid, arm = key
-        sc, reason, cost = grade_one(sealed[eid], traces[key]["final_answer"])
+        sc, reason, cost = grade_one(sealed[eid], traces[key]["final_answer"], client=cli)
         return eid, arm, sc, reason, cost
 
     with ThreadPoolExecutor(max_workers=8) as ex:
@@ -111,6 +213,7 @@ def run_slice(name: str, traces_path: Path, sealed_path: Path, prior_scored_path
     out = {
         "slice": name,
         "judge_model": JUDGE_MODEL,
+        "judge_rubric": "custom_arm_blinded_json_s60_4500char_abs",
         "n_items": n_items,
         "n_trials": len(jobs),
         "judge_cost_usd": round(total_cost, 6),
@@ -141,18 +244,43 @@ def run_slice(name: str, traces_path: Path, sealed_path: Path, prior_scored_path
         print("  DIFF:", d["eval_item_id"], d["arm"], f"old={d['old_flash_lite']}->new={d['new_gpt4o']}", f"conc={d['concordant_old']}", "|", d["reason_gpt4o"][:110])
 
 
+def main():
+    parser = argparse.ArgumentParser(
+        description="Re-score LongMemEval slices with openai/gpt-4o-2024-08-06 using the custom arm-blinded JSON rubric."
+    )
+    parser.add_argument(
+        "--eval-root",
+        type=Path,
+        default=DEFAULT_EVAL_ROOT,
+        help="Root directory containing slice traces, sealed keys, and prior scored JSONs (default: $BIOFIELD_EVAL_ROOT).",
+    )
+    parser.add_argument(
+        "--agent-dir",
+        type=Path,
+        default=DEFAULT_AGENT_DIR,
+        help="Fallback Open Amity agent directory for .env OPENROUTER_API_KEY if env var is unset (default: $OPENAMITY_AGENT_DIR).",
+    )
+    parser.add_argument(
+        "--slices",
+        nargs="+",
+        choices=["heldout_36", "heldout_60", "rep30", "all"],
+        default=["all"],
+        help="Slices to rescore (default: all -> heldout_36, heldout_60, rep30).",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Inspect slice inputs and _abs excerpt caps without making API calls.",
+    )
+    args = parser.parse_args()
+
+    reg = slice_registry(args.eval_root)
+    selected = ["heldout_36", "heldout_60", "rep30"] if "all" in args.slices else list(dict.fromkeys(args.slices))
+    cli = None if args.dry_run else get_client(args.agent_dir)
+    for skey in selected:
+        name, tpath, spath, ppath, opath = reg[skey]
+        run_slice(name, tpath, spath, ppath, opath, client=cli, dry_run=args.dry_run)
+
+
 if __name__ == "__main__":
-    run_slice(
-        "heldout_60_gemini",
-        EVAL_ROOT / "heldout_v2_1/heldout_60_raw_traces.jsonl",
-        EVAL_ROOT / "heldout_v2_1/heldout_60_sealed_key.json",
-        EVAL_ROOT / "heldout_v2_1/heldout_60_scored_results.json",
-        EVAL_ROOT / "heldout_v2_1/heldout_60_scored_gpt4o.json",
-    )
-    run_slice(
-        "rep30_haiku55",
-        EVAL_ROOT / "replication_haiku55/rep30_raw_traces.jsonl",
-        EVAL_ROOT / "heldout_v2_1/heldout_60_sealed_key.json",
-        EVAL_ROOT / "replication_haiku55/rep30_scored_results.json",
-        EVAL_ROOT / "replication_haiku55/rep30_scored_gpt4o.json",
-    )
+    main()
